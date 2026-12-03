@@ -98,6 +98,23 @@ const frame_skos_prefixes = {
         "@embed": "@never",
         "@omitDefault": true
     },
+    "related":{
+        "@type": "skos:Concept",
+        "@embed": "@never",
+        "@omitDefault": true
+    },
+    "isStepOfPlan":{
+        "@embed": "@never",
+        "@omitDefault": true
+    },
+    "isPrecededBy":{
+        "@embed": "@never",
+        "@omitDefault": true
+    },
+    "isDecomposedAsPlan":{
+        "@embed": "@never",
+        "@omitDefault": true
+    },
     "dct_type": {
         "@embed": "@never",
         "@omitDefault": true
@@ -193,6 +210,23 @@ const frame_skos_no_prefixes = {
         "@omitDefault": true
     },
     "subject" : {
+        "@embed": "@never",
+        "@omitDefault": true
+    },
+    "related" : {
+        "@type": "http://www.w3.org/2004/02/skos/core#Concept",
+        "@embed": "@never",
+        "@omitDefault": true
+    },
+    "isStepOfPlan" : {
+        "@embed": "@never",
+        "@omitDefault": true
+    },
+    "isPrecededBy" : {
+        "@embed": "@never",
+        "@omitDefault": true
+    },
+    "isDecomposedAsPlan" : {
         "@embed": "@never",
         "@omitDefault": true
     },

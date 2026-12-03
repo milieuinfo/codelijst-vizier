@@ -1,26 +1,1119 @@
 [
     {
-        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/voorbeeld",
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/aanschrijven-eigenaar-onteigening",
         "_type": [
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
-        "definition": "TODO: voorbeeldconcept; vervang door de eigenlijke concepten.",
-        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier",
-        "code": "voorbeeld",
-        "note": "TODO: voorbeeldconcept; vervang door de eigenlijke concepten.",
-        "prefLabel": "voorbeeldconcept",
-        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier"
+        "definition": "Aanschrijven eigenaar(s) onteigening",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis",
+        "note": "Aanschrijven eigenaar(s) onteigening",
+        "prefLabel": "Aanschrijven eigenaar(s) onteigening",
+        "related": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/ontwerp",
+        "semanticRelation": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/ontwerp"
+        ],
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis"
     },
     {
-        "id": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier",
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/aanschrijven-eigenaar-recht-van-voorkoop",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "definition": "Aanschrijven eigenaar(s) recht van voorkoop",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis",
+        "note": "Aanschrijven eigenaar(s) recht van voorkoop",
+        "prefLabel": "Aanschrijven eigenaar(s) recht van voorkoop",
+        "related": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/definitieve-vaststelling",
+        "semanticRelation": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/definitieve-vaststelling"
+        ],
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/advies-rvs",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "definition": "Datum waarop het advies Raad van State ontvangen wordt",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis",
+        "note": "Datum waarop het advies Raad van State ontvangen wordt",
+        "prefLabel": "Advies Raad van State",
+        "related": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/principiele-vaststelling",
+        "semanticRelation": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/principiele-vaststelling"
+        ],
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/advies-vecm",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "definition": "Datum waarop het advies van VECM ontvangen wordt",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis",
+        "note": "Datum waarop het advies van VECM ontvangen wordt",
+        "prefLabel": "Advies van VECM",
+        "related": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/scopingnota",
+        "semanticRelation": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/scopingnota"
+        ],
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/adviesvraag-vecm",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "definition": "Datum waarop de adviesvraag over de scopingnota aan VECM gevraagd wordt",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis",
+        "note": "Datum waarop de adviesvraag over de scopingnota aan VECM gevraagd wordt",
+        "prefLabel": "Adviesvraag naar VECM",
+        "related": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/scopingnota",
+        "semanticRelation": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/scopingnota"
+        ],
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/agenderingsnota",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "definition": "Datum bespreking agenderingsnota",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis",
+        "note": "Datum bespreking agenderingsnota",
+        "prefLabel": "Agenderingsnota",
+        "related": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/voorbereiding",
+        "semanticRelation": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/voorbereiding"
+        ],
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/definitieve-vaststelling",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "definition": "Definitieve vaststelling door de Vlaamse Regering",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis",
+        "note": "Definitieve vaststelling door de Vlaamse Regering",
+        "prefLabel": "Definitieve vaststelling",
+        "related": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/definitieve-vaststelling",
+        "semanticRelation": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/definitieve-vaststelling"
+        ],
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/einddatum-reacties-verslag-plenaire-vergadering",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "definition": "Datum publicatie verslag + 14 dagen",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis",
+        "note": "Datum publicatie verslag + 14 dagen",
+        "prefLabel": "Einddatum reacties verslag plenaire vergadering",
+        "related": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/voorontwerp",
+        "semanticRelation": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/voorontwerp"
+        ],
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/goedkeuring-startnota",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "definition": "Goedkeuring startnota door de Vlaamse Regering",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis",
+        "note": "Goedkeuring startnota door de Vlaamse Regering",
+        "prefLabel": "Goedkeuring startnota",
+        "related": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/startnota",
+        "semanticRelation": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/startnota"
+        ],
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/inwerkingtreding-grup",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "definition": "Datum waarop het GRUP in werking treedt: datum publicatie in Belgisch Staatsblad + 14 dagen",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis",
+        "note": "Datum waarop het GRUP in werking treedt: datum publicatie in Belgisch Staatsblad + 14 dagen",
+        "prefLabel": "Inwerkingtreding GRUP",
+        "related": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/definitieve-vaststelling",
+        "semanticRelation": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/definitieve-vaststelling"
+        ],
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/kwaliteitsadvies-vecm",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "definition": "Datum waarop het kwaliteitsadvies van VECM ontvangen wordt",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis",
+        "note": "Datum waarop het kwaliteitsadvies van VECM ontvangen wordt",
+        "prefLabel": "Kwaliteitsadvies VECM",
+        "related": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/ontwerp",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/voorontwerp"
+        ],
+        "semanticRelation": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/ontwerp",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/voorontwerp"
+        ],
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/ontvangstbewijs-adviesvraag-rvs",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "definition": "Datum waarop het ontvangstbewijs van het indienen van de adviesvraag bij de Raad van State ontvangen wordt.",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis",
+        "note": "Datum waarop het ontvangstbewijs van het indienen van de adviesvraag bij de Raad van State ontvangen wordt.",
+        "prefLabel": "Datum ontvangstbewijs adviesvraag Raad van State",
+        "related": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/principiele-vaststelling",
+        "semanticRelation": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/principiele-vaststelling"
+        ],
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/openbaar-onderzoek",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "definition": "Openbaar onderzoek",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis",
+        "note": "Openbaar onderzoek",
+        "prefLabel": "Openbaar onderzoek",
+        "related": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/ontwerp",
+        "semanticRelation": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/ontwerp"
+        ],
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/participatiemoment",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "definition": "Participatiemoment",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis",
+        "note": "Participatiemoment",
+        "prefLabel": "Participatiemoment",
+        "related": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/startnota",
+        "semanticRelation": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/startnota"
+        ],
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/participatieperiode",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "definition": "Participatieperiode",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis",
+        "note": "Participatieperiode",
+        "prefLabel": "Participatieperiode",
+        "related": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/startnota",
+        "semanticRelation": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/startnota"
+        ],
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/plenaire-vergadering-einddatum-adviesperiode",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "definition": "Plenaire vergadering of einddatum adviesperiode",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis",
+        "note": "Plenaire vergadering of einddatum adviesperiode",
+        "prefLabel": "Plenaire vergadering/einddatum adviesperiode",
+        "related": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/voorontwerp",
+        "semanticRelation": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/voorontwerp"
+        ],
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/principiele-vaststelling",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "definition": "Principiële vaststelling door de Vlaamse Regering",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis",
+        "note": "Principiële vaststelling door de Vlaamse Regering",
+        "prefLabel": "Principiële vaststelling",
+        "related": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/principiele-vaststelling",
+        "semanticRelation": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/principiele-vaststelling"
+        ],
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/publicatie-bs",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "definition": "Publicatie in Belgisch Staatsblad",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis",
+        "note": "Publicatie in Belgisch Staatsblad",
+        "prefLabel": "Publicatie in BS",
+        "related": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/definitieve-vaststelling",
+        "semanticRelation": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/definitieve-vaststelling"
+        ],
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/publicatie-openbaar-onderzoek-bs",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "definition": "Publicatie openbaar onderzoek in Belgisch Staatsblad",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis",
+        "note": "Publicatie openbaar onderzoek in Belgisch Staatsblad",
+        "prefLabel": "Publicatie openbaar onderzoek in BS",
+        "related": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/ontwerp",
+        "semanticRelation": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/ontwerp"
+        ],
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/publicatie-openbaar-onderzoek-website",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "definition": "Publicatie openbaar onderzoek website",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis",
+        "note": "Publicatie openbaar onderzoek website",
+        "prefLabel": "Publicatie openbaar onderzoek website",
+        "related": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/ontwerp",
+        "semanticRelation": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/ontwerp"
+        ],
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/publicatie-scopingnota",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "definition": "Datum van publicatie scopingnota",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis",
+        "note": "Datum van publicatie scopingnota",
+        "prefLabel": "Publicatie scopingnota",
+        "related": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/scopingnota",
+        "semanticRelation": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/scopingnota"
+        ],
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/publicatie-verslag",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "definition": "Datum waarop het verslag van de plenaire vergadering gepubliceerd wordt",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis",
+        "note": "Datum waarop het verslag van de plenaire vergadering gepubliceerd wordt",
+        "prefLabel": "Publicatie verslag",
+        "related": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/voorontwerp",
+        "semanticRelation": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/voorontwerp"
+        ],
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/termijn-definitieve-vaststelling",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "definition": "Termijn waarbinnen de definitieve vaststelling moet plaatsvinden; wordt handmatig berekend door planner.",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis",
+        "note": "Termijn waarbinnen de definitieve vaststelling moet plaatsvinden; wordt handmatig berekend door planner.",
+        "prefLabel": "Termijn definitieve vaststelling",
+        "related": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/definitieve-vaststelling",
+        "semanticRelation": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/definitieve-vaststelling"
+        ],
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/verlengingsbeslissing",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "definition": "Datum waarop de verlengingsbeslissing wordt genomen door de Vlaamse Regering",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis",
+        "note": "Datum waarop de verlengingsbeslissing wordt genomen door de Vlaamse Regering",
+        "prefLabel": "Verlengingsbeslissing",
+        "related": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/ontwerp",
+        "semanticRelation": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/ontwerp"
+        ],
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/verslag-planteam",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "definition": "Verslag planteam",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis",
+        "note": "Verslag planteam",
+        "prefLabel": "Verslag planteam",
+        "related": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/ontwerp",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/scopingnota",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/voorbereiding",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/voorontwerp",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/startnota"
+        ],
+        "semanticRelation": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/ontwerp",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/scopingnota",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/voorbereiding",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/voorontwerp",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/startnota"
+        ],
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/versturen-uitnodiging-plenaire-vergadering",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "definition": "Versturen van uitnodiging plenaire vergadering naar adviesinstanties",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis",
+        "note": "Versturen van uitnodiging plenaire vergadering naar adviesinstanties",
+        "prefLabel": "Versturen van uitnodiging plenaire vergadering",
+        "related": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/voorontwerp",
+        "semanticRelation": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/voorontwerp"
+        ],
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voordrachtfiche",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "definition": "Datum indiening voordrachtfiche",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis",
+        "note": "Datum indiening voordrachtfiche",
+        "prefLabel": "Voordrachtfiche",
+        "related": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/voorbereiding",
+        "semanticRelation": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/voorbereiding"
+        ],
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voorlopige-vaststelling",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "definition": "Voorlopige vaststelling door de Vlaamse Regering",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis",
+        "note": "Voorlopige vaststelling door de Vlaamse Regering",
+        "prefLabel": "Voorlopige vaststelling",
+        "related": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/ontwerp",
+        "semanticRelation": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/ontwerp"
+        ],
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voorstel-grup-kabinet",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "definition": "Voorstel van GRUP naar kabinet",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis",
+        "note": "Voorstel van GRUP naar kabinet",
+        "prefLabel": "Voorstel van GRUP naar kabinet",
+        "related": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/definitieve-vaststelling",
+        "semanticRelation": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/definitieve-vaststelling"
+        ],
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voorstel-ontwerp-kabinet",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "definition": "Voorstel van ontwerp naar kabinet (eerste keer)",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis",
+        "note": "Voorstel van ontwerp naar kabinet (eerste keer)",
+        "prefLabel": "Voorstel van ontwerp naar kabinet (eerste keer)",
+        "related": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/ontwerp",
+        "semanticRelation": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/ontwerp"
+        ],
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voorstel-startnota-kabinet",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "definition": "Voorstel van startnota naar kabinet (eerste keer)",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis",
+        "note": "Voorstel van startnota naar kabinet (eerste keer)",
+        "prefLabel": "Voorstel van startnota naar kabinet (eerste keer)",
+        "related": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/startnota",
+        "semanticRelation": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/startnota"
+        ],
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voorstel-voorontwerp-kabinet",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "definition": "Voorstel van voorontwerp naar kabinet (eerste keer)",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis",
+        "note": "Voorstel van voorontwerp naar kabinet (eerste keer)",
+        "prefLabel": "Voorstel van voorontwerp naar kabinet (eerste keer)",
+        "related": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/voorontwerp",
+        "semanticRelation": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/voorontwerp"
+        ],
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/definitieve-vaststelling",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept",
+            "http://purl.org/net/p-plan#Plan"
+        ],
+        "broader": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/grup",
+        "broaderTransitive": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/grup",
+        "definition": "Deelprocedure van de GRUP-procedure die de substappen van de procedurestap definitieve vaststelling bevat.",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-procedure",
+        "note": "Deelprocedure van de GRUP-procedure die de substappen van de procedurestap definitieve vaststelling bevat.",
+        "prefLabel": "Deelprocedure definitieve vaststelling",
+        "semanticRelation": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/grup"
+        ]
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/grup",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept",
+            "http://purl.org/net/p-plan#Plan"
+        ],
+        "seeAlso": "https://www.ejustice.just.fgov.be/eli/decreet/2016/07/01/2016036276/justel",
+        "definition": "Procedure voor de opmaak van een gewestelijk ruimtelijk uitvoeringsplan (GRUP), opgebouwd uit opeenvolgende procedurestappen.",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-procedure",
+        "narrower": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/definitieve-vaststelling",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/ontwerp",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/principiele-vaststelling",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/scopingnota",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/startnota",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/voorbereiding",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/voorontwerp"
+        ],
+        "narrowerTransitive": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/definitieve-vaststelling",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/ontwerp",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/principiele-vaststelling",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/scopingnota",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/startnota",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/voorbereiding",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/voorontwerp"
+        ],
+        "note": "Procedure voor de opmaak van een gewestelijk ruimtelijk uitvoeringsplan (GRUP), opgebouwd uit opeenvolgende procedurestappen.",
+        "prefLabel": "GRUP-procedure",
+        "semanticRelation": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/definitieve-vaststelling",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/ontwerp",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/principiele-vaststelling",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/scopingnota",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/startnota",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/voorbereiding",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/voorontwerp"
+        ],
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-procedure"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/ontwerp",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept",
+            "http://purl.org/net/p-plan#Plan"
+        ],
+        "broader": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/grup",
+        "broaderTransitive": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/grup",
+        "definition": "Deelprocedure van de GRUP-procedure die de substappen van de procedurestap ontwerp bevat.",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-procedure",
+        "note": "Deelprocedure van de GRUP-procedure die de substappen van de procedurestap ontwerp bevat.",
+        "prefLabel": "Deelprocedure ontwerp",
+        "semanticRelation": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/grup"
+        ]
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/principiele-vaststelling",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept",
+            "http://purl.org/net/p-plan#Plan"
+        ],
+        "broader": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/grup",
+        "broaderTransitive": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/grup",
+        "definition": "Deelprocedure van de GRUP-procedure die de substappen van de procedurestap principiële vaststelling bevat.",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-procedure",
+        "note": "Deelprocedure van de GRUP-procedure die de substappen van de procedurestap principiële vaststelling bevat.",
+        "prefLabel": "Deelprocedure principiële vaststelling",
+        "semanticRelation": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/grup"
+        ]
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/scopingnota",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept",
+            "http://purl.org/net/p-plan#Plan"
+        ],
+        "broader": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/grup",
+        "broaderTransitive": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/grup",
+        "definition": "Deelprocedure van de GRUP-procedure die de substappen van de procedurestap scopingnota bevat.",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-procedure",
+        "note": "Deelprocedure van de GRUP-procedure die de substappen van de procedurestap scopingnota bevat.",
+        "prefLabel": "Deelprocedure scopingnota",
+        "semanticRelation": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/grup"
+        ]
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/startnota",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept",
+            "http://purl.org/net/p-plan#Plan"
+        ],
+        "broader": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/grup",
+        "broaderTransitive": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/grup",
+        "definition": "Deelprocedure van de GRUP-procedure die de substappen van de procedurestap startnota bevat.",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-procedure",
+        "note": "Deelprocedure van de GRUP-procedure die de substappen van de procedurestap startnota bevat.",
+        "prefLabel": "Deelprocedure startnota",
+        "semanticRelation": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/grup"
+        ]
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/voorbereiding",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept",
+            "http://purl.org/net/p-plan#Plan"
+        ],
+        "broader": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/grup",
+        "broaderTransitive": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/grup",
+        "definition": "Deelprocedure van de GRUP-procedure die de substappen van de procedurestap voorbereiding bevat.",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-procedure",
+        "note": "Deelprocedure van de GRUP-procedure die de substappen van de procedurestap voorbereiding bevat.",
+        "prefLabel": "Deelprocedure voorbereiding",
+        "semanticRelation": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/grup"
+        ]
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/voorontwerp",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept",
+            "http://purl.org/net/p-plan#Plan"
+        ],
+        "broader": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/grup",
+        "broaderTransitive": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/grup",
+        "definition": "Deelprocedure van de GRUP-procedure die de substappen van de procedurestap voorontwerp bevat.",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-procedure",
+        "note": "Deelprocedure van de GRUP-procedure die de substappen van de procedurestap voorontwerp bevat.",
+        "prefLabel": "Deelprocedure voorontwerp",
+        "semanticRelation": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/grup"
+        ]
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/definitieve-vaststelling",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept",
+            "http://purl.org/net/p-plan#MultiStep",
+            "http://purl.org/net/p-plan#Step"
+        ],
+        "isDecomposedAsPlan": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/definitieve-vaststelling",
+        "isPrecededBy": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/principiele-vaststelling",
+        "isStepOfPlan": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/grup",
+        "seeAlso": "https://www.ejustice.just.fgov.be/eli/decreet/2016/07/01/2016036276/justel",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-procedurestap",
+        "code": "7",
+        "prefLabel": "Definitieve vaststelling",
+        "related": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/aanschrijven-eigenaar-recht-van-voorkoop",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/definitieve-vaststelling",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/inwerkingtreding-grup",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/publicatie-bs",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/termijn-definitieve-vaststelling",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voorstel-grup-kabinet"
+        ],
+        "semanticRelation": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/aanschrijven-eigenaar-recht-van-voorkoop",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/definitieve-vaststelling",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/inwerkingtreding-grup",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/publicatie-bs",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/termijn-definitieve-vaststelling",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voorstel-grup-kabinet"
+        ],
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-procedurestap"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/ontwerp",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept",
+            "http://purl.org/net/p-plan#MultiStep",
+            "http://purl.org/net/p-plan#Step"
+        ],
+        "isDecomposedAsPlan": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/ontwerp",
+        "isPrecededBy": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/voorontwerp",
+        "isStepOfPlan": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/grup",
+        "seeAlso": "https://www.ejustice.just.fgov.be/eli/decreet/2016/07/01/2016036276/justel",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-procedurestap",
+        "code": "5",
+        "prefLabel": "Ontwerp",
+        "related": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/aanschrijven-eigenaar-onteigening",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/kwaliteitsadvies-vecm",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/openbaar-onderzoek",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/publicatie-openbaar-onderzoek-bs",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/publicatie-openbaar-onderzoek-website",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/verlengingsbeslissing",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/verslag-planteam",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voorlopige-vaststelling",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voorstel-ontwerp-kabinet"
+        ],
+        "semanticRelation": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/aanschrijven-eigenaar-onteigening",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/kwaliteitsadvies-vecm",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/openbaar-onderzoek",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/publicatie-openbaar-onderzoek-bs",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/publicatie-openbaar-onderzoek-website",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/verlengingsbeslissing",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/verslag-planteam",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voorlopige-vaststelling",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voorstel-ontwerp-kabinet"
+        ],
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-procedurestap"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/principiele-vaststelling",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept",
+            "http://purl.org/net/p-plan#MultiStep",
+            "http://purl.org/net/p-plan#Step"
+        ],
+        "isDecomposedAsPlan": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/principiele-vaststelling",
+        "isPrecededBy": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/ontwerp",
+        "isStepOfPlan": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/grup",
+        "seeAlso": "https://www.ejustice.just.fgov.be/eli/decreet/2016/07/01/2016036276/justel",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-procedurestap",
+        "code": "6",
+        "prefLabel": "Principiële vaststelling",
+        "related": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/advies-rvs",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/ontvangstbewijs-adviesvraag-rvs",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/principiele-vaststelling"
+        ],
+        "semanticRelation": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/advies-rvs",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/ontvangstbewijs-adviesvraag-rvs",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/principiele-vaststelling"
+        ],
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-procedurestap"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/scopingnota",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept",
+            "http://purl.org/net/p-plan#MultiStep",
+            "http://purl.org/net/p-plan#Step"
+        ],
+        "isDecomposedAsPlan": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/scopingnota",
+        "isPrecededBy": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/startnota",
+        "isStepOfPlan": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/grup",
+        "seeAlso": "https://www.ejustice.just.fgov.be/eli/decreet/2016/07/01/2016036276/justel",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-procedurestap",
+        "code": "3",
+        "prefLabel": "Scopingnota",
+        "related": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/advies-vecm",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/adviesvraag-vecm",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/publicatie-scopingnota",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/verslag-planteam"
+        ],
+        "semanticRelation": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/advies-vecm",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/adviesvraag-vecm",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/publicatie-scopingnota",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/verslag-planteam"
+        ],
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-procedurestap"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/startnota",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept",
+            "http://purl.org/net/p-plan#MultiStep",
+            "http://purl.org/net/p-plan#Step"
+        ],
+        "isDecomposedAsPlan": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/startnota",
+        "isPrecededBy": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/voorbereiding",
+        "isStepOfPlan": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/grup",
+        "seeAlso": "https://www.ejustice.just.fgov.be/eli/decreet/2016/07/01/2016036276/justel",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-procedurestap",
+        "code": "2",
+        "prefLabel": "Startnota",
+        "related": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/goedkeuring-startnota",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/participatiemoment",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/participatieperiode",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/verslag-planteam",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voorstel-startnota-kabinet"
+        ],
+        "semanticRelation": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/goedkeuring-startnota",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/participatiemoment",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/participatieperiode",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/verslag-planteam",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voorstel-startnota-kabinet"
+        ],
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-procedurestap"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/voorbereiding",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept",
+            "http://purl.org/net/p-plan#MultiStep",
+            "http://purl.org/net/p-plan#Step"
+        ],
+        "isDecomposedAsPlan": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/voorbereiding",
+        "isStepOfPlan": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/grup",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-procedurestap",
+        "code": "1",
+        "prefLabel": "Voorbereiding",
+        "related": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/agenderingsnota",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/verslag-planteam",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voordrachtfiche"
+        ],
+        "semanticRelation": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/agenderingsnota",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/verslag-planteam",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voordrachtfiche"
+        ],
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-procedurestap"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/voorontwerp",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept",
+            "http://purl.org/net/p-plan#MultiStep",
+            "http://purl.org/net/p-plan#Step"
+        ],
+        "isDecomposedAsPlan": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/voorontwerp",
+        "isPrecededBy": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/scopingnota",
+        "isStepOfPlan": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/grup",
+        "seeAlso": "https://www.ejustice.just.fgov.be/eli/decreet/2016/07/01/2016036276/justel",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-procedurestap",
+        "code": "4",
+        "prefLabel": "Voorontwerp",
+        "related": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/einddatum-reacties-verslag-plenaire-vergadering",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/kwaliteitsadvies-vecm",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/plenaire-vergadering-einddatum-adviesperiode",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/publicatie-verslag",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/verslag-planteam",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/versturen-uitnodiging-plenaire-vergadering",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voorstel-voorontwerp-kabinet"
+        ],
+        "semanticRelation": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/einddatum-reacties-verslag-plenaire-vergadering",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/kwaliteitsadvies-vecm",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/plenaire-vergadering-einddatum-adviesperiode",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/publicatie-verslag",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/verslag-planteam",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/versturen-uitnodiging-plenaire-vergadering",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voorstel-voorontwerp-kabinet"
+        ],
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-procedurestap"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/definitieve-vaststelling-publicatie-bs",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept",
+            "http://purl.org/net/p-plan#Step"
+        ],
+        "isPrecededBy": "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/verwerking-advies-rvs-opmaak-definitief-grup",
+        "isStepOfPlan": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/definitieve-vaststelling",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-proceduresubstap",
+        "prefLabel": "Definitieve vaststelling + publicatie Belgisch Staatsblad",
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-proceduresubstap"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/goedkeuring-startnota-participatieperiode",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept",
+            "http://purl.org/net/p-plan#Step"
+        ],
+        "isPrecededBy": "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-startnota-procesnota",
+        "isStepOfPlan": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/startnota",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-proceduresubstap",
+        "prefLabel": "Goedkeuring startnota en participatieperiode",
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-proceduresubstap"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/nog-niet-opgestart",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept",
+            "http://purl.org/net/p-plan#Step"
+        ],
+        "isStepOfPlan": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/voorbereiding",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-proceduresubstap",
+        "prefLabel": "Nog niet opgestart",
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-proceduresubstap"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-ontwerp",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept",
+            "http://purl.org/net/p-plan#Step"
+        ],
+        "isStepOfPlan": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/ontwerp",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-proceduresubstap",
+        "prefLabel": "Opmaak ontwerp",
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-proceduresubstap"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-principiele-goedkeuring",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept",
+            "http://purl.org/net/p-plan#Step"
+        ],
+        "isStepOfPlan": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/principiele-vaststelling",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-proceduresubstap",
+        "prefLabel": "Opmaak principiële goedkeuring",
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-proceduresubstap"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-scopingnota",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept",
+            "http://purl.org/net/p-plan#Step"
+        ],
+        "isStepOfPlan": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/scopingnota",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-proceduresubstap",
+        "prefLabel": "Opmaak scopingnota",
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-proceduresubstap"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-startnota-procesnota",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept",
+            "http://purl.org/net/p-plan#Step"
+        ],
+        "isStepOfPlan": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/startnota",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-proceduresubstap",
+        "prefLabel": "Opmaak startnota en procesnota",
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-proceduresubstap"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-voorontwerp",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept",
+            "http://purl.org/net/p-plan#Step"
+        ],
+        "isStepOfPlan": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/voorontwerp",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-proceduresubstap",
+        "prefLabel": "Opmaak voorontwerp",
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-proceduresubstap"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/plenaire-vergadering-verslag",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept",
+            "http://purl.org/net/p-plan#Step"
+        ],
+        "isPrecededBy": "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-voorontwerp",
+        "isStepOfPlan": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/voorontwerp",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-proceduresubstap",
+        "prefLabel": "Plenaire vergadering + verslag",
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-proceduresubstap"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/principiele-goedkeuring-adviesvraag-rvs",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept",
+            "http://purl.org/net/p-plan#Step"
+        ],
+        "isPrecededBy": "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-principiele-goedkeuring",
+        "isStepOfPlan": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/principiele-vaststelling",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-proceduresubstap",
+        "prefLabel": "Principiële goedkeuring + adviesvraag naar Raad van State",
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-proceduresubstap"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/publicatie-scopingnota",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept",
+            "http://purl.org/net/p-plan#Step"
+        ],
+        "isPrecededBy": "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-scopingnota",
+        "isStepOfPlan": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/scopingnota",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-proceduresubstap",
+        "prefLabel": "Publicatie scopingnota",
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-proceduresubstap"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/verkenning",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept",
+            "http://purl.org/net/p-plan#Step"
+        ],
+        "isPrecededBy": "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/nog-niet-opgestart",
+        "isStepOfPlan": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/voorbereiding",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-proceduresubstap",
+        "prefLabel": "Verkenning",
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-proceduresubstap"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/verwerking-advies-rvs-opmaak-definitief-grup",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept",
+            "http://purl.org/net/p-plan#Step"
+        ],
+        "isStepOfPlan": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/definitieve-vaststelling",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-proceduresubstap",
+        "prefLabel": "Verwerking advies Raad van State + opmaak definitief GRUP",
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-proceduresubstap"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/voorlopige-vaststelling-openbaar-onderzoek",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept",
+            "http://purl.org/net/p-plan#Step"
+        ],
+        "isPrecededBy": "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-ontwerp",
+        "isStepOfPlan": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/ontwerp",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-proceduresubstap",
+        "prefLabel": "Voorlopige vaststelling en openbaar onderzoek",
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-proceduresubstap"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-gebeurtenis",
         "_type": [
             "http://www.w3.org/2004/02/skos/core#ConceptScheme"
         ],
-        "definition": "TODO: definitie van het conceptschema vizier.",
+        "definition": "Gebeurtenissen op de tijdlijn van de procedure van een gewestelijk ruimtelijk uitvoeringsplan (GRUP).",
         "hasTopConcept": [
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/voorbeeld"
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/aanschrijven-eigenaar-onteigening",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/aanschrijven-eigenaar-recht-van-voorkoop",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/advies-rvs",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/advies-vecm",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/adviesvraag-vecm",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/agenderingsnota",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/definitieve-vaststelling",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/einddatum-reacties-verslag-plenaire-vergadering",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/goedkeuring-startnota",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/inwerkingtreding-grup",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/kwaliteitsadvies-vecm",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/ontvangstbewijs-adviesvraag-rvs",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/openbaar-onderzoek",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/participatiemoment",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/participatieperiode",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/plenaire-vergadering-einddatum-adviesperiode",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/principiele-vaststelling",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/publicatie-bs",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/publicatie-openbaar-onderzoek-bs",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/publicatie-openbaar-onderzoek-website",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/publicatie-scopingnota",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/publicatie-verslag",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/termijn-definitieve-vaststelling",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/verlengingsbeslissing",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/verslag-planteam",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/versturen-uitnodiging-plenaire-vergadering",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voordrachtfiche",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voorlopige-vaststelling",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voorstel-grup-kabinet",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voorstel-ontwerp-kabinet",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voorstel-startnota-kabinet",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voorstel-voorontwerp-kabinet"
         ],
-        "note": "TODO: definitie van het conceptschema vizier.",
-        "prefLabel": "conceptschema vizier"
+        "note": "Gebeurtenissen op de tijdlijn van de procedure van een gewestelijk ruimtelijk uitvoeringsplan (GRUP).",
+        "prefLabel": "Conceptschema tijdlijngebeurtenissen"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-procedure",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#ConceptScheme"
+        ],
+        "definition": "Procedures (plannen) voor de opmaak van een gewestelijk ruimtelijk uitvoeringsplan (GRUP) en de deelprocedures per procedurestap.",
+        "hasTopConcept": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/grup"
+        ],
+        "note": "Procedures (plannen) voor de opmaak van een gewestelijk ruimtelijk uitvoeringsplan (GRUP) en de deelprocedures per procedurestap.",
+        "prefLabel": "Conceptschema procedures"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-procedurestap",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#ConceptScheme"
+        ],
+        "definition": "Stappen in de procedure van een gewestelijk ruimtelijk uitvoeringsplan (GRUP).",
+        "hasTopConcept": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/ontwerp",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/definitieve-vaststelling",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/principiele-vaststelling",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/scopingnota",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/voorbereiding",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/voorontwerp",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/startnota"
+        ],
+        "note": "Stappen in de procedure van een gewestelijk ruimtelijk uitvoeringsplan (GRUP).",
+        "prefLabel": "Conceptschema procedurestappen"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier-proceduresubstap",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#ConceptScheme"
+        ],
+        "definition": "Substappen in de procedure van een gewestelijk ruimtelijk uitvoeringsplan (GRUP).",
+        "hasTopConcept": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/definitieve-vaststelling-publicatie-bs",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/verwerking-advies-rvs-opmaak-definitief-grup",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/goedkeuring-startnota-participatieperiode",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-startnota-procesnota",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/nog-niet-opgestart",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-ontwerp",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-principiele-goedkeuring",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-scopingnota",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-voorontwerp",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/plenaire-vergadering-verslag",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/principiele-goedkeuring-adviesvraag-rvs",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/publicatie-scopingnota",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/verkenning",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/voorlopige-vaststelling-openbaar-onderzoek"
+        ],
+        "note": "Substappen in de procedure van een gewestelijk ruimtelijk uitvoeringsplan (GRUP).",
+        "prefLabel": "Conceptschema proceduresubstappen"
     }
 ]

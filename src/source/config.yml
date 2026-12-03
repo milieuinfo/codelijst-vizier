@@ -179,6 +179,7 @@ prefixes :
   org: http://www.w3.org/ns/org#
   ovo: http://data.vlaanderen.be/id/organisatie/
   owl: http://www.w3.org/2002/07/owl#
+  p-plan: http://purl.org/net/p-plan#
   provenancestatement: https://data.omgeving.vlaanderen.be/id/provenancestatement/dataset/
   prov: http://www.w3.org/ns/prov#
   qb: http://purl.org/linked-data/cube#

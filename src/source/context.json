@@ -294,12 +294,24 @@
     "@id": "http://purl.org/dc/terms/isPartOf",
     "@type": "@id"
   },
+  "isDecomposedAsPlan": {
+    "@id": "http://purl.org/net/p-plan#isDecomposedAsPlan",
+    "@type": "@id"
+  },
+  "isPrecededBy": {
+    "@id": "http://purl.org/net/p-plan#isPrecededBy",
+    "@type": "@id"
+  },
   "isPropertyOf": {
     "@id": "http://www.w3.org/ns/ssn/isPropertyOf",
     "@type": "@id"
   },
   "isReferencedBy": {
     "@id": "http://purl.org/dc/terms/isReferencedBy",
+    "@type": "@id"
+  },
+  "isStepOfPlan": {
+    "@id": "http://purl.org/net/p-plan#isStepOfPlan",
     "@type": "@id"
   },
   "issued": {

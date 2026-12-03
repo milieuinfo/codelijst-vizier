@@ -17,6 +17,7 @@
 @prefix schema:        <http://schema.org/> .
 @prefix foaf:          <http://xmlns.com/foaf/0.1/> .
 @prefix dcat:  <http://www.w3.org/ns/dcat#> .
+@prefix p-plan:        <http://purl.org/net/p-plan#> .
 
 omg_ont:vizier-ap-constraints
     a               owl:Ontology ;
@@ -89,6 +90,41 @@ ons:concept
 
     sh:targetClass   skos:Concept .
 
+
+
+ons:plan
+    a                sh:NodeShape ;
+    rdfs:label       "procedure"@en ;
+    sh:name          "procedure"@en ;
+    sh:description   "Een procedure (p-plan:Plan) die uit stappen bestaat."@en ;
+    rdfs:isDefinedBy omg_ont:vizier-ap-constraints, omg_voc:vizier-ap-constraints ;
+    sh:property      omg_ps:prefLabel, omg_ps:rdf_type ;
+
+    sh:targetClass   p-plan:Plan .
+
+
+
+ons:step
+    a                sh:NodeShape ;
+    rdfs:label       "procedurestap"@en ;
+    sh:name          "procedurestap"@en ;
+    sh:description   "Een stap (p-plan:Step) van een procedure."@en ;
+    rdfs:isDefinedBy omg_ont:vizier-ap-constraints, omg_voc:vizier-ap-constraints ;
+    sh:property      omg_ps:isStepOfPlan, omg_ps:isPrecededBy ;
+
+    sh:targetClass   p-plan:Step .
+
+
+
+ons:multistep
+    a                sh:NodeShape ;
+    rdfs:label       "samengestelde procedurestap"@en ;
+    sh:name          "samengestelde procedurestap"@en ;
+    sh:description   "Een stap (p-plan:MultiStep) die zelf als deelprocedure uitgewerkt is."@en ;
+    rdfs:isDefinedBy omg_ont:vizier-ap-constraints, omg_voc:vizier-ap-constraints ;
+    sh:property      omg_ps:isDecomposedAsPlan ;
+
+    sh:targetClass   p-plan:MultiStep .
 
 
 # Property Shapes
@@ -287,3 +323,38 @@ omg_ps:inScheme
     sh:minCount      1 ;
     sh:nodeKind      sh:IRI ;
     sh:path          skos:inScheme .
+
+
+omg_ps:isStepOfPlan
+    a                sh:PropertyShape ;
+    rdfs:label       "is stap van procedure"@en ;
+    sh:name          "is stap van procedure"@en ;
+    sh:description   "De procedure (p-plan:Plan) waarvan de stap deel uitmaakt. Een stap hoort bij precies 1 procedure."@en ;
+    rdfs:isDefinedBy omg_ont:vizier-ap-constraints, omg_voc:vizier-ap-constraints ;
+    sh:class         p-plan:Plan ;
+    sh:minCount      1 ;
+    sh:maxCount      1 ;
+    sh:nodeKind      sh:IRI ;
+    sh:path          p-plan:isStepOfPlan .
+
+omg_ps:isPrecededBy
+    a                sh:PropertyShape ;
+    rdfs:label       "wordt voorafgegaan door"@en ;
+    sh:name          "wordt voorafgegaan door"@en ;
+    sh:description   "De stap die aan deze stap voorafgaat binnen dezelfde procedure."@en ;
+    rdfs:isDefinedBy omg_ont:vizier-ap-constraints, omg_voc:vizier-ap-constraints ;
+    sh:class         p-plan:Step ;
+    sh:nodeKind      sh:IRI ;
+    sh:path          p-plan:isPrecededBy .
+
+omg_ps:isDecomposedAsPlan
+    a                sh:PropertyShape ;
+    rdfs:label       "is uitgewerkt als deelprocedure"@en ;
+    sh:name          "is uitgewerkt als deelprocedure"@en ;
+    sh:description   "De deelprocedure (p-plan:Plan) waarin een samengestelde stap uitgewerkt is."@en ;
+    rdfs:isDefinedBy omg_ont:vizier-ap-constraints, omg_voc:vizier-ap-constraints ;
+    sh:class         p-plan:Plan ;
+    sh:minCount      1 ;
+    sh:maxCount      1 ;
+    sh:nodeKind      sh:IRI ;
+    sh:path          p-plan:isDecomposedAsPlan .
