@@ -1,0 +1,179 @@
+# Uittreksel uit vizier.ttl om de samenhang van de codelijst te tonen.
+#
+# Selectie: de eerste 2 stappen van de GRUP-procedure (voorbereiding -> startnota),
+# met hun substappen en gebeurtenissen.
+# Relaties naar concepten buiten deze selectie zijn weggelaten, net als de afgeleide
+# relaties skos:broaderTransitive, skos:narrowerTransitive en skos:semanticRelation.
+#
+# Alles zit in 1 conceptschema. De hiërarchie staat er dubbel: p-plan:isStepOfPlan
+# (p-plan) en skos:broader (SKOS) wijzen altijd naar hetzelfde concept.
+#
+#   niveau  concept                 p-plan     notatie  isStepOfPlan / broader
+#   0       procedure:grup          Plan       -        - (topconcept)
+#   1       stap:...                MultiStep  1, 2     procedure:grup
+#   2       substap:...             MultiStep  1.1      stap:...
+#   3       gebeurtenis:...         Step       -        substap:... (soms meerdere)
+#
+# p-plan:MultiStep is een subklasse van p-plan:Plan en p-plan:Step: een (sub)stap is
+# zelf het plan van de stappen eronder. De volgorde binnen een plan loopt via
+# p-plan:isPrecededBy; een gebeurtenis die bij meerdere substappen hoort (verslag
+# planteam) staat niet in een volgorde.
+#
+# Bron: src/main/resources/be/vlaanderen/omgeving/data/id/conceptscheme/vizier/vizier.ttl
+# Dit uittreksel wordt niet automatisch bijgewerkt en niet gepubliceerd; bij wijzigingen in vizier.ttl opnieuw afleiden.
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix p-plan: <http://purl.org/net/p-plan#> .
+@prefix conceptscheme: <https://data.omgeving.vlaanderen.be/id/conceptscheme/> .
+@prefix procedure: <https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/> .
+@prefix stap: <https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/> .
+@prefix substap: <https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/> .
+@prefix gebeurtenis: <https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/> .
+
+
+# Het conceptschema, met de procedure als enig topconcept.
+
+conceptscheme:vizier a skos:ConceptScheme;
+    skos:prefLabel "Conceptschema VIZIER"@nl;
+    skos:definition "Procedure voor de opmaak van een gewestelijk ruimtelijk uitvoeringsplan (GRUP), met haar procedurestappen, substappen en de gebeurtenissen op de tijdlijn."@nl;
+    skos:note "Procedure voor de opmaak van een gewestelijk ruimtelijk uitvoeringsplan (GRUP), met haar procedurestappen, substappen en de gebeurtenissen op de tijdlijn."@nl;
+    skos:hasTopConcept procedure:grup.
+
+
+# Niveau 0: de procedure (p-plan:Plan).
+
+procedure:grup a p-plan:Plan, skos:Concept;
+    skos:prefLabel "GRUP-procedure"@nl;
+    skos:definition "Procedure voor de opmaak van een gewestelijk ruimtelijk uitvoeringsplan (GRUP), opgebouwd uit opeenvolgende procedurestappen."@nl;
+    skos:note "Procedure voor de opmaak van een gewestelijk ruimtelijk uitvoeringsplan (GRUP), opgebouwd uit opeenvolgende procedurestappen."@nl;
+    skos:inScheme conceptscheme:vizier;
+    skos:topConceptOf conceptscheme:vizier;
+    skos:narrower stap:voorbereiding, stap:startnota;
+    rdfs:seeAlso <https://www.ejustice.just.fgov.be/eli/decreet/2016/07/01/2016036276/justel>.
+
+
+# Niveau 1: procedurestap voorbereiding (eerste stap: geen p-plan:isPrecededBy).
+
+stap:voorbereiding a p-plan:MultiStep, p-plan:Plan, p-plan:Step, skos:Concept;
+    skos:prefLabel "Voorbereiding"@nl;
+    skos:notation "1";
+    skos:inScheme conceptscheme:vizier;
+    p-plan:isStepOfPlan procedure:grup;
+    skos:broader procedure:grup;
+    skos:narrower substap:nog-niet-opgestart, substap:verkenning.
+
+# Niveau 2: de substappen van voorbereiding, in volgorde.
+
+substap:nog-niet-opgestart a p-plan:MultiStep, p-plan:Plan, p-plan:Step, skos:Concept;
+    skos:prefLabel "Nog niet opgestart"@nl;
+    skos:notation "1.1";
+    skos:inScheme conceptscheme:vizier;
+    p-plan:isStepOfPlan stap:voorbereiding;
+    skos:broader stap:voorbereiding.
+
+substap:verkenning a p-plan:MultiStep, p-plan:Plan, p-plan:Step, skos:Concept;
+    skos:prefLabel "Verkenning"@nl;
+    skos:notation "1.2";
+    skos:inScheme conceptscheme:vizier;
+    p-plan:isStepOfPlan stap:voorbereiding;
+    skos:broader stap:voorbereiding;
+    p-plan:isPrecededBy substap:nog-niet-opgestart;
+    skos:narrower gebeurtenis:agenderingsnota, gebeurtenis:voordrachtfiche, gebeurtenis:verslag-planteam.
+
+# Niveau 3: de gebeurtenissen van verkenning.
+
+gebeurtenis:agenderingsnota a p-plan:Step, skos:Concept;
+    skos:prefLabel "Agenderingsnota"@nl;
+    skos:definition "Datum bespreking agenderingsnota"@nl;
+    skos:note "Datum bespreking agenderingsnota"@nl;
+    skos:inScheme conceptscheme:vizier;
+    p-plan:isStepOfPlan substap:verkenning;
+    skos:broader substap:verkenning.
+
+gebeurtenis:voordrachtfiche a p-plan:Step, skos:Concept;
+    skos:prefLabel "Voordrachtfiche"@nl;
+    skos:definition "Datum indiening voordrachtfiche"@nl;
+    skos:note "Datum indiening voordrachtfiche"@nl;
+    skos:inScheme conceptscheme:vizier;
+    p-plan:isStepOfPlan substap:verkenning;
+    skos:broader substap:verkenning;
+    p-plan:isPrecededBy gebeurtenis:agenderingsnota.
+
+# Gebeurtenis van meerdere substappen: meerdere bredere concepten, geen volgorde.
+# (In vizier.ttl ook onder opmaak-scopingnota, opmaak-voorontwerp en opmaak-ontwerp.)
+
+gebeurtenis:verslag-planteam a p-plan:Step, skos:Concept;
+    skos:prefLabel "Verslag planteam"@nl;
+    skos:definition "Verslag planteam"@nl;
+    skos:note "Verslag planteam"@nl;
+    skos:inScheme conceptscheme:vizier;
+    p-plan:isStepOfPlan substap:verkenning, substap:opmaak-startnota-procesnota;
+    skos:broader substap:verkenning, substap:opmaak-startnota-procesnota.
+
+
+# Niveau 1: procedurestap startnota (2), voorafgegaan door voorbereiding.
+
+stap:startnota a p-plan:MultiStep, p-plan:Plan, p-plan:Step, skos:Concept;
+    skos:prefLabel "Startnota"@nl;
+    skos:notation "2";
+    skos:inScheme conceptscheme:vizier;
+    p-plan:isStepOfPlan procedure:grup;
+    skos:broader procedure:grup;
+    p-plan:isPrecededBy stap:voorbereiding;
+    skos:narrower substap:opmaak-startnota-procesnota, substap:goedkeuring-startnota-participatieperiode;
+    rdfs:seeAlso <https://www.ejustice.just.fgov.be/eli/decreet/2016/07/01/2016036276/justel>.
+
+substap:opmaak-startnota-procesnota a p-plan:MultiStep, p-plan:Plan, p-plan:Step, skos:Concept;
+    skos:prefLabel "Opmaak startnota en procesnota"@nl;
+    skos:notation "2.1";
+    skos:inScheme conceptscheme:vizier;
+    p-plan:isStepOfPlan stap:startnota;
+    skos:broader stap:startnota;
+    skos:narrower gebeurtenis:voorstel-startnota-kabinet, gebeurtenis:verslag-planteam.
+
+gebeurtenis:voorstel-startnota-kabinet a p-plan:Step, skos:Concept;
+    skos:prefLabel "Voorstel van startnota naar kabinet (eerste keer)"@nl;
+    skos:definition "Voorstel van startnota naar kabinet (eerste keer)"@nl;
+    skos:note "Voorstel van startnota naar kabinet (eerste keer)"@nl;
+    skos:inScheme conceptscheme:vizier;
+    p-plan:isStepOfPlan substap:opmaak-startnota-procesnota;
+    skos:broader substap:opmaak-startnota-procesnota.
+
+substap:goedkeuring-startnota-participatieperiode a p-plan:MultiStep, p-plan:Plan, p-plan:Step, skos:Concept;
+    skos:prefLabel "Goedkeuring startnota en participatieperiode"@nl;
+    skos:notation "2.2";
+    skos:inScheme conceptscheme:vizier;
+    p-plan:isStepOfPlan stap:startnota;
+    skos:broader stap:startnota;
+    p-plan:isPrecededBy substap:opmaak-startnota-procesnota;
+    skos:narrower gebeurtenis:goedkeuring-startnota, gebeurtenis:participatieperiode, gebeurtenis:participatiemoment.
+
+# Een volgorde van 3 gebeurtenissen: goedkeuring -> participatieperiode -> participatiemoment.
+
+gebeurtenis:goedkeuring-startnota a p-plan:Step, skos:Concept;
+    skos:prefLabel "Goedkeuring startnota"@nl;
+    skos:definition "Goedkeuring startnota door de Vlaamse Regering"@nl;
+    skos:note "Goedkeuring startnota door de Vlaamse Regering"@nl;
+    skos:inScheme conceptscheme:vizier;
+    p-plan:isStepOfPlan substap:goedkeuring-startnota-participatieperiode;
+    skos:broader substap:goedkeuring-startnota-participatieperiode.
+
+gebeurtenis:participatieperiode a p-plan:Step, skos:Concept;
+    skos:prefLabel "Participatieperiode"@nl;
+    skos:definition "Participatieperiode"@nl;
+    skos:note "Participatieperiode"@nl;
+    skos:inScheme conceptscheme:vizier;
+    p-plan:isStepOfPlan substap:goedkeuring-startnota-participatieperiode;
+    skos:broader substap:goedkeuring-startnota-participatieperiode;
+    p-plan:isPrecededBy gebeurtenis:goedkeuring-startnota.
+
+gebeurtenis:participatiemoment a p-plan:Step, skos:Concept;
+    skos:prefLabel "Participatiemoment"@nl;
+    skos:definition "Participatiemoment"@nl;
+    skos:note "Participatiemoment"@nl;
+    skos:inScheme conceptscheme:vizier;
+    p-plan:isStepOfPlan substap:goedkeuring-startnota-participatieperiode;
+    skos:broader substap:goedkeuring-startnota-participatieperiode;
+    p-plan:isPrecededBy gebeurtenis:participatieperiode.

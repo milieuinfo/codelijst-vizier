@@ -3,6 +3,7 @@ skos:
   rules :
     skos_rules : /../node_modules/@milieuinfo/maven-metadata-generator-npm/src/n3/skos-rules.n3
     dcterms_rules : /../node_modules/@milieuinfo/maven-metadata-generator-npm/src/n3/dcterms-rules.n3
+    vizier_rules : /main/rules/be/vlaanderen/omgeving/data/id/rule/vizier-rules.n3
   prefixes :
     concept : https://data.omgeving.vlaanderen.be/id/concept/vizier/
     collectie : https://data.omgeving.vlaanderen.be/id/collection/vizier/
@@ -152,6 +153,7 @@ prefixes :
   foaf: http://xmlns.com/foaf/0.1/
   formats: http://www.w3.org/ns/formats/
   frequency: http://publications.europa.eu/resource/authority/frequency/
+  gebeurtenis: https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/
   gemet: http://www.eionet.europa.eu/gemet/concept/
   gml: http://www.opengis.net/ont/gml#
   gsp: http://www.opengis.net/ont/geosparql#
@@ -180,6 +182,7 @@ prefixes :
   ovo: http://data.vlaanderen.be/id/organisatie/
   owl: http://www.w3.org/2002/07/owl#
   p-plan: http://purl.org/net/p-plan#
+  procedure: https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/
   provenancestatement: https://data.omgeving.vlaanderen.be/id/provenancestatement/dataset/
   prov: http://www.w3.org/ns/prov#
   qb: http://purl.org/linked-data/cube#
@@ -204,6 +207,8 @@ prefixes :
   ssd: http://www.w3.org/ns/sparql-service-description#
   ssn: http://www.w3.org/ns/ssn/
   ssn-system: http://www.w3.org/ns/ssn/systems/
+  stap: https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/
+  substap: https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/
   time: http://www.w3.org/2006/time#
   unit: http://qudt.org/vocab/unit/
   vcard: http://www.w3.org/2006/vcard/ns#

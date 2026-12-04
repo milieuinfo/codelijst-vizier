@@ -1,0 +1,9 @@
+@prefix skos:   <http://www.w3.org/2004/02/skos/core#>.
+@prefix p-plan: <http://purl.org/net/p-plan#>.
+
+# Regels voor de codelijst vizier, toegepast bij het genereren (pnpm run create_skos),
+# samen met de SKOS- en DCTERMS-regels uit @milieuinfo/maven-metadata-generator-npm.
+
+# De SKOS-hiërarchie volgt de p-plan-hiërarchie: een stap valt onder het plan waarvan hij een stap is.
+# skos:narrower, skos:broaderTransitive enz. volgen daarna uit de SKOS-regels.
+{ ?step p-plan:isStepOfPlan ?plan } => { ?step skos:broader ?plan }.

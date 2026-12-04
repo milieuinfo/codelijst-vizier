@@ -16,24 +16,25 @@
 @prefix ons:           <https://data.omgeving.vlaanderen.be/id/nodeshape/> .
 @prefix schema:        <http://schema.org/> .
 @prefix foaf:          <http://xmlns.com/foaf/0.1/> .
-@prefix dcat:  <http://www.w3.org/ns/dcat#> .
 @prefix p-plan:        <http://purl.org/net/p-plan#> .
+@prefix conceptscheme: <https://data.omgeving.vlaanderen.be/id/conceptscheme/> .
 
 omg_ont:vizier-ap-constraints
     a               owl:Ontology ;
     rdfs:comment
                     "Specifieert hoe de data in de codelijst vizier te encoderen in RDF (i.e. RDF termen, kardinaliteiten,...)."@en ;
     rdfs:label      "vizier AP Constraints"@en ;
-    dct:abstract    "Het vizier applicatieprofiel specifieert de RDF termen (klassen en properties) en bijhorende constraints die gebruikt worden voor het beschrijven van de codelijst vizier. Het maakt hierbij zoveel mogelijk gebruik van bestaande termen (klassen en properties) uit bestaande vocabularia zoals skos en dcterms."@en ;
+    dct:abstract    "Het vizier applicatieprofiel specifieert de RDF termen (klassen en properties) en bijhorende constraints die gebruikt worden voor het beschrijven van de codelijst vizier. Het maakt hierbij zoveel mogelijk gebruik van bestaande termen (klassen en properties) uit bestaande vocabularia zoals skos en p-plan."@en ;
     dct:alternative "vizier AP Shapes"@en ;
     dct:creator     omg_ag_cl:creator ;
-    dct:description "Dit is de SHACL encodering van het applicatieprofiel van de codelijst vizier."@en ;
+    dct:description "Dit is de SHACL encodering van het applicatieprofiel van de codelijst vizier. Alle concepten zitten in 1 conceptschema met de procedure (p-plan:Plan) als enig topconcept. Daaronder procedurestappen en proceduresubstappen (p-plan:MultiStep) en gebeurtenissen (p-plan:Step); de hiërarchie is dubbel uitgedrukt met p-plan:isStepOfPlan en skos:broader, de volgorde met p-plan:isPrecededBy. Per soort concept legt een gesloten shape de toegelaten eigenschappen, kardinaliteiten, types en IRI-vorm vast. Dit bestand gebruikt enkel SHACL Core. Aanvullende SPARQL-constraints (opeenvolgende notaties, lussen, uniciteit van labels onder hetzelfde bredere concept) staan in vizier-ap-sparql-constraints.ttl."@en ;
     dct:issued      "2026-10-26"^^xsd:date ;
+    dct:modified    "2026-12-04"^^xsd:date ;
     dct:title       "vizier AP Constraints"@en ;
     xkos:belongsTo  omg_dataset:codelijst-vizier ;
     xhv:last        omg_voc:vizier-ap-constraints ;
     owl:sameAs      omg_voc:vizier-ap-constraints ;
-    owl:versionInfo "Versie 0.1.0"@en .
+    owl:versionInfo "Versie 0.3.0"@en .
 
 
 omg_voc:vizier-ap-constraints
@@ -49,312 +50,501 @@ omg_ag_cl:creator
     foaf:lastName "Van Haute";
     foaf:mbox <mailto:geert.vanhaute@vlaanderen.be>.
 
-# Node Shapes
+
+##############################################################################
+# Node Shapes: conceptschema
+##############################################################################
+
 ons:schema
     a                sh:NodeShape ;
     rdfs:label       "conceptschema vizier"@en ;
     sh:name          "conceptschema vizier"@en ;
-    sh:description   "Het schema waarbinnen de concepten van vizier gedefinieerd zijn"@en ;
+    sh:description   "Het enige conceptschema van vizier. Gesloten: enkel type, voorkeurslabel, definitie, opmerking en topconcept zijn toegelaten. Het schema heeft precies 1 topconcept: de procedure (p-plan:Plan)."@en ;
     rdfs:isDefinedBy omg_ont:vizier-ap-constraints, omg_voc:vizier-ap-constraints ;
-    sh:property      omg_ps:conceptscheme_prefLabel, omg_ps:schema_hasTopConcept,
-                     omg_ps:definition, omg_ps:rdf_type;
-
-    sh:targetClass   skos:ConceptScheme .
-
-
-
-ons:collection
-    a                sh:NodeShape ;
-    rdfs:label       "verzameling"@en ;
-    sh:name          "verzameling"@en ;
-    sh:description   "Verzamelingen bundelen concepten met gelijkaardige eigenschappen."@en ;
-    rdfs:isDefinedBy omg_ont:vizier-ap-constraints, omg_voc:vizier-ap-constraints ;
-    sh:property      omg_ps:prefLabel, omg_ps:collection_member,
-                     omg_ps:inScheme, omg_ps:rdf_type;
-
-    sh:targetClass   skos:Collection .
+    sh:targetClass   skos:ConceptScheme ;
+    sh:nodeKind      sh:IRI ;
+    sh:in            ( conceptscheme:vizier ) ;
+    sh:closed        true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property      omg_ps:schema_type, omg_ps:prefLabel, omg_ps:definition_required,
+                     omg_ps:note_required, omg_ps:schema_hasTopConcept,
+                     omg_ps:schema_hasTopConcept_inverse .
 
 
+##############################################################################
+# Node Shapes: gemeenschappelijk voor alle concepten
+##############################################################################
 
 ons:concept
     a                sh:NodeShape ;
     rdfs:label       "concept"@en ;
     sh:name          "concept"@en ;
-    sh:description   "Een concept uit de codelijst vizier."@en ;
+    sh:description   "Wat voor elk concept uit de codelijst vizier geldt. Elk concept is precies 1 van: procedure, procedurestap, proceduresubstap of gebeurtenis (onderscheiden op basis van de IRI); de gesloten shapes hieronder leggen de rest vast."@en ;
     rdfs:isDefinedBy omg_ont:vizier-ap-constraints, omg_voc:vizier-ap-constraints ;
-    sh:property      omg_ps:notation, omg_ps:inScheme,
-                     omg_ps:references, omg_ps:definition,
-                     omg_ps:prefLabel, omg_ps:theme,
-                     omg_ps:topConceptOf, omg_ps:altLabel,
-                     omg_ps:rdf_type, omg_ps:note ;
+    sh:targetClass   skos:Concept ;
+    sh:nodeKind      sh:IRI ;
+    sh:pattern       "^https://data\\.omgeving\\.vlaanderen\\.be/id/concept/vizier/(gebeurtenis|procedure|procedurestap|proceduresubstap)/[a-z0-9]+(-[a-z0-9]+)*$" ;
+    sh:property      omg_ps:concept_type, omg_ps:inScheme, omg_ps:prefLabel,
+                     omg_ps:topConceptOf, omg_ps:topConceptOf_inverse,
+                     omg_ps:broader_narrower_inverse ;
+    sh:xone          ( ons:procedure ons:procedurestap ons:proceduresubstap ons:gebeurtenis ) .
 
-    sh:targetClass   skos:Concept .
 
+##############################################################################
+# Node Shapes: per soort concept (gesloten)
+#
+#   procedure        p-plan:Plan       topconcept
+#   procedurestap    p-plan:MultiStep  isStepOfPlan = broader = procedure
+#   proceduresubstap p-plan:MultiStep  isStepOfPlan = broader = procedurestap
+#   gebeurtenis      p-plan:Step       isStepOfPlan = broader = proceduresubstap(pen)
+#
+# p-plan:MultiStep is een subklasse van zowel p-plan:Plan als p-plan:Step: een
+# (sub)stap is zelf het plan waarvan de onderliggende stappen deel uitmaken.
+##############################################################################
 
-
-ons:plan
+ons:procedure
     a                sh:NodeShape ;
     rdfs:label       "procedure"@en ;
     sh:name          "procedure"@en ;
-    sh:description   "Een procedure (p-plan:Plan) die uit stappen bestaat."@en ;
+    sh:description   "De procedure: skos:Concept en p-plan:Plan, het enige topconcept van het schema. Bestaat uit procedurestappen met precies 1 eerste stap."@en ;
     rdfs:isDefinedBy omg_ont:vizier-ap-constraints, omg_voc:vizier-ap-constraints ;
-    sh:property      omg_ps:prefLabel, omg_ps:rdf_type ;
+    sh:pattern       "^https://data\\.omgeving\\.vlaanderen\\.be/id/concept/vizier/procedure/" ;
+    sh:closed        true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property      [ sh:path rdf:type ; sh:in ( skos:Concept p-plan:Plan ) ; sh:minCount 2 ; sh:maxCount 2 ] ,
+                     omg_ps:inScheme, omg_ps:prefLabel, omg_ps:definition_required, omg_ps:note_required,
+                     omg_ps:seeAlso, omg_ps:topConceptOf_required,
+                     omg_ps:narrowerTransitive, omg_ps:semanticRelation ,
+                     [ sh:path skos:broader ; sh:maxCount 0 ] ,
+                     [ sh:path        skos:narrower ;
+                       sh:minCount    1 ;
+                       sh:nodeKind    sh:IRI ;
+                       sh:pattern     "^https://data\\.omgeving\\.vlaanderen\\.be/id/concept/vizier/procedurestap/" ;
+                       sh:description "De specifiekere concepten van de procedure zijn procedurestappen."@en ] ,
+                     [ sh:path [ sh:inversePath p-plan:isStepOfPlan ] ; sh:equals skos:narrower ;
+                       sh:description "De stappen van de procedure zijn precies haar specifiekere concepten."@en ] ,
+                     omg_ps:first_step .
 
-    sh:targetClass   p-plan:Plan .
 
-
-
-ons:step
+ons:procedurestap
     a                sh:NodeShape ;
     rdfs:label       "procedurestap"@en ;
     sh:name          "procedurestap"@en ;
-    sh:description   "Een stap (p-plan:Step) van een procedure."@en ;
+    sh:description   "Een stap van de procedure: skos:Concept, p-plan:Plan, p-plan:Step en p-plan:MultiStep, met een volgnummer (notatie). Bestaat uit proceduresubstappen met precies 1 eerste substap."@en ;
     rdfs:isDefinedBy omg_ont:vizier-ap-constraints, omg_voc:vizier-ap-constraints ;
-    sh:property      omg_ps:isStepOfPlan, omg_ps:isPrecededBy ;
+    sh:pattern       "^https://data\\.omgeving\\.vlaanderen\\.be/id/concept/vizier/procedurestap/" ;
+    sh:closed        true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property      omg_ps:multistep_type,
+                     omg_ps:inScheme, omg_ps:prefLabel, omg_ps:definition_optional, omg_ps:note_optional,
+                     omg_ps:seeAlso, omg_ps:isStepOfPlan_single, omg_ps:isPrecededBy, omg_ps:broader_equals_isStepOfPlan,
+                     omg_ps:broaderTransitive, omg_ps:narrowerTransitive, omg_ps:semanticRelation,
+                     [ sh:path skos:topConceptOf ; sh:maxCount 0 ] ,
+                     [ sh:path ( skos:broader skos:topConceptOf ) ; sh:minCount 1 ;
+                       sh:description "Een procedurestap is een stap van de procedure (het topconcept)."@en ] ,
+                     [ sh:path skos:notation ; sh:minCount 1 ; sh:maxCount 1 ;
+                       sh:datatype xsd:string ; sh:pattern "^[1-9][0-9]*$" ;
+                       sh:description "Volgnummer van de procedurestap, bv. 3."@en ] ,
+                     [ sh:path        p-plan:isPrecededBy ;
+                       sh:pattern     "^https://data\\.omgeving\\.vlaanderen\\.be/id/concept/vizier/procedurestap/" ;
+                       sh:description "Een procedurestap wordt voorafgegaan door een procedurestap."@en ] ,
+                     [ sh:path        skos:narrower ;
+                       sh:minCount    1 ;
+                       sh:nodeKind    sh:IRI ;
+                       sh:pattern     "^https://data\\.omgeving\\.vlaanderen\\.be/id/concept/vizier/proceduresubstap/" ;
+                       sh:description "De specifiekere concepten van een procedurestap zijn proceduresubstappen."@en ] ,
+                     [ sh:path [ sh:inversePath p-plan:isStepOfPlan ] ; sh:equals skos:narrower ;
+                       sh:description "De stappen van de procedurestap zijn precies haar specifiekere concepten."@en ] ,
+                     omg_ps:first_step .
 
-    sh:targetClass   p-plan:Step .
+
+ons:proceduresubstap
+    a                sh:NodeShape ;
+    rdfs:label       "proceduresubstap"@en ;
+    sh:name          "proceduresubstap"@en ;
+    sh:description   "Een substap van een procedurestap: skos:Concept, p-plan:Plan, p-plan:Step en p-plan:MultiStep, met een samengestelde notatie (bv. 3.2). Kan gebeurtenissen als stappen hebben."@en ;
+    rdfs:isDefinedBy omg_ont:vizier-ap-constraints, omg_voc:vizier-ap-constraints ;
+    sh:pattern       "^https://data\\.omgeving\\.vlaanderen\\.be/id/concept/vizier/proceduresubstap/" ;
+    sh:closed        true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property      omg_ps:multistep_type,
+                     omg_ps:inScheme, omg_ps:prefLabel, omg_ps:definition_optional, omg_ps:note_optional,
+                     omg_ps:seeAlso, omg_ps:isStepOfPlan_single, omg_ps:isPrecededBy, omg_ps:broader_equals_isStepOfPlan,
+                     omg_ps:broaderTransitive, omg_ps:narrowerTransitive, omg_ps:semanticRelation,
+                     [ sh:path skos:topConceptOf ; sh:maxCount 0 ] ,
+                     [ sh:path        skos:broader ;
+                       sh:pattern     "^https://data\\.omgeving\\.vlaanderen\\.be/id/concept/vizier/procedurestap/" ;
+                       sh:description "Het bredere concept van een proceduresubstap is een procedurestap."@en ] ,
+                     [ sh:path skos:notation ; sh:minCount 1 ; sh:maxCount 1 ;
+                       sh:datatype xsd:string ; sh:pattern "^[1-9][0-9]*\\.[1-9][0-9]*$" ;
+                       sh:description "Notatie van de substap: volgnummer van de procedurestap, punt, volgnummer van de substap, bv. 3.2."@en ] ,
+                     [ sh:path        p-plan:isPrecededBy ;
+                       sh:pattern     "^https://data\\.omgeving\\.vlaanderen\\.be/id/concept/vizier/proceduresubstap/" ;
+                       sh:description "Een proceduresubstap wordt voorafgegaan door een proceduresubstap."@en ] ,
+                     [ sh:path        skos:narrower ;
+                       sh:nodeKind    sh:IRI ;
+                       sh:pattern     "^https://data\\.omgeving\\.vlaanderen\\.be/id/concept/vizier/gebeurtenis/" ;
+                       sh:description "De specifiekere concepten van een proceduresubstap zijn gebeurtenissen."@en ] ,
+                     [ sh:path [ sh:inversePath p-plan:isStepOfPlan ] ; sh:equals skos:narrower ;
+                       sh:description "De stappen van de proceduresubstap zijn precies haar specifiekere concepten."@en ] .
 
 
+ons:gebeurtenis
+    a                sh:NodeShape ;
+    rdfs:label       "tijdlijngebeurtenis"@en ;
+    sh:name          "tijdlijngebeurtenis"@en ;
+    sh:description   "Een gebeurtenis op de tijdlijn: skos:Concept en p-plan:Step, met definitie. Een stap van minstens 1 proceduresubstap; een gebeurtenis die bij meerdere substappen hoort (bv. verslag planteam) heeft meerdere bredere concepten en geen plaats in een volgorde."@en ;
+    rdfs:isDefinedBy omg_ont:vizier-ap-constraints, omg_voc:vizier-ap-constraints ;
+    sh:pattern       "^https://data\\.omgeving\\.vlaanderen\\.be/id/concept/vizier/gebeurtenis/" ;
+    sh:closed        true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property      [ sh:path rdf:type ; sh:in ( skos:Concept p-plan:Step ) ; sh:minCount 2 ; sh:maxCount 2 ] ,
+                     omg_ps:inScheme, omg_ps:prefLabel, omg_ps:definition_required, omg_ps:note_required,
+                     omg_ps:isStepOfPlan, omg_ps:isPrecededBy, omg_ps:broader_equals_isStepOfPlan,
+                     omg_ps:broaderTransitive, omg_ps:semanticRelation,
+                     [ sh:path skos:topConceptOf ; sh:maxCount 0 ] ,
+                     [ sh:path skos:narrower ; sh:maxCount 0 ] ,
+                     [ sh:path        skos:broader ;
+                       sh:pattern     "^https://data\\.omgeving\\.vlaanderen\\.be/id/concept/vizier/proceduresubstap/" ;
+                       sh:description "De bredere concepten van een gebeurtenis zijn proceduresubstappen."@en ] ,
+                     [ sh:path        p-plan:isPrecededBy ;
+                       sh:pattern     "^https://data\\.omgeving\\.vlaanderen\\.be/id/concept/vizier/gebeurtenis/" ;
+                       sh:description "Een gebeurtenis wordt voorafgegaan door een gebeurtenis."@en ] ;
+    sh:or            ( [ sh:path p-plan:isPrecededBy ; sh:maxCount 0 ]
+                       [ sh:path p-plan:isStepOfPlan ; sh:maxCount 1 ;
+                         sh:description "Enkel een gebeurtenis van precies 1 substap kan in een volgorde staan."@en ] ) .
+
+
+##############################################################################
+# Node Shapes: p-plan klassen
+##############################################################################
+
+ons:plan
+    a                sh:NodeShape ;
+    rdfs:label       "plan (p-plan)"@en ;
+    sh:name          "plan (p-plan)"@en ;
+    sh:description   "Elke p-plan:Plan is de procedure, een procedurestap of een proceduresubstap."@en ;
+    rdfs:isDefinedBy omg_ont:vizier-ap-constraints, omg_voc:vizier-ap-constraints ;
+    sh:targetClass   p-plan:Plan ;
+    sh:pattern       "^https://data\\.omgeving\\.vlaanderen\\.be/id/concept/vizier/(procedure|procedurestap|proceduresubstap)/" .
+
+ons:step
+    a                sh:NodeShape ;
+    rdfs:label       "stap (p-plan)"@en ;
+    sh:name          "stap (p-plan)"@en ;
+    sh:description   "Elke p-plan:Step is een procedurestap, proceduresubstap of gebeurtenis, is een stap van minstens 1 plan, en wordt hoogstens voorafgegaan door 1 stap van hetzelfde plan."@en ;
+    rdfs:isDefinedBy omg_ont:vizier-ap-constraints, omg_voc:vizier-ap-constraints ;
+    sh:targetClass   p-plan:Step ;
+    sh:pattern       "^https://data\\.omgeving\\.vlaanderen\\.be/id/concept/vizier/(procedurestap|proceduresubstap|gebeurtenis)/" ;
+    sh:property      omg_ps:isStepOfPlan, omg_ps:isPrecededBy, omg_ps:isFollowedBy ;
+    sh:or            ( [ sh:path p-plan:isPrecededBy ; sh:maxCount 0 ]
+                       [ sh:path ( p-plan:isPrecededBy p-plan:isStepOfPlan ) ; sh:equals p-plan:isStepOfPlan ;
+                         sh:description "De voorafgaande stap hoort bij hetzelfde plan."@en ] ) .
 
 ons:multistep
     a                sh:NodeShape ;
-    rdfs:label       "samengestelde procedurestap"@en ;
-    sh:name          "samengestelde procedurestap"@en ;
-    sh:description   "Een stap (p-plan:MultiStep) die zelf als deelprocedure uitgewerkt is."@en ;
+    rdfs:label       "samengestelde stap (p-plan)"@en ;
+    sh:name          "samengestelde stap (p-plan)"@en ;
+    sh:description   "Elke p-plan:MultiStep is een procedurestap of proceduresubstap."@en ;
     rdfs:isDefinedBy omg_ont:vizier-ap-constraints, omg_voc:vizier-ap-constraints ;
-    sh:property      omg_ps:isDecomposedAsPlan ;
+    sh:targetClass   p-plan:MultiStep ;
+    sh:pattern       "^https://data\\.omgeving\\.vlaanderen\\.be/id/concept/vizier/(procedurestap|proceduresubstap)/" ;
+    sh:property      omg_ps:multistep_type .
 
-    sh:targetClass   p-plan:MultiStep .
 
-
+##############################################################################
 # Property Shapes
+##############################################################################
 
-omg_ps:rdf_type
+omg_ps:schema_type
     a                sh:PropertyShape ;
     rdfs:label       "rdf type"@en ;
     sh:name          "rdf type"@en ;
-    sh:description   "Aanduiding dat een bron een instantie van een bepaalde klasse is."@en ;
+    sh:description   "Een conceptschema is uitsluitend een skos:ConceptScheme."@en ;
     rdfs:isDefinedBy omg_ont:vizier-ap-constraints, omg_voc:vizier-ap-constraints ;
-
+    sh:path          rdf:type ;
+    sh:hasValue      skos:ConceptScheme ;
     sh:minCount      1 ;
+    sh:maxCount      1 .
+
+omg_ps:concept_type
+    a                sh:PropertyShape ;
+    rdfs:label       "rdf type"@en ;
+    sh:name          "rdf type"@en ;
+    sh:description   "Toegelaten types voor een concept."@en ;
+    rdfs:isDefinedBy omg_ont:vizier-ap-constraints, omg_voc:vizier-ap-constraints ;
+    sh:path          rdf:type ;
     sh:nodeKind      sh:IRI ;
-    sh:path          rdf:type .
+    sh:in            ( skos:Concept p-plan:Plan p-plan:Step p-plan:MultiStep ) ;
+    sh:minCount      2 ;
+    sh:maxCount      4 .
 
-
-omg_ps:topConceptOf
+omg_ps:multistep_type
     a                sh:PropertyShape ;
-    rdfs:label       "topconcept van"@en ;
-    sh:name          "topconcept van"@en ;
-    sh:description   "De relatie tussen een concept en het schema, waarvan het een topconcept is."@en ;
+    rdfs:label       "rdf type (samengestelde stap)"@en ;
+    sh:name          "rdf type (samengestelde stap)"@en ;
+    sh:description   "Een samengestelde stap is skos:Concept, p-plan:Plan, p-plan:Step en p-plan:MultiStep. De supertypes van p-plan:MultiStep staan expliciet in de data, zodat validatie geen inferentie nodig heeft."@en ;
     rdfs:isDefinedBy omg_ont:vizier-ap-constraints, omg_voc:vizier-ap-constraints ;
-    sh:class         skos:ConceptScheme ;
-    sh:maxCount      1 ;
-    sh:nodeKind      sh:IRI ;
-    sh:path          skos:topConceptOf .
-
-
-omg_ps:theme
-        a                sh:PropertyShape ;
-    rdfs:label       "thema"@en ;
-    sh:name          "thema"@en ;
-    sh:description   "De relatie naar een europees thema"@en ;
-    rdfs:isDefinedBy omg_ont:vizier-ap-constraints, omg_voc:vizier-ap-constraints ;
-    sh:nodeKind      sh:IRI ;
-    sh:path          dcat:theme .
-
-#omg_ps:narrower
-#    a                sh:PropertyShape ;
-#    rdfs:label       "specifieker concept"@en ;
-#    sh:name          "specifieker concept"@en ;
-#    sh:description   "De relatie tussen een concept en een nauwer, specifieker concept binnen hetzelfde schema."@en ;
-#    rdfs:isDefinedBy omg_ont:vizier-ap-constraints, omg_voc:vizier-ap-constraints ;
-#    sh:class         skos:Concept ;
-#    sh:nodeKind      sh:IRI ;
-#    sh:path          skos:narrower .
-
-#omg_ps:broader
-#    a                sh:PropertyShape ;
-#    rdfs:label       "breder concept"@en ;
-#    sh:name          "breder concept"@en ;
-#    sh:description   "De relatie tussen een concept en een breder, minder specifiek concept binnen hetzelfde schema."@en ;
-#    rdfs:isDefinedBy omg_ont:vizier-ap-constraints, omg_voc:vizier-ap-constraints ;
-#    sh:class         skos:Concept ;
-#    sh:maxCount      1 ;
-#    sh:nodeKind      sh:IRI ;
-#    sh:path          skos:broader .
-
-
-omg_ps:altLabel
-    a                sh:PropertyShape ;
-    rdfs:label       "alternatief label"@en ;
-    sh:name          "alternatief label"@en ;
-    sh:description   "Een alternatief lexicaal label voor een bepaalde bron."@en ;
-    rdfs:isDefinedBy omg_ont:vizier-ap-constraints, omg_voc:vizier-ap-constraints ;
-    sh:datatype      rdf:langString ;
-    sh:languageIn    ( "nl" "en" ) ;
-    sh:nodeKind      sh:Literal ;
-    sh:path          skos:altLabel .
-
-omg_ps:collection_member
-    a                sh:PropertyShape ;
-    rdfs:label       "onderdeel"@en ;
-    sh:name          "onderdeel"@en ;
-    sh:description   "Een collectie heeft minstens 1 onderdeel."@en ;
-    rdfs:isDefinedBy omg_ont:vizier-ap-constraints, omg_voc:vizier-ap-constraints ;
-    sh:class         skos:Concept ;
-    sh:minCount      1 ;
-    sh:nodeKind      sh:IRI ;
-    sh:path          skos:member .
-
-
-
-#omg_ps:exactMatch
-#    a                sh:PropertyShape ;
-#    rdfs:label       "heeft exacte overeenkomst"@en ;
-#    sh:name          "heeft exacte overeenkomst"@en ;
-#    sh:description   "skos:exactMatch wordt gebruikt om twee concepten te koppelen, wat aangeeft dat er een hoge mate van vertrouwen bestaat dat de concepten onderling uitwisselbaar kunnen worden gebruikt in een breed scala aan toepassingen voor het ophalen van informatie. skos:exactMatch is een transitieve eigenschap en is een subeigenschap van skos:closeMatch"@en ;
-#    rdfs:isDefinedBy omg_ont:vizier-ap-constraints, omg_voc:vizier-ap-constraints ;
-#    sh:nodeKind      sh:IRI ;
-#    sh:path          skos:exactMatch .
-
-omg_ps:notation
-    a                sh:PropertyShape ;
-    rdfs:label       "notatie"@en ;
-    sh:name          "notatie"@en ;
-    sh:description   "Een notatie, ook wel classificatiecode genoemd, is een reeks tekens die wordt gebruikt om een concept op unieke wijze te identificeren binnen de context van dit schema."@en ;
-    rdfs:isDefinedBy omg_ont:vizier-ap-constraints, omg_voc:vizier-ap-constraints ;
-    sh:datatype      xsd:string ;
-    sh:nodeKind      sh:Literal ;
-    sh:property      omg_ps:unique_notation ;
-    sh:path          skos:notation .
-
-omg_ps:unique_notation
-    a                  sh:PropertyShape ;
-    rdfs:label         "unieke notatie"@en ;
-    sh:name            "unieke notatie"@en ;
-    sh:description     "Een notatie, ook wel classificatiecode genoemd, is een reeks tekens die wordt gebruikt om een concept op unieke wijze te identificeren binnen de context van dit schema. Er kan vanuit verschillende classificatiesystemen, met meerdere notaties verwezen worden naar een concept, maar een notatie is uniek voor een concept, ttz. vanuit 1 notatie kan slechts naar 1 concept worden verwezen."@en ;
-    rdfs:isDefinedBy   omg_ont:vizier-ap-constraints, omg_voc:vizier-ap-constraints ;
-    sh:nodeKind        sh:IRI ;
-    sh:targetObjectsOf skos:notation ;
-    sh:path            [ sh:inversePath skos:notation ] ;
-    sh:minCount        1 ;
-    sh:maxCount        1 .
-
-omg_ps:schema_hasTopConcept
-    a                sh:PropertyShape ;
-    rdfs:label       "heeft topconcept"@en ;
-    sh:name          "heeft topconcept"@en ;
-    sh:description   "Verbindt een conceptschema met een concept dat bovenaan in een 'broader/narrower' hierarchie staat en voorziet aldus een ingang tot die hierarchie."@en ;
-    rdfs:isDefinedBy omg_ont:vizier-ap-constraints, omg_voc:vizier-ap-constraints ;
-    sh:class         skos:Concept ;
-    sh:minCount      1 ;
-    sh:nodeKind      sh:IRI ;
-    sh:path          skos:hasTopConcept .
-
-
-omg_ps:references
-    a                sh:PropertyShape ;
-    rdfs:label       "wordt vermeld in"@en ;
-    sh:name          "wordt vermeld in"@en ;
-    sh:description   "Verwijzing naar een bron waarin het concept vermeld wordt."@en ;
-    rdfs:isDefinedBy omg_ont:vizier-ap-constraints, omg_voc:vizier-ap-constraints ;
-    sh:nodeKind      sh:IRI ;
-    sh:path          dct:references .
-
-omg_ps:definition
-    a                sh:PropertyShape ;
-    rdfs:label       "definitie"@en ;
-    sh:name          "definitie"@en ;
-    sh:description   "Een uitspraak over de betekenis van het concept, de collectie of het schema."@en ;
-    rdfs:isDefinedBy omg_ont:vizier-ap-constraints, omg_voc:vizier-ap-constraints ;
-    sh:datatype      rdf:langString ;
-    sh:languageIn    ( "nl" "en" ) ;
-    sh:maxCount      2 ;
-    sh:nodeKind      sh:Literal ;
-    sh:path          skos:definition .
-
-omg_ps:note
-    a                sh:PropertyShape ;
-    rdfs:label       "note"@en ;
-    sh:name          "note"@en ;
-    sh:description   "Een uitspraak over de betekenis van het concept, de collectie of het schema."@en ;
-    rdfs:isDefinedBy omg_ont:vizier-ap-constraints, omg_voc:vizier-ap-constraints ;
-    sh:datatype      rdf:langString ;
-    sh:languageIn    ( "nl" "en" ) ;
-    sh:nodeKind      sh:Literal ;
-    sh:path          skos:note .
+    sh:path          rdf:type ;
+    sh:in            ( skos:Concept p-plan:Plan p-plan:Step p-plan:MultiStep ) ;
+    sh:minCount      4 ;
+    sh:maxCount      4 .
 
 omg_ps:prefLabel
     a                sh:PropertyShape ;
     rdfs:label       "voorkeurslabel"@en ;
     sh:name          "voorkeurslabel"@en ;
-    sh:description   "Het voorkeurslabel in de Nederlandse taal. Slechts 1 voorkeurslabel is toegelaten."@en ;
+    sh:description   "Precies 1 voorkeurslabel in het Nederlands, zonder witruimte vooraan, achteraan of dubbel."@en ;
     rdfs:isDefinedBy omg_ont:vizier-ap-constraints, omg_voc:vizier-ap-constraints ;
+    sh:path          skos:prefLabel ;
+    sh:nodeKind      sh:Literal ;
     sh:datatype      rdf:langString ;
     sh:languageIn    ( "nl" ) ;
-    sh:maxCount      1 ;
+    sh:pattern       "^\\S+( \\S+)*$" ;
     sh:minCount      1 ;
-    sh:nodeKind      sh:Literal ;
-    sh:path          skos:prefLabel .
+    sh:maxCount      1 .
 
-
-omg_ps:conceptscheme_prefLabel
+omg_ps:definition_required
     a                sh:PropertyShape ;
-    rdfs:label       "voorkeurslabel"@en ;
-    sh:name          "voorkeurslabel"@en ;
-    sh:description   "Het voorkeurslabel."@en ;
+    rdfs:label       "definitie"@en ;
+    sh:name          "definitie"@en ;
+    sh:description   "Precies 1 definitie in het Nederlands."@en ;
     rdfs:isDefinedBy omg_ont:vizier-ap-constraints, omg_voc:vizier-ap-constraints ;
-    sh:datatype      rdf:langString ;
-    sh:languageIn    ( "en" "nl" ) ;
-    sh:uniqueLang true ;
-    sh:maxCount      2 ;
-    sh:minCount      1 ;
+    sh:path          skos:definition ;
     sh:nodeKind      sh:Literal ;
-    sh:path          skos:prefLabel .
+    sh:datatype      rdf:langString ;
+    sh:languageIn    ( "nl" ) ;
+    sh:pattern       "^\\S+( \\S+)*$" ;
+    sh:minCount      1 ;
+    sh:maxCount      1 .
+
+omg_ps:definition_optional
+    a                sh:PropertyShape ;
+    rdfs:label       "definitie (optioneel)"@en ;
+    sh:name          "definitie (optioneel)"@en ;
+    sh:description   "Hoogstens 1 definitie in het Nederlands."@en ;
+    rdfs:isDefinedBy omg_ont:vizier-ap-constraints, omg_voc:vizier-ap-constraints ;
+    sh:path          skos:definition ;
+    sh:nodeKind      sh:Literal ;
+    sh:datatype      rdf:langString ;
+    sh:languageIn    ( "nl" ) ;
+    sh:pattern       "^\\S+( \\S+)*$" ;
+    sh:maxCount      1 .
+
+omg_ps:note_required
+    a                sh:PropertyShape ;
+    rdfs:label       "opmerking"@en ;
+    sh:name          "opmerking"@en ;
+    sh:description   "Precies 1 opmerking in het Nederlands."@en ;
+    rdfs:isDefinedBy omg_ont:vizier-ap-constraints, omg_voc:vizier-ap-constraints ;
+    sh:path          skos:note ;
+    sh:nodeKind      sh:Literal ;
+    sh:datatype      rdf:langString ;
+    sh:languageIn    ( "nl" ) ;
+    sh:pattern       "^\\S+( \\S+)*$" ;
+    sh:minCount      1 ;
+    sh:maxCount      1 .
+
+omg_ps:note_optional
+    a                sh:PropertyShape ;
+    rdfs:label       "opmerking (optioneel)"@en ;
+    sh:name          "opmerking (optioneel)"@en ;
+    sh:description   "Hoogstens 1 opmerking in het Nederlands; afgeleid uit de definitie."@en ;
+    rdfs:isDefinedBy omg_ont:vizier-ap-constraints, omg_voc:vizier-ap-constraints ;
+    sh:path          skos:note ;
+    sh:nodeKind      sh:Literal ;
+    sh:datatype      rdf:langString ;
+    sh:languageIn    ( "nl" ) ;
+    sh:pattern       "^\\S+( \\S+)*$" ;
+    sh:maxCount      1 .
 
 omg_ps:inScheme
     a                sh:PropertyShape ;
     rdfs:label       "is in schema"@en ;
     sh:name          "is in schema"@en ;
-    sh:description   "Drukt de relatie uit tussen een 'resource' en het schema dat het bevat."@en ;
+    sh:description   "Elk concept hoort bij het conceptschema vizier."@en ;
     rdfs:isDefinedBy omg_ont:vizier-ap-constraints, omg_voc:vizier-ap-constraints ;
+    sh:path          skos:inScheme ;
+    sh:nodeKind      sh:IRI ;
     sh:class         skos:ConceptScheme ;
-    sh:maxCount      1 ;
+    sh:hasValue      conceptscheme:vizier ;
+    sh:minCount      1 ;
+    sh:maxCount      1 .
+
+omg_ps:topConceptOf
+    a                sh:PropertyShape ;
+    rdfs:label       "topconcept van"@en ;
+    sh:name          "topconcept van"@en ;
+    sh:description   "Een concept is hoogstens topconcept van 1 schema."@en ;
+    rdfs:isDefinedBy omg_ont:vizier-ap-constraints, omg_voc:vizier-ap-constraints ;
+    sh:path          skos:topConceptOf ;
+    sh:nodeKind      sh:IRI ;
+    sh:class         skos:ConceptScheme ;
+    sh:maxCount      1 .
+
+omg_ps:topConceptOf_required
+    a                sh:PropertyShape ;
+    rdfs:label       "topconcept van eigen schema"@en ;
+    sh:name          "topconcept van eigen schema"@en ;
+    sh:description   "Het concept is topconcept van precies het schema waarin het zit."@en ;
+    rdfs:isDefinedBy omg_ont:vizier-ap-constraints, omg_voc:vizier-ap-constraints ;
+    sh:path          skos:topConceptOf ;
+    sh:minCount      1 ;
+    sh:equals        skos:inScheme .
+
+omg_ps:topConceptOf_inverse
+    a                sh:PropertyShape ;
+    rdfs:label       "topconcept van (invers)"@en ;
+    sh:name          "topconcept van (invers)"@en ;
+    sh:description   "skos:topConceptOf en skos:hasTopConcept zijn elkaars inverse: beide richtingen moeten aanwezig zijn."@en ;
+    rdfs:isDefinedBy omg_ont:vizier-ap-constraints, omg_voc:vizier-ap-constraints ;
+    sh:path          [ sh:inversePath skos:hasTopConcept ] ;
+    sh:equals        skos:topConceptOf .
+
+omg_ps:schema_hasTopConcept
+    a                sh:PropertyShape ;
+    rdfs:label       "heeft topconcept"@en ;
+    sh:name          "heeft topconcept"@en ;
+    sh:description   "Het conceptschema heeft precies 1 topconcept: de procedure (p-plan:Plan)."@en ;
+    rdfs:isDefinedBy omg_ont:vizier-ap-constraints, omg_voc:vizier-ap-constraints ;
+    sh:path          skos:hasTopConcept ;
+    sh:nodeKind      sh:IRI ;
+    sh:class         p-plan:Plan ;
+    sh:minCount      1 ;
+    sh:maxCount      1 .
+
+omg_ps:schema_hasTopConcept_inverse
+    a                sh:PropertyShape ;
+    rdfs:label       "heeft topconcept (invers)"@en ;
+    sh:name          "heeft topconcept (invers)"@en ;
+    sh:description   "skos:hasTopConcept en skos:topConceptOf zijn elkaars inverse: beide richtingen moeten aanwezig zijn."@en ;
+    rdfs:isDefinedBy omg_ont:vizier-ap-constraints, omg_voc:vizier-ap-constraints ;
+    sh:path          [ sh:inversePath skos:topConceptOf ] ;
+    sh:equals        skos:hasTopConcept .
+
+omg_ps:broader_narrower_inverse
+    a                sh:PropertyShape ;
+    rdfs:label       "breder/specifieker (invers)"@en ;
+    sh:name          "breder/specifieker (invers)"@en ;
+    sh:description   "skos:broader en skos:narrower zijn elkaars inverse: beide richtingen moeten aanwezig zijn."@en ;
+    rdfs:isDefinedBy omg_ont:vizier-ap-constraints, omg_voc:vizier-ap-constraints ;
+    sh:path          [ sh:inversePath skos:narrower ] ;
+    sh:equals        skos:broader .
+
+omg_ps:broader_equals_isStepOfPlan
+    a                sh:PropertyShape ;
+    rdfs:label       "breder = is stap van"@en ;
+    sh:name          "breder = is stap van"@en ;
+    sh:description   "De SKOS-hiërarchie volgt de p-plan-hiërarchie: de bredere concepten van een stap zijn precies de plannen waarvan hij een stap is."@en ;
+    rdfs:isDefinedBy omg_ont:vizier-ap-constraints, omg_voc:vizier-ap-constraints ;
+    sh:path          skos:broader ;
     sh:minCount      1 ;
     sh:nodeKind      sh:IRI ;
-    sh:path          skos:inScheme .
+    sh:equals        p-plan:isStepOfPlan .
 
+omg_ps:broaderTransitive
+    a                sh:PropertyShape ;
+    rdfs:label       "breder (transitief)"@en ;
+    sh:name          "breder (transitief)"@en ;
+    sh:description   "Afgeleid uit skos:broader."@en ;
+    rdfs:isDefinedBy omg_ont:vizier-ap-constraints, omg_voc:vizier-ap-constraints ;
+    sh:path          skos:broaderTransitive ;
+    sh:nodeKind      sh:IRI ;
+    sh:class         skos:Concept .
+
+omg_ps:narrowerTransitive
+    a                sh:PropertyShape ;
+    rdfs:label       "specifieker (transitief)"@en ;
+    sh:name          "specifieker (transitief)"@en ;
+    sh:description   "Afgeleid uit skos:narrower."@en ;
+    rdfs:isDefinedBy omg_ont:vizier-ap-constraints, omg_voc:vizier-ap-constraints ;
+    sh:path          skos:narrowerTransitive ;
+    sh:nodeKind      sh:IRI ;
+    sh:class         skos:Concept .
+
+omg_ps:semanticRelation
+    a                sh:PropertyShape ;
+    rdfs:label       "semantische relatie"@en ;
+    sh:name          "semantische relatie"@en ;
+    sh:description   "Afgeleid uit de hiërarchische relaties."@en ;
+    rdfs:isDefinedBy omg_ont:vizier-ap-constraints, omg_voc:vizier-ap-constraints ;
+    sh:path          skos:semanticRelation ;
+    sh:nodeKind      sh:IRI ;
+    sh:class         skos:Concept .
+
+omg_ps:seeAlso
+    a                sh:PropertyShape ;
+    rdfs:label       "zie ook"@en ;
+    sh:name          "zie ook"@en ;
+    sh:description   "Hoogstens 1 verwijzing naar de wettekst op ejustice (ELI)."@en ;
+    rdfs:isDefinedBy omg_ont:vizier-ap-constraints, omg_voc:vizier-ap-constraints ;
+    sh:path          rdfs:seeAlso ;
+    sh:nodeKind      sh:IRI ;
+    sh:pattern       "^https://www\\.ejustice\\.just\\.fgov\\.be/eli/" ;
+    sh:maxCount      1 .
+
+omg_ps:unique_notation
+    a                  sh:PropertyShape ;
+    rdfs:label         "unieke notatie"@en ;
+    sh:name            "unieke notatie"@en ;
+    sh:description     "Een notatie is uniek voor een concept: vanuit 1 notatie kan slechts naar 1 concept worden verwezen."@en ;
+    rdfs:isDefinedBy   omg_ont:vizier-ap-constraints, omg_voc:vizier-ap-constraints ;
+    sh:targetObjectsOf skos:notation ;
+    sh:path            [ sh:inversePath skos:notation ] ;
+    sh:nodeKind        sh:IRI ;
+    sh:minCount        1 ;
+    sh:maxCount        1 .
 
 omg_ps:isStepOfPlan
     a                sh:PropertyShape ;
-    rdfs:label       "is stap van procedure"@en ;
-    sh:name          "is stap van procedure"@en ;
-    sh:description   "De procedure (p-plan:Plan) waarvan de stap deel uitmaakt. Een stap hoort bij precies 1 procedure."@en ;
+    rdfs:label       "is stap van"@en ;
+    sh:name          "is stap van"@en ;
+    sh:description   "Het plan (p-plan:Plan) waarvan de stap deel uitmaakt: minstens 1."@en ;
     rdfs:isDefinedBy omg_ont:vizier-ap-constraints, omg_voc:vizier-ap-constraints ;
+    sh:path          p-plan:isStepOfPlan ;
+    sh:nodeKind      sh:IRI ;
+    sh:class         p-plan:Plan ;
+    sh:minCount      1 .
+
+omg_ps:isStepOfPlan_single
+    a                sh:PropertyShape ;
+    rdfs:label       "is stap van precies 1 plan"@en ;
+    sh:name          "is stap van precies 1 plan"@en ;
+    sh:description   "Een procedurestap of proceduresubstap is een stap van precies 1 plan."@en ;
+    rdfs:isDefinedBy omg_ont:vizier-ap-constraints, omg_voc:vizier-ap-constraints ;
+    sh:path          p-plan:isStepOfPlan ;
+    sh:nodeKind      sh:IRI ;
     sh:class         p-plan:Plan ;
     sh:minCount      1 ;
-    sh:maxCount      1 ;
-    sh:nodeKind      sh:IRI ;
-    sh:path          p-plan:isStepOfPlan .
+    sh:maxCount      1 .
 
 omg_ps:isPrecededBy
     a                sh:PropertyShape ;
     rdfs:label       "wordt voorafgegaan door"@en ;
     sh:name          "wordt voorafgegaan door"@en ;
-    sh:description   "De stap die aan deze stap voorafgaat binnen dezelfde procedure."@en ;
+    sh:description   "Hoogstens 1 stap gaat aan deze stap vooraf."@en ;
     rdfs:isDefinedBy omg_ont:vizier-ap-constraints, omg_voc:vizier-ap-constraints ;
+    sh:path          p-plan:isPrecededBy ;
+    sh:nodeKind      sh:IRI ;
     sh:class         p-plan:Step ;
-    sh:nodeKind      sh:IRI ;
-    sh:path          p-plan:isPrecededBy .
+    sh:maxCount      1 .
 
-omg_ps:isDecomposedAsPlan
+omg_ps:isFollowedBy
     a                sh:PropertyShape ;
-    rdfs:label       "is uitgewerkt als deelprocedure"@en ;
-    sh:name          "is uitgewerkt als deelprocedure"@en ;
-    sh:description   "De deelprocedure (p-plan:Plan) waarin een samengestelde stap uitgewerkt is."@en ;
+    rdfs:label       "wordt gevolgd door"@en ;
+    sh:name          "wordt gevolgd door"@en ;
+    sh:description   "De stappen van een plan vormen een lineaire keten: hoogstens 1 stap volgt op een stap."@en ;
     rdfs:isDefinedBy omg_ont:vizier-ap-constraints, omg_voc:vizier-ap-constraints ;
-    sh:class         p-plan:Plan ;
-    sh:minCount      1 ;
-    sh:maxCount      1 ;
-    sh:nodeKind      sh:IRI ;
-    sh:path          p-plan:isDecomposedAsPlan .
+    sh:path          [ sh:inversePath p-plan:isPrecededBy ] ;
+    sh:maxCount      1 .
+
+omg_ps:first_step
+    a                    sh:PropertyShape ;
+    rdfs:label           "eerste stap"@en ;
+    sh:name              "eerste stap"@en ;
+    sh:description       "Het plan heeft precies 1 eerste stap (een stap zonder voorganger)."@en ;
+    rdfs:isDefinedBy     omg_ont:vizier-ap-constraints, omg_voc:vizier-ap-constraints ;
+    sh:path              [ sh:inversePath p-plan:isStepOfPlan ] ;
+    sh:qualifiedValueShape [ sh:property [ sh:path p-plan:isPrecededBy ; sh:maxCount 0 ] ] ;
+    sh:qualifiedMinCount 1 ;
+    sh:qualifiedMaxCount 1 .

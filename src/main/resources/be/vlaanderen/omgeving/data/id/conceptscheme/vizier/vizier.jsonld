@@ -659,6 +659,7 @@
         "foaf": "http://xmlns.com/foaf/0.1/",
         "formats": "http://www.w3.org/ns/formats/",
         "frequency": "http://publications.europa.eu/resource/authority/frequency/",
+        "gebeurtenis": "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/",
         "gemet": "http://www.eionet.europa.eu/gemet/concept/",
         "gml": "http://www.opengis.net/ont/gml#",
         "gsp": "http://www.opengis.net/ont/geosparql#",
@@ -687,6 +688,7 @@
         "ovo": "http://data.vlaanderen.be/id/organisatie/",
         "owl": "http://www.w3.org/2002/07/owl#",
         "p-plan": "http://purl.org/net/p-plan#",
+        "procedure": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/",
         "provenancestatement": "https://data.omgeving.vlaanderen.be/id/provenancestatement/dataset/",
         "prov": "http://www.w3.org/ns/prov#",
         "qb": "http://purl.org/linked-data/cube#",
@@ -711,6 +713,8 @@
         "ssd": "http://www.w3.org/ns/sparql-service-description#",
         "ssn": "http://www.w3.org/ns/ssn/",
         "ssn-system": "http://www.w3.org/ns/ssn/systems/",
+        "stap": "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/",
+        "substap": "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/",
         "time": "http://www.w3.org/2006/time#",
         "unit": "http://qudt.org/vocab/unit/",
         "vcard": "http://www.w3.org/2006/vcard/ns#",
@@ -722,1121 +726,1695 @@
     },
     "graph": [
         {
-            "id": "concept:gebeurtenis/aanschrijven-eigenaar-onteigening",
+            "id": "gebeurtenis:aanschrijven-eigenaar-onteigening",
             "_type": [
+                "p-plan:Step",
                 "skos:Concept"
+            ],
+            "isPrecededBy": "gebeurtenis:publicatie-openbaar-onderzoek-website",
+            "isStepOfPlan": "substap:voorlopige-vaststelling-openbaar-onderzoek",
+            "broader": "substap:voorlopige-vaststelling-openbaar-onderzoek",
+            "broaderTransitive": [
+                "substap:voorlopige-vaststelling-openbaar-onderzoek",
+                "procedure:grup",
+                "stap:ontwerp"
             ],
             "definition": "Aanschrijven eigenaar(s) onteigening",
-            "inScheme": "conceptscheme:vizier-gebeurtenis",
+            "inScheme": "conceptscheme:vizier",
             "note": "Aanschrijven eigenaar(s) onteigening",
             "prefLabel": "Aanschrijven eigenaar(s) onteigening",
-            "related": "concept:procedurestap/ontwerp",
             "semanticRelation": [
-                "concept:procedurestap/ontwerp"
-            ],
-            "topConceptOf": "conceptscheme:vizier-gebeurtenis"
-        },
-        {
-            "id": "concept:gebeurtenis/aanschrijven-eigenaar-recht-van-voorkoop",
-            "_type": [
-                "skos:Concept"
-            ],
-            "definition": "Aanschrijven eigenaar(s) recht van voorkoop",
-            "inScheme": "conceptscheme:vizier-gebeurtenis",
-            "note": "Aanschrijven eigenaar(s) recht van voorkoop",
-            "prefLabel": "Aanschrijven eigenaar(s) recht van voorkoop",
-            "related": "concept:procedurestap/definitieve-vaststelling",
-            "semanticRelation": [
-                "concept:procedurestap/definitieve-vaststelling"
-            ],
-            "topConceptOf": "conceptscheme:vizier-gebeurtenis"
-        },
-        {
-            "id": "concept:gebeurtenis/advies-rvs",
-            "_type": [
-                "skos:Concept"
-            ],
-            "definition": "Datum waarop het advies Raad van State ontvangen wordt",
-            "inScheme": "conceptscheme:vizier-gebeurtenis",
-            "note": "Datum waarop het advies Raad van State ontvangen wordt",
-            "prefLabel": "Advies Raad van State",
-            "related": "concept:procedurestap/principiele-vaststelling",
-            "semanticRelation": [
-                "concept:procedurestap/principiele-vaststelling"
-            ],
-            "topConceptOf": "conceptscheme:vizier-gebeurtenis"
-        },
-        {
-            "id": "concept:gebeurtenis/advies-vecm",
-            "_type": [
-                "skos:Concept"
-            ],
-            "definition": "Datum waarop het advies van VECM ontvangen wordt",
-            "inScheme": "conceptscheme:vizier-gebeurtenis",
-            "note": "Datum waarop het advies van VECM ontvangen wordt",
-            "prefLabel": "Advies van VECM",
-            "related": "concept:procedurestap/scopingnota",
-            "semanticRelation": [
-                "concept:procedurestap/scopingnota"
-            ],
-            "topConceptOf": "conceptscheme:vizier-gebeurtenis"
-        },
-        {
-            "id": "concept:gebeurtenis/adviesvraag-vecm",
-            "_type": [
-                "skos:Concept"
-            ],
-            "definition": "Datum waarop de adviesvraag over de scopingnota aan VECM gevraagd wordt",
-            "inScheme": "conceptscheme:vizier-gebeurtenis",
-            "note": "Datum waarop de adviesvraag over de scopingnota aan VECM gevraagd wordt",
-            "prefLabel": "Adviesvraag naar VECM",
-            "related": "concept:procedurestap/scopingnota",
-            "semanticRelation": [
-                "concept:procedurestap/scopingnota"
-            ],
-            "topConceptOf": "conceptscheme:vizier-gebeurtenis"
-        },
-        {
-            "id": "concept:gebeurtenis/agenderingsnota",
-            "_type": [
-                "skos:Concept"
-            ],
-            "definition": "Datum bespreking agenderingsnota",
-            "inScheme": "conceptscheme:vizier-gebeurtenis",
-            "note": "Datum bespreking agenderingsnota",
-            "prefLabel": "Agenderingsnota",
-            "related": "concept:procedurestap/voorbereiding",
-            "semanticRelation": [
-                "concept:procedurestap/voorbereiding"
-            ],
-            "topConceptOf": "conceptscheme:vizier-gebeurtenis"
-        },
-        {
-            "id": "concept:gebeurtenis/definitieve-vaststelling",
-            "_type": [
-                "skos:Concept"
-            ],
-            "definition": "Definitieve vaststelling door de Vlaamse Regering",
-            "inScheme": "conceptscheme:vizier-gebeurtenis",
-            "note": "Definitieve vaststelling door de Vlaamse Regering",
-            "prefLabel": "Definitieve vaststelling",
-            "related": "concept:procedurestap/definitieve-vaststelling",
-            "semanticRelation": [
-                "concept:procedurestap/definitieve-vaststelling"
-            ],
-            "topConceptOf": "conceptscheme:vizier-gebeurtenis"
-        },
-        {
-            "id": "concept:gebeurtenis/einddatum-reacties-verslag-plenaire-vergadering",
-            "_type": [
-                "skos:Concept"
-            ],
-            "definition": "Datum publicatie verslag + 14 dagen",
-            "inScheme": "conceptscheme:vizier-gebeurtenis",
-            "note": "Datum publicatie verslag + 14 dagen",
-            "prefLabel": "Einddatum reacties verslag plenaire vergadering",
-            "related": "concept:procedurestap/voorontwerp",
-            "semanticRelation": [
-                "concept:procedurestap/voorontwerp"
-            ],
-            "topConceptOf": "conceptscheme:vizier-gebeurtenis"
-        },
-        {
-            "id": "concept:gebeurtenis/goedkeuring-startnota",
-            "_type": [
-                "skos:Concept"
-            ],
-            "definition": "Goedkeuring startnota door de Vlaamse Regering",
-            "inScheme": "conceptscheme:vizier-gebeurtenis",
-            "note": "Goedkeuring startnota door de Vlaamse Regering",
-            "prefLabel": "Goedkeuring startnota",
-            "related": "concept:procedurestap/startnota",
-            "semanticRelation": [
-                "concept:procedurestap/startnota"
-            ],
-            "topConceptOf": "conceptscheme:vizier-gebeurtenis"
-        },
-        {
-            "id": "concept:gebeurtenis/inwerkingtreding-grup",
-            "_type": [
-                "skos:Concept"
-            ],
-            "definition": "Datum waarop het GRUP in werking treedt: datum publicatie in Belgisch Staatsblad + 14 dagen",
-            "inScheme": "conceptscheme:vizier-gebeurtenis",
-            "note": "Datum waarop het GRUP in werking treedt: datum publicatie in Belgisch Staatsblad + 14 dagen",
-            "prefLabel": "Inwerkingtreding GRUP",
-            "related": "concept:procedurestap/definitieve-vaststelling",
-            "semanticRelation": [
-                "concept:procedurestap/definitieve-vaststelling"
-            ],
-            "topConceptOf": "conceptscheme:vizier-gebeurtenis"
-        },
-        {
-            "id": "concept:gebeurtenis/kwaliteitsadvies-vecm",
-            "_type": [
-                "skos:Concept"
-            ],
-            "definition": "Datum waarop het kwaliteitsadvies van VECM ontvangen wordt",
-            "inScheme": "conceptscheme:vizier-gebeurtenis",
-            "note": "Datum waarop het kwaliteitsadvies van VECM ontvangen wordt",
-            "prefLabel": "Kwaliteitsadvies VECM",
-            "related": [
-                "concept:procedurestap/ontwerp",
-                "concept:procedurestap/voorontwerp"
-            ],
-            "semanticRelation": [
-                "concept:procedurestap/ontwerp",
-                "concept:procedurestap/voorontwerp"
-            ],
-            "topConceptOf": "conceptscheme:vizier-gebeurtenis"
-        },
-        {
-            "id": "concept:gebeurtenis/ontvangstbewijs-adviesvraag-rvs",
-            "_type": [
-                "skos:Concept"
-            ],
-            "definition": "Datum waarop het ontvangstbewijs van het indienen van de adviesvraag bij de Raad van State ontvangen wordt.",
-            "inScheme": "conceptscheme:vizier-gebeurtenis",
-            "note": "Datum waarop het ontvangstbewijs van het indienen van de adviesvraag bij de Raad van State ontvangen wordt.",
-            "prefLabel": "Datum ontvangstbewijs adviesvraag Raad van State",
-            "related": "concept:procedurestap/principiele-vaststelling",
-            "semanticRelation": [
-                "concept:procedurestap/principiele-vaststelling"
-            ],
-            "topConceptOf": "conceptscheme:vizier-gebeurtenis"
-        },
-        {
-            "id": "concept:gebeurtenis/openbaar-onderzoek",
-            "_type": [
-                "skos:Concept"
-            ],
-            "definition": "Openbaar onderzoek",
-            "inScheme": "conceptscheme:vizier-gebeurtenis",
-            "note": "Openbaar onderzoek",
-            "prefLabel": "Openbaar onderzoek",
-            "related": "concept:procedurestap/ontwerp",
-            "semanticRelation": [
-                "concept:procedurestap/ontwerp"
-            ],
-            "topConceptOf": "conceptscheme:vizier-gebeurtenis"
-        },
-        {
-            "id": "concept:gebeurtenis/participatiemoment",
-            "_type": [
-                "skos:Concept"
-            ],
-            "definition": "Participatiemoment",
-            "inScheme": "conceptscheme:vizier-gebeurtenis",
-            "note": "Participatiemoment",
-            "prefLabel": "Participatiemoment",
-            "related": "concept:procedurestap/startnota",
-            "semanticRelation": [
-                "concept:procedurestap/startnota"
-            ],
-            "topConceptOf": "conceptscheme:vizier-gebeurtenis"
-        },
-        {
-            "id": "concept:gebeurtenis/participatieperiode",
-            "_type": [
-                "skos:Concept"
-            ],
-            "definition": "Participatieperiode",
-            "inScheme": "conceptscheme:vizier-gebeurtenis",
-            "note": "Participatieperiode",
-            "prefLabel": "Participatieperiode",
-            "related": "concept:procedurestap/startnota",
-            "semanticRelation": [
-                "concept:procedurestap/startnota"
-            ],
-            "topConceptOf": "conceptscheme:vizier-gebeurtenis"
-        },
-        {
-            "id": "concept:gebeurtenis/plenaire-vergadering-einddatum-adviesperiode",
-            "_type": [
-                "skos:Concept"
-            ],
-            "definition": "Plenaire vergadering of einddatum adviesperiode",
-            "inScheme": "conceptscheme:vizier-gebeurtenis",
-            "note": "Plenaire vergadering of einddatum adviesperiode",
-            "prefLabel": "Plenaire vergadering/einddatum adviesperiode",
-            "related": "concept:procedurestap/voorontwerp",
-            "semanticRelation": [
-                "concept:procedurestap/voorontwerp"
-            ],
-            "topConceptOf": "conceptscheme:vizier-gebeurtenis"
-        },
-        {
-            "id": "concept:gebeurtenis/principiele-vaststelling",
-            "_type": [
-                "skos:Concept"
-            ],
-            "definition": "Principiële vaststelling door de Vlaamse Regering",
-            "inScheme": "conceptscheme:vizier-gebeurtenis",
-            "note": "Principiële vaststelling door de Vlaamse Regering",
-            "prefLabel": "Principiële vaststelling",
-            "related": "concept:procedurestap/principiele-vaststelling",
-            "semanticRelation": [
-                "concept:procedurestap/principiele-vaststelling"
-            ],
-            "topConceptOf": "conceptscheme:vizier-gebeurtenis"
-        },
-        {
-            "id": "concept:gebeurtenis/publicatie-bs",
-            "_type": [
-                "skos:Concept"
-            ],
-            "definition": "Publicatie in Belgisch Staatsblad",
-            "inScheme": "conceptscheme:vizier-gebeurtenis",
-            "note": "Publicatie in Belgisch Staatsblad",
-            "prefLabel": "Publicatie in BS",
-            "related": "concept:procedurestap/definitieve-vaststelling",
-            "semanticRelation": [
-                "concept:procedurestap/definitieve-vaststelling"
-            ],
-            "topConceptOf": "conceptscheme:vizier-gebeurtenis"
-        },
-        {
-            "id": "concept:gebeurtenis/publicatie-openbaar-onderzoek-bs",
-            "_type": [
-                "skos:Concept"
-            ],
-            "definition": "Publicatie openbaar onderzoek in Belgisch Staatsblad",
-            "inScheme": "conceptscheme:vizier-gebeurtenis",
-            "note": "Publicatie openbaar onderzoek in Belgisch Staatsblad",
-            "prefLabel": "Publicatie openbaar onderzoek in BS",
-            "related": "concept:procedurestap/ontwerp",
-            "semanticRelation": [
-                "concept:procedurestap/ontwerp"
-            ],
-            "topConceptOf": "conceptscheme:vizier-gebeurtenis"
-        },
-        {
-            "id": "concept:gebeurtenis/publicatie-openbaar-onderzoek-website",
-            "_type": [
-                "skos:Concept"
-            ],
-            "definition": "Publicatie openbaar onderzoek website",
-            "inScheme": "conceptscheme:vizier-gebeurtenis",
-            "note": "Publicatie openbaar onderzoek website",
-            "prefLabel": "Publicatie openbaar onderzoek website",
-            "related": "concept:procedurestap/ontwerp",
-            "semanticRelation": [
-                "concept:procedurestap/ontwerp"
-            ],
-            "topConceptOf": "conceptscheme:vizier-gebeurtenis"
-        },
-        {
-            "id": "concept:gebeurtenis/publicatie-scopingnota",
-            "_type": [
-                "skos:Concept"
-            ],
-            "definition": "Datum van publicatie scopingnota",
-            "inScheme": "conceptscheme:vizier-gebeurtenis",
-            "note": "Datum van publicatie scopingnota",
-            "prefLabel": "Publicatie scopingnota",
-            "related": "concept:procedurestap/scopingnota",
-            "semanticRelation": [
-                "concept:procedurestap/scopingnota"
-            ],
-            "topConceptOf": "conceptscheme:vizier-gebeurtenis"
-        },
-        {
-            "id": "concept:gebeurtenis/publicatie-verslag",
-            "_type": [
-                "skos:Concept"
-            ],
-            "definition": "Datum waarop het verslag van de plenaire vergadering gepubliceerd wordt",
-            "inScheme": "conceptscheme:vizier-gebeurtenis",
-            "note": "Datum waarop het verslag van de plenaire vergadering gepubliceerd wordt",
-            "prefLabel": "Publicatie verslag",
-            "related": "concept:procedurestap/voorontwerp",
-            "semanticRelation": [
-                "concept:procedurestap/voorontwerp"
-            ],
-            "topConceptOf": "conceptscheme:vizier-gebeurtenis"
-        },
-        {
-            "id": "concept:gebeurtenis/termijn-definitieve-vaststelling",
-            "_type": [
-                "skos:Concept"
-            ],
-            "definition": "Termijn waarbinnen de definitieve vaststelling moet plaatsvinden; wordt handmatig berekend door planner.",
-            "inScheme": "conceptscheme:vizier-gebeurtenis",
-            "note": "Termijn waarbinnen de definitieve vaststelling moet plaatsvinden; wordt handmatig berekend door planner.",
-            "prefLabel": "Termijn definitieve vaststelling",
-            "related": "concept:procedurestap/definitieve-vaststelling",
-            "semanticRelation": [
-                "concept:procedurestap/definitieve-vaststelling"
-            ],
-            "topConceptOf": "conceptscheme:vizier-gebeurtenis"
-        },
-        {
-            "id": "concept:gebeurtenis/verlengingsbeslissing",
-            "_type": [
-                "skos:Concept"
-            ],
-            "definition": "Datum waarop de verlengingsbeslissing wordt genomen door de Vlaamse Regering",
-            "inScheme": "conceptscheme:vizier-gebeurtenis",
-            "note": "Datum waarop de verlengingsbeslissing wordt genomen door de Vlaamse Regering",
-            "prefLabel": "Verlengingsbeslissing",
-            "related": "concept:procedurestap/ontwerp",
-            "semanticRelation": [
-                "concept:procedurestap/ontwerp"
-            ],
-            "topConceptOf": "conceptscheme:vizier-gebeurtenis"
-        },
-        {
-            "id": "concept:gebeurtenis/verslag-planteam",
-            "_type": [
-                "skos:Concept"
-            ],
-            "definition": "Verslag planteam",
-            "inScheme": "conceptscheme:vizier-gebeurtenis",
-            "note": "Verslag planteam",
-            "prefLabel": "Verslag planteam",
-            "related": [
-                "concept:procedurestap/ontwerp",
-                "concept:procedurestap/scopingnota",
-                "concept:procedurestap/voorbereiding",
-                "concept:procedurestap/voorontwerp",
-                "concept:procedurestap/startnota"
-            ],
-            "semanticRelation": [
-                "concept:procedurestap/ontwerp",
-                "concept:procedurestap/scopingnota",
-                "concept:procedurestap/voorbereiding",
-                "concept:procedurestap/voorontwerp",
-                "concept:procedurestap/startnota"
-            ],
-            "topConceptOf": "conceptscheme:vizier-gebeurtenis"
-        },
-        {
-            "id": "concept:gebeurtenis/versturen-uitnodiging-plenaire-vergadering",
-            "_type": [
-                "skos:Concept"
-            ],
-            "definition": "Versturen van uitnodiging plenaire vergadering naar adviesinstanties",
-            "inScheme": "conceptscheme:vizier-gebeurtenis",
-            "note": "Versturen van uitnodiging plenaire vergadering naar adviesinstanties",
-            "prefLabel": "Versturen van uitnodiging plenaire vergadering",
-            "related": "concept:procedurestap/voorontwerp",
-            "semanticRelation": [
-                "concept:procedurestap/voorontwerp"
-            ],
-            "topConceptOf": "conceptscheme:vizier-gebeurtenis"
-        },
-        {
-            "id": "concept:gebeurtenis/voordrachtfiche",
-            "_type": [
-                "skos:Concept"
-            ],
-            "definition": "Datum indiening voordrachtfiche",
-            "inScheme": "conceptscheme:vizier-gebeurtenis",
-            "note": "Datum indiening voordrachtfiche",
-            "prefLabel": "Voordrachtfiche",
-            "related": "concept:procedurestap/voorbereiding",
-            "semanticRelation": [
-                "concept:procedurestap/voorbereiding"
-            ],
-            "topConceptOf": "conceptscheme:vizier-gebeurtenis"
-        },
-        {
-            "id": "concept:gebeurtenis/voorlopige-vaststelling",
-            "_type": [
-                "skos:Concept"
-            ],
-            "definition": "Voorlopige vaststelling door de Vlaamse Regering",
-            "inScheme": "conceptscheme:vizier-gebeurtenis",
-            "note": "Voorlopige vaststelling door de Vlaamse Regering",
-            "prefLabel": "Voorlopige vaststelling",
-            "related": "concept:procedurestap/ontwerp",
-            "semanticRelation": [
-                "concept:procedurestap/ontwerp"
-            ],
-            "topConceptOf": "conceptscheme:vizier-gebeurtenis"
-        },
-        {
-            "id": "concept:gebeurtenis/voorstel-grup-kabinet",
-            "_type": [
-                "skos:Concept"
-            ],
-            "definition": "Voorstel van GRUP naar kabinet",
-            "inScheme": "conceptscheme:vizier-gebeurtenis",
-            "note": "Voorstel van GRUP naar kabinet",
-            "prefLabel": "Voorstel van GRUP naar kabinet",
-            "related": "concept:procedurestap/definitieve-vaststelling",
-            "semanticRelation": [
-                "concept:procedurestap/definitieve-vaststelling"
-            ],
-            "topConceptOf": "conceptscheme:vizier-gebeurtenis"
-        },
-        {
-            "id": "concept:gebeurtenis/voorstel-ontwerp-kabinet",
-            "_type": [
-                "skos:Concept"
-            ],
-            "definition": "Voorstel van ontwerp naar kabinet (eerste keer)",
-            "inScheme": "conceptscheme:vizier-gebeurtenis",
-            "note": "Voorstel van ontwerp naar kabinet (eerste keer)",
-            "prefLabel": "Voorstel van ontwerp naar kabinet (eerste keer)",
-            "related": "concept:procedurestap/ontwerp",
-            "semanticRelation": [
-                "concept:procedurestap/ontwerp"
-            ],
-            "topConceptOf": "conceptscheme:vizier-gebeurtenis"
-        },
-        {
-            "id": "concept:gebeurtenis/voorstel-startnota-kabinet",
-            "_type": [
-                "skos:Concept"
-            ],
-            "definition": "Voorstel van startnota naar kabinet (eerste keer)",
-            "inScheme": "conceptscheme:vizier-gebeurtenis",
-            "note": "Voorstel van startnota naar kabinet (eerste keer)",
-            "prefLabel": "Voorstel van startnota naar kabinet (eerste keer)",
-            "related": "concept:procedurestap/startnota",
-            "semanticRelation": [
-                "concept:procedurestap/startnota"
-            ],
-            "topConceptOf": "conceptscheme:vizier-gebeurtenis"
-        },
-        {
-            "id": "concept:gebeurtenis/voorstel-voorontwerp-kabinet",
-            "_type": [
-                "skos:Concept"
-            ],
-            "definition": "Voorstel van voorontwerp naar kabinet (eerste keer)",
-            "inScheme": "conceptscheme:vizier-gebeurtenis",
-            "note": "Voorstel van voorontwerp naar kabinet (eerste keer)",
-            "prefLabel": "Voorstel van voorontwerp naar kabinet (eerste keer)",
-            "related": "concept:procedurestap/voorontwerp",
-            "semanticRelation": [
-                "concept:procedurestap/voorontwerp"
-            ],
-            "topConceptOf": "conceptscheme:vizier-gebeurtenis"
-        },
-        {
-            "id": "concept:procedure/definitieve-vaststelling",
-            "_type": [
-                "skos:Concept",
-                "p-plan:Plan"
-            ],
-            "broader": "concept:procedure/grup",
-            "broaderTransitive": "concept:procedure/grup",
-            "definition": "Deelprocedure van de GRUP-procedure die de substappen van de procedurestap definitieve vaststelling bevat.",
-            "inScheme": "conceptscheme:vizier-procedure",
-            "note": "Deelprocedure van de GRUP-procedure die de substappen van de procedurestap definitieve vaststelling bevat.",
-            "prefLabel": "Deelprocedure definitieve vaststelling",
-            "semanticRelation": [
-                "concept:procedure/grup"
+                "substap:voorlopige-vaststelling-openbaar-onderzoek",
+                "procedure:grup",
+                "stap:ontwerp"
             ]
         },
         {
-            "id": "concept:procedure/grup",
+            "id": "gebeurtenis:aanschrijven-eigenaar-recht-van-voorkoop",
+            "_type": [
+                "p-plan:Step",
+                "skos:Concept"
+            ],
+            "isPrecededBy": "gebeurtenis:publicatie-bs",
+            "isStepOfPlan": "substap:definitieve-vaststelling-publicatie-bs",
+            "broader": "substap:definitieve-vaststelling-publicatie-bs",
+            "broaderTransitive": [
+                "procedure:grup",
+                "substap:definitieve-vaststelling-publicatie-bs",
+                "stap:definitieve-vaststelling"
+            ],
+            "definition": "Aanschrijven eigenaar(s) recht van voorkoop",
+            "inScheme": "conceptscheme:vizier",
+            "note": "Aanschrijven eigenaar(s) recht van voorkoop",
+            "prefLabel": "Aanschrijven eigenaar(s) recht van voorkoop",
+            "semanticRelation": [
+                "procedure:grup",
+                "substap:definitieve-vaststelling-publicatie-bs",
+                "stap:definitieve-vaststelling"
+            ]
+        },
+        {
+            "id": "gebeurtenis:advies-rvs",
+            "_type": [
+                "p-plan:Step",
+                "skos:Concept"
+            ],
+            "isPrecededBy": "gebeurtenis:ontvangstbewijs-adviesvraag-rvs",
+            "isStepOfPlan": "substap:principiele-goedkeuring-adviesvraag-rvs",
+            "broader": "substap:principiele-goedkeuring-adviesvraag-rvs",
+            "broaderTransitive": [
+                "procedure:grup",
+                "substap:principiele-goedkeuring-adviesvraag-rvs",
+                "stap:principiele-vaststelling"
+            ],
+            "definition": "Datum waarop het advies Raad van State ontvangen wordt",
+            "inScheme": "conceptscheme:vizier",
+            "note": "Datum waarop het advies Raad van State ontvangen wordt",
+            "prefLabel": "Advies Raad van State",
+            "semanticRelation": [
+                "procedure:grup",
+                "substap:principiele-goedkeuring-adviesvraag-rvs",
+                "stap:principiele-vaststelling"
+            ]
+        },
+        {
+            "id": "gebeurtenis:advies-vecm",
+            "_type": [
+                "p-plan:Step",
+                "skos:Concept"
+            ],
+            "isPrecededBy": "gebeurtenis:adviesvraag-vecm",
+            "isStepOfPlan": "substap:opmaak-scopingnota",
+            "broader": "substap:opmaak-scopingnota",
+            "broaderTransitive": [
+                "procedure:grup",
+                "substap:opmaak-scopingnota",
+                "stap:scopingnota"
+            ],
+            "definition": "Datum waarop het advies van VECM ontvangen wordt",
+            "inScheme": "conceptscheme:vizier",
+            "note": "Datum waarop het advies van VECM ontvangen wordt",
+            "prefLabel": "Advies van VECM",
+            "semanticRelation": [
+                "procedure:grup",
+                "substap:opmaak-scopingnota",
+                "stap:scopingnota"
+            ]
+        },
+        {
+            "id": "gebeurtenis:adviesvraag-vecm",
+            "_type": [
+                "p-plan:Step",
+                "skos:Concept"
+            ],
+            "isStepOfPlan": "substap:opmaak-scopingnota",
+            "broader": "substap:opmaak-scopingnota",
+            "broaderTransitive": [
+                "procedure:grup",
+                "substap:opmaak-scopingnota",
+                "stap:scopingnota"
+            ],
+            "definition": "Datum waarop de adviesvraag over de scopingnota aan VECM gevraagd wordt",
+            "inScheme": "conceptscheme:vizier",
+            "note": "Datum waarop de adviesvraag over de scopingnota aan VECM gevraagd wordt",
+            "prefLabel": "Adviesvraag naar VECM",
+            "semanticRelation": [
+                "procedure:grup",
+                "substap:opmaak-scopingnota",
+                "stap:scopingnota"
+            ]
+        },
+        {
+            "id": "gebeurtenis:agenderingsnota",
+            "_type": [
+                "p-plan:Step",
+                "skos:Concept"
+            ],
+            "isStepOfPlan": "substap:verkenning",
+            "broader": "substap:verkenning",
+            "broaderTransitive": [
+                "procedure:grup",
+                "substap:verkenning",
+                "stap:voorbereiding"
+            ],
+            "definition": "Datum bespreking agenderingsnota",
+            "inScheme": "conceptscheme:vizier",
+            "note": "Datum bespreking agenderingsnota",
+            "prefLabel": "Agenderingsnota",
+            "semanticRelation": [
+                "procedure:grup",
+                "substap:verkenning",
+                "stap:voorbereiding"
+            ]
+        },
+        {
+            "id": "gebeurtenis:definitieve-vaststelling",
+            "_type": [
+                "p-plan:Step",
+                "skos:Concept"
+            ],
+            "isStepOfPlan": "substap:definitieve-vaststelling-publicatie-bs",
+            "broader": "substap:definitieve-vaststelling-publicatie-bs",
+            "broaderTransitive": [
+                "procedure:grup",
+                "substap:definitieve-vaststelling-publicatie-bs",
+                "stap:definitieve-vaststelling"
+            ],
+            "definition": "Definitieve vaststelling door de Vlaamse Regering",
+            "inScheme": "conceptscheme:vizier",
+            "note": "Definitieve vaststelling door de Vlaamse Regering",
+            "prefLabel": "Definitieve vaststelling",
+            "semanticRelation": [
+                "procedure:grup",
+                "substap:definitieve-vaststelling-publicatie-bs",
+                "stap:definitieve-vaststelling"
+            ]
+        },
+        {
+            "id": "gebeurtenis:einddatum-reacties-verslag-plenaire-vergadering",
+            "_type": [
+                "p-plan:Step",
+                "skos:Concept"
+            ],
+            "isPrecededBy": "gebeurtenis:publicatie-verslag",
+            "isStepOfPlan": "substap:plenaire-vergadering-verslag",
+            "broader": "substap:plenaire-vergadering-verslag",
+            "broaderTransitive": [
+                "procedure:grup",
+                "substap:plenaire-vergadering-verslag",
+                "stap:voorontwerp"
+            ],
+            "definition": "Datum publicatie verslag + 14 dagen",
+            "inScheme": "conceptscheme:vizier",
+            "note": "Datum publicatie verslag + 14 dagen",
+            "prefLabel": "Einddatum reacties verslag plenaire vergadering",
+            "semanticRelation": [
+                "procedure:grup",
+                "substap:plenaire-vergadering-verslag",
+                "stap:voorontwerp"
+            ]
+        },
+        {
+            "id": "gebeurtenis:goedkeuring-startnota",
+            "_type": [
+                "p-plan:Step",
+                "skos:Concept"
+            ],
+            "isStepOfPlan": "substap:goedkeuring-startnota-participatieperiode",
+            "broader": "substap:goedkeuring-startnota-participatieperiode",
+            "broaderTransitive": [
+                "procedure:grup",
+                "substap:goedkeuring-startnota-participatieperiode",
+                "stap:startnota"
+            ],
+            "definition": "Goedkeuring startnota door de Vlaamse Regering",
+            "inScheme": "conceptscheme:vizier",
+            "note": "Goedkeuring startnota door de Vlaamse Regering",
+            "prefLabel": "Goedkeuring startnota",
+            "semanticRelation": [
+                "procedure:grup",
+                "substap:goedkeuring-startnota-participatieperiode",
+                "stap:startnota"
+            ]
+        },
+        {
+            "id": "gebeurtenis:inwerkingtreding-grup",
+            "_type": [
+                "p-plan:Step",
+                "skos:Concept"
+            ],
+            "isPrecededBy": "gebeurtenis:aanschrijven-eigenaar-recht-van-voorkoop",
+            "isStepOfPlan": "substap:definitieve-vaststelling-publicatie-bs",
+            "broader": "substap:definitieve-vaststelling-publicatie-bs",
+            "broaderTransitive": [
+                "procedure:grup",
+                "substap:definitieve-vaststelling-publicatie-bs",
+                "stap:definitieve-vaststelling"
+            ],
+            "definition": "Datum waarop het GRUP in werking treedt: datum publicatie in Belgisch Staatsblad + 14 dagen",
+            "inScheme": "conceptscheme:vizier",
+            "note": "Datum waarop het GRUP in werking treedt: datum publicatie in Belgisch Staatsblad + 14 dagen",
+            "prefLabel": "Inwerkingtreding GRUP",
+            "semanticRelation": [
+                "procedure:grup",
+                "substap:definitieve-vaststelling-publicatie-bs",
+                "stap:definitieve-vaststelling"
+            ]
+        },
+        {
+            "id": "gebeurtenis:kwaliteitsadvies-vecm",
+            "_type": [
+                "p-plan:Step",
+                "skos:Concept"
+            ],
+            "isStepOfPlan": [
+                "substap:opmaak-ontwerp",
+                "substap:opmaak-voorontwerp"
+            ],
+            "broader": [
+                "substap:opmaak-ontwerp",
+                "substap:opmaak-voorontwerp"
+            ],
+            "broaderTransitive": [
+                "procedure:grup",
+                "stap:ontwerp",
+                "stap:voorontwerp",
+                "substap:opmaak-ontwerp",
+                "substap:opmaak-voorontwerp"
+            ],
+            "definition": "Datum waarop het kwaliteitsadvies van VECM ontvangen wordt",
+            "inScheme": "conceptscheme:vizier",
+            "note": "Datum waarop het kwaliteitsadvies van VECM ontvangen wordt",
+            "prefLabel": "Kwaliteitsadvies VECM",
+            "semanticRelation": [
+                "procedure:grup",
+                "stap:ontwerp",
+                "stap:voorontwerp",
+                "substap:opmaak-ontwerp",
+                "substap:opmaak-voorontwerp"
+            ]
+        },
+        {
+            "id": "gebeurtenis:ontvangstbewijs-adviesvraag-rvs",
+            "_type": [
+                "p-plan:Step",
+                "skos:Concept"
+            ],
+            "isPrecededBy": "gebeurtenis:principiele-vaststelling",
+            "isStepOfPlan": "substap:principiele-goedkeuring-adviesvraag-rvs",
+            "broader": "substap:principiele-goedkeuring-adviesvraag-rvs",
+            "broaderTransitive": [
+                "procedure:grup",
+                "substap:principiele-goedkeuring-adviesvraag-rvs",
+                "stap:principiele-vaststelling"
+            ],
+            "definition": "Datum waarop het ontvangstbewijs van het indienen van de adviesvraag bij de Raad van State ontvangen wordt.",
+            "inScheme": "conceptscheme:vizier",
+            "note": "Datum waarop het ontvangstbewijs van het indienen van de adviesvraag bij de Raad van State ontvangen wordt.",
+            "prefLabel": "Datum ontvangstbewijs adviesvraag Raad van State",
+            "semanticRelation": [
+                "procedure:grup",
+                "substap:principiele-goedkeuring-adviesvraag-rvs",
+                "stap:principiele-vaststelling"
+            ]
+        },
+        {
+            "id": "gebeurtenis:openbaar-onderzoek",
+            "_type": [
+                "p-plan:Step",
+                "skos:Concept"
+            ],
+            "isPrecededBy": "gebeurtenis:aanschrijven-eigenaar-onteigening",
+            "isStepOfPlan": "substap:voorlopige-vaststelling-openbaar-onderzoek",
+            "broader": "substap:voorlopige-vaststelling-openbaar-onderzoek",
+            "broaderTransitive": [
+                "substap:voorlopige-vaststelling-openbaar-onderzoek",
+                "procedure:grup",
+                "stap:ontwerp"
+            ],
+            "definition": "Openbaar onderzoek",
+            "inScheme": "conceptscheme:vizier",
+            "note": "Openbaar onderzoek",
+            "prefLabel": "Openbaar onderzoek",
+            "semanticRelation": [
+                "substap:voorlopige-vaststelling-openbaar-onderzoek",
+                "procedure:grup",
+                "stap:ontwerp"
+            ]
+        },
+        {
+            "id": "gebeurtenis:participatiemoment",
+            "_type": [
+                "p-plan:Step",
+                "skos:Concept"
+            ],
+            "isPrecededBy": "gebeurtenis:participatieperiode",
+            "isStepOfPlan": "substap:goedkeuring-startnota-participatieperiode",
+            "broader": "substap:goedkeuring-startnota-participatieperiode",
+            "broaderTransitive": [
+                "procedure:grup",
+                "substap:goedkeuring-startnota-participatieperiode",
+                "stap:startnota"
+            ],
+            "definition": "Participatiemoment",
+            "inScheme": "conceptscheme:vizier",
+            "note": "Participatiemoment",
+            "prefLabel": "Participatiemoment",
+            "semanticRelation": [
+                "procedure:grup",
+                "substap:goedkeuring-startnota-participatieperiode",
+                "stap:startnota"
+            ]
+        },
+        {
+            "id": "gebeurtenis:participatieperiode",
+            "_type": [
+                "p-plan:Step",
+                "skos:Concept"
+            ],
+            "isPrecededBy": "gebeurtenis:goedkeuring-startnota",
+            "isStepOfPlan": "substap:goedkeuring-startnota-participatieperiode",
+            "broader": "substap:goedkeuring-startnota-participatieperiode",
+            "broaderTransitive": [
+                "procedure:grup",
+                "substap:goedkeuring-startnota-participatieperiode",
+                "stap:startnota"
+            ],
+            "definition": "Participatieperiode",
+            "inScheme": "conceptscheme:vizier",
+            "note": "Participatieperiode",
+            "prefLabel": "Participatieperiode",
+            "semanticRelation": [
+                "procedure:grup",
+                "substap:goedkeuring-startnota-participatieperiode",
+                "stap:startnota"
+            ]
+        },
+        {
+            "id": "gebeurtenis:plenaire-vergadering-einddatum-adviesperiode",
+            "_type": [
+                "p-plan:Step",
+                "skos:Concept"
+            ],
+            "isPrecededBy": "gebeurtenis:versturen-uitnodiging-plenaire-vergadering",
+            "isStepOfPlan": "substap:plenaire-vergadering-verslag",
+            "broader": "substap:plenaire-vergadering-verslag",
+            "broaderTransitive": [
+                "procedure:grup",
+                "substap:plenaire-vergadering-verslag",
+                "stap:voorontwerp"
+            ],
+            "definition": "Plenaire vergadering of einddatum adviesperiode",
+            "inScheme": "conceptscheme:vizier",
+            "note": "Plenaire vergadering of einddatum adviesperiode",
+            "prefLabel": "Plenaire vergadering/einddatum adviesperiode",
+            "semanticRelation": [
+                "procedure:grup",
+                "substap:plenaire-vergadering-verslag",
+                "stap:voorontwerp"
+            ]
+        },
+        {
+            "id": "gebeurtenis:principiele-vaststelling",
+            "_type": [
+                "p-plan:Step",
+                "skos:Concept"
+            ],
+            "isStepOfPlan": "substap:principiele-goedkeuring-adviesvraag-rvs",
+            "broader": "substap:principiele-goedkeuring-adviesvraag-rvs",
+            "broaderTransitive": [
+                "procedure:grup",
+                "substap:principiele-goedkeuring-adviesvraag-rvs",
+                "stap:principiele-vaststelling"
+            ],
+            "definition": "Principiële vaststelling door de Vlaamse Regering",
+            "inScheme": "conceptscheme:vizier",
+            "note": "Principiële vaststelling door de Vlaamse Regering",
+            "prefLabel": "Principiële vaststelling",
+            "semanticRelation": [
+                "procedure:grup",
+                "substap:principiele-goedkeuring-adviesvraag-rvs",
+                "stap:principiele-vaststelling"
+            ]
+        },
+        {
+            "id": "gebeurtenis:publicatie-bs",
+            "_type": [
+                "p-plan:Step",
+                "skos:Concept"
+            ],
+            "isPrecededBy": "gebeurtenis:definitieve-vaststelling",
+            "isStepOfPlan": "substap:definitieve-vaststelling-publicatie-bs",
+            "broader": "substap:definitieve-vaststelling-publicatie-bs",
+            "broaderTransitive": [
+                "procedure:grup",
+                "substap:definitieve-vaststelling-publicatie-bs",
+                "stap:definitieve-vaststelling"
+            ],
+            "definition": "Publicatie in Belgisch Staatsblad",
+            "inScheme": "conceptscheme:vizier",
+            "note": "Publicatie in Belgisch Staatsblad",
+            "prefLabel": "Publicatie in BS",
+            "semanticRelation": [
+                "procedure:grup",
+                "substap:definitieve-vaststelling-publicatie-bs",
+                "stap:definitieve-vaststelling"
+            ]
+        },
+        {
+            "id": "gebeurtenis:publicatie-openbaar-onderzoek-bs",
+            "_type": [
+                "p-plan:Step",
+                "skos:Concept"
+            ],
+            "isPrecededBy": "gebeurtenis:voorlopige-vaststelling",
+            "isStepOfPlan": "substap:voorlopige-vaststelling-openbaar-onderzoek",
+            "broader": "substap:voorlopige-vaststelling-openbaar-onderzoek",
+            "broaderTransitive": [
+                "substap:voorlopige-vaststelling-openbaar-onderzoek",
+                "procedure:grup",
+                "stap:ontwerp"
+            ],
+            "definition": "Publicatie openbaar onderzoek in Belgisch Staatsblad",
+            "inScheme": "conceptscheme:vizier",
+            "note": "Publicatie openbaar onderzoek in Belgisch Staatsblad",
+            "prefLabel": "Publicatie openbaar onderzoek in BS",
+            "semanticRelation": [
+                "substap:voorlopige-vaststelling-openbaar-onderzoek",
+                "procedure:grup",
+                "stap:ontwerp"
+            ]
+        },
+        {
+            "id": "gebeurtenis:publicatie-openbaar-onderzoek-website",
+            "_type": [
+                "p-plan:Step",
+                "skos:Concept"
+            ],
+            "isPrecededBy": "gebeurtenis:publicatie-openbaar-onderzoek-bs",
+            "isStepOfPlan": "substap:voorlopige-vaststelling-openbaar-onderzoek",
+            "broader": "substap:voorlopige-vaststelling-openbaar-onderzoek",
+            "broaderTransitive": [
+                "substap:voorlopige-vaststelling-openbaar-onderzoek",
+                "procedure:grup",
+                "stap:ontwerp"
+            ],
+            "definition": "Publicatie openbaar onderzoek website",
+            "inScheme": "conceptscheme:vizier",
+            "note": "Publicatie openbaar onderzoek website",
+            "prefLabel": "Publicatie openbaar onderzoek website",
+            "semanticRelation": [
+                "substap:voorlopige-vaststelling-openbaar-onderzoek",
+                "procedure:grup",
+                "stap:ontwerp"
+            ]
+        },
+        {
+            "id": "gebeurtenis:publicatie-scopingnota",
+            "_type": [
+                "p-plan:Step",
+                "skos:Concept"
+            ],
+            "isStepOfPlan": "substap:publicatie-scopingnota",
+            "broader": "substap:publicatie-scopingnota",
+            "broaderTransitive": [
+                "procedure:grup",
+                "stap:scopingnota",
+                "substap:publicatie-scopingnota"
+            ],
+            "definition": "Datum van publicatie scopingnota",
+            "inScheme": "conceptscheme:vizier",
+            "note": "Datum van publicatie scopingnota",
+            "prefLabel": "Publicatie scopingnota",
+            "semanticRelation": [
+                "procedure:grup",
+                "stap:scopingnota",
+                "substap:publicatie-scopingnota"
+            ]
+        },
+        {
+            "id": "gebeurtenis:publicatie-verslag",
+            "_type": [
+                "p-plan:Step",
+                "skos:Concept"
+            ],
+            "isPrecededBy": "gebeurtenis:plenaire-vergadering-einddatum-adviesperiode",
+            "isStepOfPlan": "substap:plenaire-vergadering-verslag",
+            "broader": "substap:plenaire-vergadering-verslag",
+            "broaderTransitive": [
+                "procedure:grup",
+                "substap:plenaire-vergadering-verslag",
+                "stap:voorontwerp"
+            ],
+            "definition": "Datum waarop het verslag van de plenaire vergadering gepubliceerd wordt",
+            "inScheme": "conceptscheme:vizier",
+            "note": "Datum waarop het verslag van de plenaire vergadering gepubliceerd wordt",
+            "prefLabel": "Publicatie verslag",
+            "semanticRelation": [
+                "procedure:grup",
+                "substap:plenaire-vergadering-verslag",
+                "stap:voorontwerp"
+            ]
+        },
+        {
+            "id": "gebeurtenis:termijn-definitieve-vaststelling",
+            "_type": [
+                "p-plan:Step",
+                "skos:Concept"
+            ],
+            "isStepOfPlan": "substap:definitieve-vaststelling-publicatie-bs",
+            "broader": "substap:definitieve-vaststelling-publicatie-bs",
+            "broaderTransitive": [
+                "procedure:grup",
+                "substap:definitieve-vaststelling-publicatie-bs",
+                "stap:definitieve-vaststelling"
+            ],
+            "definition": "Termijn waarbinnen de definitieve vaststelling moet plaatsvinden; wordt handmatig berekend door planner.",
+            "inScheme": "conceptscheme:vizier",
+            "note": "Termijn waarbinnen de definitieve vaststelling moet plaatsvinden; wordt handmatig berekend door planner.",
+            "prefLabel": "Termijn definitieve vaststelling",
+            "semanticRelation": [
+                "procedure:grup",
+                "substap:definitieve-vaststelling-publicatie-bs",
+                "stap:definitieve-vaststelling"
+            ]
+        },
+        {
+            "id": "gebeurtenis:verlengingsbeslissing",
+            "_type": [
+                "p-plan:Step",
+                "skos:Concept"
+            ],
+            "isPrecededBy": "gebeurtenis:openbaar-onderzoek",
+            "isStepOfPlan": "substap:voorlopige-vaststelling-openbaar-onderzoek",
+            "broader": "substap:voorlopige-vaststelling-openbaar-onderzoek",
+            "broaderTransitive": [
+                "substap:voorlopige-vaststelling-openbaar-onderzoek",
+                "procedure:grup",
+                "stap:ontwerp"
+            ],
+            "definition": "Datum waarop de verlengingsbeslissing wordt genomen door de Vlaamse Regering",
+            "inScheme": "conceptscheme:vizier",
+            "note": "Datum waarop de verlengingsbeslissing wordt genomen door de Vlaamse Regering",
+            "prefLabel": "Verlengingsbeslissing",
+            "semanticRelation": [
+                "substap:voorlopige-vaststelling-openbaar-onderzoek",
+                "procedure:grup",
+                "stap:ontwerp"
+            ]
+        },
+        {
+            "id": "gebeurtenis:verslag-planteam",
+            "_type": [
+                "p-plan:Step",
+                "skos:Concept"
+            ],
+            "isStepOfPlan": [
+                "substap:opmaak-scopingnota",
+                "substap:verkenning",
+                "substap:opmaak-ontwerp",
+                "substap:opmaak-voorontwerp",
+                "substap:opmaak-startnota-procesnota"
+            ],
+            "broader": [
+                "substap:opmaak-scopingnota",
+                "substap:verkenning",
+                "substap:opmaak-ontwerp",
+                "substap:opmaak-voorontwerp",
+                "substap:opmaak-startnota-procesnota"
+            ],
+            "broaderTransitive": [
+                "procedure:grup",
+                "stap:ontwerp",
+                "substap:opmaak-scopingnota",
+                "stap:scopingnota",
+                "substap:verkenning",
+                "stap:voorbereiding",
+                "stap:voorontwerp",
+                "stap:startnota",
+                "substap:opmaak-ontwerp",
+                "substap:opmaak-voorontwerp",
+                "substap:opmaak-startnota-procesnota"
+            ],
+            "definition": "Verslag planteam",
+            "inScheme": "conceptscheme:vizier",
+            "note": "Verslag planteam",
+            "prefLabel": "Verslag planteam",
+            "semanticRelation": [
+                "procedure:grup",
+                "stap:ontwerp",
+                "substap:opmaak-scopingnota",
+                "stap:scopingnota",
+                "substap:verkenning",
+                "stap:voorbereiding",
+                "stap:voorontwerp",
+                "stap:startnota",
+                "substap:opmaak-ontwerp",
+                "substap:opmaak-voorontwerp",
+                "substap:opmaak-startnota-procesnota"
+            ]
+        },
+        {
+            "id": "gebeurtenis:versturen-uitnodiging-plenaire-vergadering",
+            "_type": [
+                "p-plan:Step",
+                "skos:Concept"
+            ],
+            "isStepOfPlan": "substap:plenaire-vergadering-verslag",
+            "broader": "substap:plenaire-vergadering-verslag",
+            "broaderTransitive": [
+                "procedure:grup",
+                "substap:plenaire-vergadering-verslag",
+                "stap:voorontwerp"
+            ],
+            "definition": "Versturen van uitnodiging plenaire vergadering naar adviesinstanties",
+            "inScheme": "conceptscheme:vizier",
+            "note": "Versturen van uitnodiging plenaire vergadering naar adviesinstanties",
+            "prefLabel": "Versturen van uitnodiging plenaire vergadering",
+            "semanticRelation": [
+                "procedure:grup",
+                "substap:plenaire-vergadering-verslag",
+                "stap:voorontwerp"
+            ]
+        },
+        {
+            "id": "gebeurtenis:voordrachtfiche",
+            "_type": [
+                "p-plan:Step",
+                "skos:Concept"
+            ],
+            "isPrecededBy": "gebeurtenis:agenderingsnota",
+            "isStepOfPlan": "substap:verkenning",
+            "broader": "substap:verkenning",
+            "broaderTransitive": [
+                "procedure:grup",
+                "substap:verkenning",
+                "stap:voorbereiding"
+            ],
+            "definition": "Datum indiening voordrachtfiche",
+            "inScheme": "conceptscheme:vizier",
+            "note": "Datum indiening voordrachtfiche",
+            "prefLabel": "Voordrachtfiche",
+            "semanticRelation": [
+                "procedure:grup",
+                "substap:verkenning",
+                "stap:voorbereiding"
+            ]
+        },
+        {
+            "id": "gebeurtenis:voorlopige-vaststelling",
+            "_type": [
+                "p-plan:Step",
+                "skos:Concept"
+            ],
+            "isStepOfPlan": "substap:voorlopige-vaststelling-openbaar-onderzoek",
+            "broader": "substap:voorlopige-vaststelling-openbaar-onderzoek",
+            "broaderTransitive": [
+                "substap:voorlopige-vaststelling-openbaar-onderzoek",
+                "procedure:grup",
+                "stap:ontwerp"
+            ],
+            "definition": "Voorlopige vaststelling door de Vlaamse Regering",
+            "inScheme": "conceptscheme:vizier",
+            "note": "Voorlopige vaststelling door de Vlaamse Regering",
+            "prefLabel": "Voorlopige vaststelling",
+            "semanticRelation": [
+                "substap:voorlopige-vaststelling-openbaar-onderzoek",
+                "procedure:grup",
+                "stap:ontwerp"
+            ]
+        },
+        {
+            "id": "gebeurtenis:voorstel-grup-kabinet",
+            "_type": [
+                "p-plan:Step",
+                "skos:Concept"
+            ],
+            "isStepOfPlan": "substap:verwerking-advies-rvs-opmaak-definitief-grup",
+            "broader": "substap:verwerking-advies-rvs-opmaak-definitief-grup",
+            "broaderTransitive": [
+                "procedure:grup",
+                "stap:definitieve-vaststelling",
+                "substap:verwerking-advies-rvs-opmaak-definitief-grup"
+            ],
+            "definition": "Voorstel van GRUP naar kabinet",
+            "inScheme": "conceptscheme:vizier",
+            "note": "Voorstel van GRUP naar kabinet",
+            "prefLabel": "Voorstel van GRUP naar kabinet",
+            "semanticRelation": [
+                "procedure:grup",
+                "stap:definitieve-vaststelling",
+                "substap:verwerking-advies-rvs-opmaak-definitief-grup"
+            ]
+        },
+        {
+            "id": "gebeurtenis:voorstel-ontwerp-kabinet",
+            "_type": [
+                "p-plan:Step",
+                "skos:Concept"
+            ],
+            "isStepOfPlan": "substap:opmaak-ontwerp",
+            "broader": "substap:opmaak-ontwerp",
+            "broaderTransitive": [
+                "procedure:grup",
+                "stap:ontwerp",
+                "substap:opmaak-ontwerp"
+            ],
+            "definition": "Voorstel van ontwerp naar kabinet (eerste keer)",
+            "inScheme": "conceptscheme:vizier",
+            "note": "Voorstel van ontwerp naar kabinet (eerste keer)",
+            "prefLabel": "Voorstel van ontwerp naar kabinet (eerste keer)",
+            "semanticRelation": [
+                "procedure:grup",
+                "stap:ontwerp",
+                "substap:opmaak-ontwerp"
+            ]
+        },
+        {
+            "id": "gebeurtenis:voorstel-startnota-kabinet",
+            "_type": [
+                "p-plan:Step",
+                "skos:Concept"
+            ],
+            "isStepOfPlan": "substap:opmaak-startnota-procesnota",
+            "broader": "substap:opmaak-startnota-procesnota",
+            "broaderTransitive": [
+                "procedure:grup",
+                "stap:startnota",
+                "substap:opmaak-startnota-procesnota"
+            ],
+            "definition": "Voorstel van startnota naar kabinet (eerste keer)",
+            "inScheme": "conceptscheme:vizier",
+            "note": "Voorstel van startnota naar kabinet (eerste keer)",
+            "prefLabel": "Voorstel van startnota naar kabinet (eerste keer)",
+            "semanticRelation": [
+                "procedure:grup",
+                "stap:startnota",
+                "substap:opmaak-startnota-procesnota"
+            ]
+        },
+        {
+            "id": "gebeurtenis:voorstel-voorontwerp-kabinet",
+            "_type": [
+                "p-plan:Step",
+                "skos:Concept"
+            ],
+            "isStepOfPlan": "substap:opmaak-voorontwerp",
+            "broader": "substap:opmaak-voorontwerp",
+            "broaderTransitive": [
+                "procedure:grup",
+                "stap:voorontwerp",
+                "substap:opmaak-voorontwerp"
+            ],
+            "definition": "Voorstel van voorontwerp naar kabinet (eerste keer)",
+            "inScheme": "conceptscheme:vizier",
+            "note": "Voorstel van voorontwerp naar kabinet (eerste keer)",
+            "prefLabel": "Voorstel van voorontwerp naar kabinet (eerste keer)",
+            "semanticRelation": [
+                "procedure:grup",
+                "stap:voorontwerp",
+                "substap:opmaak-voorontwerp"
+            ]
+        },
+        {
+            "id": "procedure:grup",
             "_type": [
                 "skos:Concept",
                 "p-plan:Plan"
             ],
             "seeAlso": "https://www.ejustice.just.fgov.be/eli/decreet/2016/07/01/2016036276/justel",
             "definition": "Procedure voor de opmaak van een gewestelijk ruimtelijk uitvoeringsplan (GRUP), opgebouwd uit opeenvolgende procedurestappen.",
-            "inScheme": "conceptscheme:vizier-procedure",
+            "inScheme": "conceptscheme:vizier",
             "narrower": [
-                "concept:procedure/definitieve-vaststelling",
-                "concept:procedure/ontwerp",
-                "concept:procedure/principiele-vaststelling",
-                "concept:procedure/scopingnota",
-                "concept:procedure/startnota",
-                "concept:procedure/voorbereiding",
-                "concept:procedure/voorontwerp"
+                "stap:ontwerp",
+                "stap:definitieve-vaststelling",
+                "stap:principiele-vaststelling",
+                "stap:scopingnota",
+                "stap:voorbereiding",
+                "stap:voorontwerp",
+                "stap:startnota"
             ],
             "narrowerTransitive": [
-                "concept:procedure/definitieve-vaststelling",
-                "concept:procedure/ontwerp",
-                "concept:procedure/principiele-vaststelling",
-                "concept:procedure/scopingnota",
-                "concept:procedure/startnota",
-                "concept:procedure/voorbereiding",
-                "concept:procedure/voorontwerp"
+                "gebeurtenis:aanschrijven-eigenaar-onteigening",
+                "gebeurtenis:publicatie-openbaar-onderzoek-website",
+                "substap:voorlopige-vaststelling-openbaar-onderzoek",
+                "stap:ontwerp",
+                "gebeurtenis:aanschrijven-eigenaar-recht-van-voorkoop",
+                "gebeurtenis:publicatie-bs",
+                "substap:definitieve-vaststelling-publicatie-bs",
+                "stap:definitieve-vaststelling",
+                "gebeurtenis:advies-rvs",
+                "gebeurtenis:ontvangstbewijs-adviesvraag-rvs",
+                "substap:principiele-goedkeuring-adviesvraag-rvs",
+                "stap:principiele-vaststelling",
+                "gebeurtenis:advies-vecm",
+                "gebeurtenis:adviesvraag-vecm",
+                "substap:opmaak-scopingnota",
+                "stap:scopingnota",
+                "gebeurtenis:agenderingsnota",
+                "substap:verkenning",
+                "stap:voorbereiding",
+                "gebeurtenis:definitieve-vaststelling",
+                "gebeurtenis:einddatum-reacties-verslag-plenaire-vergadering",
+                "gebeurtenis:publicatie-verslag",
+                "substap:plenaire-vergadering-verslag",
+                "stap:voorontwerp",
+                "gebeurtenis:goedkeuring-startnota",
+                "substap:goedkeuring-startnota-participatieperiode",
+                "stap:startnota",
+                "gebeurtenis:inwerkingtreding-grup",
+                "gebeurtenis:kwaliteitsadvies-vecm",
+                "substap:opmaak-ontwerp",
+                "substap:opmaak-voorontwerp",
+                "gebeurtenis:principiele-vaststelling",
+                "gebeurtenis:openbaar-onderzoek",
+                "gebeurtenis:participatiemoment",
+                "gebeurtenis:participatieperiode",
+                "gebeurtenis:plenaire-vergadering-einddatum-adviesperiode",
+                "gebeurtenis:versturen-uitnodiging-plenaire-vergadering",
+                "gebeurtenis:publicatie-openbaar-onderzoek-bs",
+                "gebeurtenis:voorlopige-vaststelling",
+                "gebeurtenis:publicatie-scopingnota",
+                "substap:publicatie-scopingnota",
+                "gebeurtenis:termijn-definitieve-vaststelling",
+                "gebeurtenis:verlengingsbeslissing",
+                "gebeurtenis:verslag-planteam",
+                "substap:opmaak-startnota-procesnota",
+                "gebeurtenis:voordrachtfiche",
+                "gebeurtenis:voorstel-grup-kabinet",
+                "substap:verwerking-advies-rvs-opmaak-definitief-grup",
+                "gebeurtenis:voorstel-ontwerp-kabinet",
+                "gebeurtenis:voorstel-startnota-kabinet",
+                "gebeurtenis:voorstel-voorontwerp-kabinet",
+                "substap:nog-niet-opgestart",
+                "substap:opmaak-principiele-goedkeuring"
             ],
             "note": "Procedure voor de opmaak van een gewestelijk ruimtelijk uitvoeringsplan (GRUP), opgebouwd uit opeenvolgende procedurestappen.",
             "prefLabel": "GRUP-procedure",
             "semanticRelation": [
-                "concept:procedure/definitieve-vaststelling",
-                "concept:procedure/ontwerp",
-                "concept:procedure/principiele-vaststelling",
-                "concept:procedure/scopingnota",
-                "concept:procedure/startnota",
-                "concept:procedure/voorbereiding",
-                "concept:procedure/voorontwerp"
+                "gebeurtenis:aanschrijven-eigenaar-onteigening",
+                "gebeurtenis:publicatie-openbaar-onderzoek-website",
+                "substap:voorlopige-vaststelling-openbaar-onderzoek",
+                "stap:ontwerp",
+                "gebeurtenis:aanschrijven-eigenaar-recht-van-voorkoop",
+                "gebeurtenis:publicatie-bs",
+                "substap:definitieve-vaststelling-publicatie-bs",
+                "stap:definitieve-vaststelling",
+                "gebeurtenis:advies-rvs",
+                "gebeurtenis:ontvangstbewijs-adviesvraag-rvs",
+                "substap:principiele-goedkeuring-adviesvraag-rvs",
+                "stap:principiele-vaststelling",
+                "gebeurtenis:advies-vecm",
+                "gebeurtenis:adviesvraag-vecm",
+                "substap:opmaak-scopingnota",
+                "stap:scopingnota",
+                "gebeurtenis:agenderingsnota",
+                "substap:verkenning",
+                "stap:voorbereiding",
+                "gebeurtenis:definitieve-vaststelling",
+                "gebeurtenis:einddatum-reacties-verslag-plenaire-vergadering",
+                "gebeurtenis:publicatie-verslag",
+                "substap:plenaire-vergadering-verslag",
+                "stap:voorontwerp",
+                "gebeurtenis:goedkeuring-startnota",
+                "substap:goedkeuring-startnota-participatieperiode",
+                "stap:startnota",
+                "gebeurtenis:inwerkingtreding-grup",
+                "gebeurtenis:kwaliteitsadvies-vecm",
+                "substap:opmaak-ontwerp",
+                "substap:opmaak-voorontwerp",
+                "gebeurtenis:principiele-vaststelling",
+                "gebeurtenis:openbaar-onderzoek",
+                "gebeurtenis:participatiemoment",
+                "gebeurtenis:participatieperiode",
+                "gebeurtenis:plenaire-vergadering-einddatum-adviesperiode",
+                "gebeurtenis:versturen-uitnodiging-plenaire-vergadering",
+                "gebeurtenis:publicatie-openbaar-onderzoek-bs",
+                "gebeurtenis:voorlopige-vaststelling",
+                "gebeurtenis:publicatie-scopingnota",
+                "substap:publicatie-scopingnota",
+                "gebeurtenis:termijn-definitieve-vaststelling",
+                "gebeurtenis:verlengingsbeslissing",
+                "gebeurtenis:verslag-planteam",
+                "substap:opmaak-startnota-procesnota",
+                "gebeurtenis:voordrachtfiche",
+                "gebeurtenis:voorstel-grup-kabinet",
+                "substap:verwerking-advies-rvs-opmaak-definitief-grup",
+                "gebeurtenis:voorstel-ontwerp-kabinet",
+                "gebeurtenis:voorstel-startnota-kabinet",
+                "gebeurtenis:voorstel-voorontwerp-kabinet",
+                "substap:nog-niet-opgestart",
+                "substap:opmaak-principiele-goedkeuring"
             ],
-            "topConceptOf": "conceptscheme:vizier-procedure"
+            "topConceptOf": "conceptscheme:vizier"
         },
         {
-            "id": "concept:procedure/ontwerp",
+            "id": "stap:definitieve-vaststelling",
             "_type": [
+                "p-plan:Step",
                 "skos:Concept",
-                "p-plan:Plan"
+                "p-plan:Plan",
+                "p-plan:MultiStep"
             ],
-            "broader": "concept:procedure/grup",
-            "broaderTransitive": "concept:procedure/grup",
-            "definition": "Deelprocedure van de GRUP-procedure die de substappen van de procedurestap ontwerp bevat.",
-            "inScheme": "conceptscheme:vizier-procedure",
-            "note": "Deelprocedure van de GRUP-procedure die de substappen van de procedurestap ontwerp bevat.",
-            "prefLabel": "Deelprocedure ontwerp",
-            "semanticRelation": [
-                "concept:procedure/grup"
-            ]
-        },
-        {
-            "id": "concept:procedure/principiele-vaststelling",
-            "_type": [
-                "skos:Concept",
-                "p-plan:Plan"
-            ],
-            "broader": "concept:procedure/grup",
-            "broaderTransitive": "concept:procedure/grup",
-            "definition": "Deelprocedure van de GRUP-procedure die de substappen van de procedurestap principiële vaststelling bevat.",
-            "inScheme": "conceptscheme:vizier-procedure",
-            "note": "Deelprocedure van de GRUP-procedure die de substappen van de procedurestap principiële vaststelling bevat.",
-            "prefLabel": "Deelprocedure principiële vaststelling",
-            "semanticRelation": [
-                "concept:procedure/grup"
-            ]
-        },
-        {
-            "id": "concept:procedure/scopingnota",
-            "_type": [
-                "skos:Concept",
-                "p-plan:Plan"
-            ],
-            "broader": "concept:procedure/grup",
-            "broaderTransitive": "concept:procedure/grup",
-            "definition": "Deelprocedure van de GRUP-procedure die de substappen van de procedurestap scopingnota bevat.",
-            "inScheme": "conceptscheme:vizier-procedure",
-            "note": "Deelprocedure van de GRUP-procedure die de substappen van de procedurestap scopingnota bevat.",
-            "prefLabel": "Deelprocedure scopingnota",
-            "semanticRelation": [
-                "concept:procedure/grup"
-            ]
-        },
-        {
-            "id": "concept:procedure/startnota",
-            "_type": [
-                "skos:Concept",
-                "p-plan:Plan"
-            ],
-            "broader": "concept:procedure/grup",
-            "broaderTransitive": "concept:procedure/grup",
-            "definition": "Deelprocedure van de GRUP-procedure die de substappen van de procedurestap startnota bevat.",
-            "inScheme": "conceptscheme:vizier-procedure",
-            "note": "Deelprocedure van de GRUP-procedure die de substappen van de procedurestap startnota bevat.",
-            "prefLabel": "Deelprocedure startnota",
-            "semanticRelation": [
-                "concept:procedure/grup"
-            ]
-        },
-        {
-            "id": "concept:procedure/voorbereiding",
-            "_type": [
-                "skos:Concept",
-                "p-plan:Plan"
-            ],
-            "broader": "concept:procedure/grup",
-            "broaderTransitive": "concept:procedure/grup",
-            "definition": "Deelprocedure van de GRUP-procedure die de substappen van de procedurestap voorbereiding bevat.",
-            "inScheme": "conceptscheme:vizier-procedure",
-            "note": "Deelprocedure van de GRUP-procedure die de substappen van de procedurestap voorbereiding bevat.",
-            "prefLabel": "Deelprocedure voorbereiding",
-            "semanticRelation": [
-                "concept:procedure/grup"
-            ]
-        },
-        {
-            "id": "concept:procedure/voorontwerp",
-            "_type": [
-                "skos:Concept",
-                "p-plan:Plan"
-            ],
-            "broader": "concept:procedure/grup",
-            "broaderTransitive": "concept:procedure/grup",
-            "definition": "Deelprocedure van de GRUP-procedure die de substappen van de procedurestap voorontwerp bevat.",
-            "inScheme": "conceptscheme:vizier-procedure",
-            "note": "Deelprocedure van de GRUP-procedure die de substappen van de procedurestap voorontwerp bevat.",
-            "prefLabel": "Deelprocedure voorontwerp",
-            "semanticRelation": [
-                "concept:procedure/grup"
-            ]
-        },
-        {
-            "id": "concept:procedurestap/definitieve-vaststelling",
-            "_type": [
-                "skos:Concept",
-                "p-plan:MultiStep",
-                "p-plan:Step"
-            ],
-            "isDecomposedAsPlan": "concept:procedure/definitieve-vaststelling",
-            "isPrecededBy": "concept:procedurestap/principiele-vaststelling",
-            "isStepOfPlan": "concept:procedure/grup",
+            "isPrecededBy": "stap:principiele-vaststelling",
+            "isStepOfPlan": "procedure:grup",
             "seeAlso": "https://www.ejustice.just.fgov.be/eli/decreet/2016/07/01/2016036276/justel",
-            "inScheme": "conceptscheme:vizier-procedurestap",
+            "broader": "procedure:grup",
+            "broaderTransitive": "procedure:grup",
+            "inScheme": "conceptscheme:vizier",
+            "narrower": [
+                "substap:definitieve-vaststelling-publicatie-bs",
+                "substap:verwerking-advies-rvs-opmaak-definitief-grup"
+            ],
+            "narrowerTransitive": [
+                "gebeurtenis:aanschrijven-eigenaar-recht-van-voorkoop",
+                "gebeurtenis:publicatie-bs",
+                "substap:definitieve-vaststelling-publicatie-bs",
+                "gebeurtenis:definitieve-vaststelling",
+                "gebeurtenis:inwerkingtreding-grup",
+                "gebeurtenis:termijn-definitieve-vaststelling",
+                "gebeurtenis:voorstel-grup-kabinet",
+                "substap:verwerking-advies-rvs-opmaak-definitief-grup"
+            ],
             "code": "7",
             "prefLabel": "Definitieve vaststelling",
-            "related": [
-                "concept:gebeurtenis/aanschrijven-eigenaar-recht-van-voorkoop",
-                "concept:gebeurtenis/definitieve-vaststelling",
-                "concept:gebeurtenis/inwerkingtreding-grup",
-                "concept:gebeurtenis/publicatie-bs",
-                "concept:gebeurtenis/termijn-definitieve-vaststelling",
-                "concept:gebeurtenis/voorstel-grup-kabinet"
-            ],
             "semanticRelation": [
-                "concept:gebeurtenis/aanschrijven-eigenaar-recht-van-voorkoop",
-                "concept:gebeurtenis/definitieve-vaststelling",
-                "concept:gebeurtenis/inwerkingtreding-grup",
-                "concept:gebeurtenis/publicatie-bs",
-                "concept:gebeurtenis/termijn-definitieve-vaststelling",
-                "concept:gebeurtenis/voorstel-grup-kabinet"
-            ],
-            "topConceptOf": "conceptscheme:vizier-procedurestap"
+                "procedure:grup",
+                "gebeurtenis:aanschrijven-eigenaar-recht-van-voorkoop",
+                "gebeurtenis:publicatie-bs",
+                "substap:definitieve-vaststelling-publicatie-bs",
+                "gebeurtenis:definitieve-vaststelling",
+                "gebeurtenis:inwerkingtreding-grup",
+                "gebeurtenis:termijn-definitieve-vaststelling",
+                "gebeurtenis:voorstel-grup-kabinet",
+                "substap:verwerking-advies-rvs-opmaak-definitief-grup"
+            ]
         },
         {
-            "id": "concept:procedurestap/ontwerp",
+            "id": "stap:ontwerp",
             "_type": [
+                "p-plan:Step",
                 "skos:Concept",
-                "p-plan:MultiStep",
-                "p-plan:Step"
+                "p-plan:Plan",
+                "p-plan:MultiStep"
             ],
-            "isDecomposedAsPlan": "concept:procedure/ontwerp",
-            "isPrecededBy": "concept:procedurestap/voorontwerp",
-            "isStepOfPlan": "concept:procedure/grup",
+            "isPrecededBy": "stap:voorontwerp",
+            "isStepOfPlan": "procedure:grup",
             "seeAlso": "https://www.ejustice.just.fgov.be/eli/decreet/2016/07/01/2016036276/justel",
-            "inScheme": "conceptscheme:vizier-procedurestap",
+            "broader": "procedure:grup",
+            "broaderTransitive": "procedure:grup",
+            "inScheme": "conceptscheme:vizier",
+            "narrower": [
+                "substap:voorlopige-vaststelling-openbaar-onderzoek",
+                "substap:opmaak-ontwerp"
+            ],
+            "narrowerTransitive": [
+                "gebeurtenis:aanschrijven-eigenaar-onteigening",
+                "gebeurtenis:publicatie-openbaar-onderzoek-website",
+                "substap:voorlopige-vaststelling-openbaar-onderzoek",
+                "gebeurtenis:kwaliteitsadvies-vecm",
+                "substap:opmaak-ontwerp",
+                "gebeurtenis:openbaar-onderzoek",
+                "gebeurtenis:publicatie-openbaar-onderzoek-bs",
+                "gebeurtenis:voorlopige-vaststelling",
+                "gebeurtenis:verlengingsbeslissing",
+                "gebeurtenis:verslag-planteam",
+                "gebeurtenis:voorstel-ontwerp-kabinet"
+            ],
             "code": "5",
             "prefLabel": "Ontwerp",
-            "related": [
-                "concept:gebeurtenis/aanschrijven-eigenaar-onteigening",
-                "concept:gebeurtenis/kwaliteitsadvies-vecm",
-                "concept:gebeurtenis/openbaar-onderzoek",
-                "concept:gebeurtenis/publicatie-openbaar-onderzoek-bs",
-                "concept:gebeurtenis/publicatie-openbaar-onderzoek-website",
-                "concept:gebeurtenis/verlengingsbeslissing",
-                "concept:gebeurtenis/verslag-planteam",
-                "concept:gebeurtenis/voorlopige-vaststelling",
-                "concept:gebeurtenis/voorstel-ontwerp-kabinet"
-            ],
             "semanticRelation": [
-                "concept:gebeurtenis/aanschrijven-eigenaar-onteigening",
-                "concept:gebeurtenis/kwaliteitsadvies-vecm",
-                "concept:gebeurtenis/openbaar-onderzoek",
-                "concept:gebeurtenis/publicatie-openbaar-onderzoek-bs",
-                "concept:gebeurtenis/publicatie-openbaar-onderzoek-website",
-                "concept:gebeurtenis/verlengingsbeslissing",
-                "concept:gebeurtenis/verslag-planteam",
-                "concept:gebeurtenis/voorlopige-vaststelling",
-                "concept:gebeurtenis/voorstel-ontwerp-kabinet"
-            ],
-            "topConceptOf": "conceptscheme:vizier-procedurestap"
+                "gebeurtenis:aanschrijven-eigenaar-onteigening",
+                "gebeurtenis:publicatie-openbaar-onderzoek-website",
+                "substap:voorlopige-vaststelling-openbaar-onderzoek",
+                "procedure:grup",
+                "gebeurtenis:kwaliteitsadvies-vecm",
+                "substap:opmaak-ontwerp",
+                "gebeurtenis:openbaar-onderzoek",
+                "gebeurtenis:publicatie-openbaar-onderzoek-bs",
+                "gebeurtenis:voorlopige-vaststelling",
+                "gebeurtenis:verlengingsbeslissing",
+                "gebeurtenis:verslag-planteam",
+                "gebeurtenis:voorstel-ontwerp-kabinet"
+            ]
         },
         {
-            "id": "concept:procedurestap/principiele-vaststelling",
+            "id": "stap:principiele-vaststelling",
             "_type": [
+                "p-plan:Step",
                 "skos:Concept",
-                "p-plan:MultiStep",
-                "p-plan:Step"
+                "p-plan:Plan",
+                "p-plan:MultiStep"
             ],
-            "isDecomposedAsPlan": "concept:procedure/principiele-vaststelling",
-            "isPrecededBy": "concept:procedurestap/ontwerp",
-            "isStepOfPlan": "concept:procedure/grup",
+            "isPrecededBy": "stap:ontwerp",
+            "isStepOfPlan": "procedure:grup",
             "seeAlso": "https://www.ejustice.just.fgov.be/eli/decreet/2016/07/01/2016036276/justel",
-            "inScheme": "conceptscheme:vizier-procedurestap",
+            "broader": "procedure:grup",
+            "broaderTransitive": "procedure:grup",
+            "inScheme": "conceptscheme:vizier",
+            "narrower": [
+                "substap:principiele-goedkeuring-adviesvraag-rvs",
+                "substap:opmaak-principiele-goedkeuring"
+            ],
+            "narrowerTransitive": [
+                "gebeurtenis:advies-rvs",
+                "gebeurtenis:ontvangstbewijs-adviesvraag-rvs",
+                "substap:principiele-goedkeuring-adviesvraag-rvs",
+                "gebeurtenis:principiele-vaststelling",
+                "substap:opmaak-principiele-goedkeuring"
+            ],
             "code": "6",
             "prefLabel": "Principiële vaststelling",
-            "related": [
-                "concept:gebeurtenis/advies-rvs",
-                "concept:gebeurtenis/ontvangstbewijs-adviesvraag-rvs",
-                "concept:gebeurtenis/principiele-vaststelling"
-            ],
             "semanticRelation": [
-                "concept:gebeurtenis/advies-rvs",
-                "concept:gebeurtenis/ontvangstbewijs-adviesvraag-rvs",
-                "concept:gebeurtenis/principiele-vaststelling"
-            ],
-            "topConceptOf": "conceptscheme:vizier-procedurestap"
+                "procedure:grup",
+                "gebeurtenis:advies-rvs",
+                "gebeurtenis:ontvangstbewijs-adviesvraag-rvs",
+                "substap:principiele-goedkeuring-adviesvraag-rvs",
+                "gebeurtenis:principiele-vaststelling",
+                "substap:opmaak-principiele-goedkeuring"
+            ]
         },
         {
-            "id": "concept:procedurestap/scopingnota",
+            "id": "stap:scopingnota",
             "_type": [
+                "p-plan:Step",
                 "skos:Concept",
-                "p-plan:MultiStep",
-                "p-plan:Step"
+                "p-plan:Plan",
+                "p-plan:MultiStep"
             ],
-            "isDecomposedAsPlan": "concept:procedure/scopingnota",
-            "isPrecededBy": "concept:procedurestap/startnota",
-            "isStepOfPlan": "concept:procedure/grup",
+            "isPrecededBy": "stap:startnota",
+            "isStepOfPlan": "procedure:grup",
             "seeAlso": "https://www.ejustice.just.fgov.be/eli/decreet/2016/07/01/2016036276/justel",
-            "inScheme": "conceptscheme:vizier-procedurestap",
+            "broader": "procedure:grup",
+            "broaderTransitive": "procedure:grup",
+            "inScheme": "conceptscheme:vizier",
+            "narrower": [
+                "substap:opmaak-scopingnota",
+                "substap:publicatie-scopingnota"
+            ],
+            "narrowerTransitive": [
+                "gebeurtenis:advies-vecm",
+                "gebeurtenis:adviesvraag-vecm",
+                "substap:opmaak-scopingnota",
+                "gebeurtenis:publicatie-scopingnota",
+                "substap:publicatie-scopingnota",
+                "gebeurtenis:verslag-planteam"
+            ],
             "code": "3",
             "prefLabel": "Scopingnota",
-            "related": [
-                "concept:gebeurtenis/advies-vecm",
-                "concept:gebeurtenis/adviesvraag-vecm",
-                "concept:gebeurtenis/publicatie-scopingnota",
-                "concept:gebeurtenis/verslag-planteam"
-            ],
             "semanticRelation": [
-                "concept:gebeurtenis/advies-vecm",
-                "concept:gebeurtenis/adviesvraag-vecm",
-                "concept:gebeurtenis/publicatie-scopingnota",
-                "concept:gebeurtenis/verslag-planteam"
-            ],
-            "topConceptOf": "conceptscheme:vizier-procedurestap"
+                "procedure:grup",
+                "gebeurtenis:advies-vecm",
+                "gebeurtenis:adviesvraag-vecm",
+                "substap:opmaak-scopingnota",
+                "gebeurtenis:publicatie-scopingnota",
+                "substap:publicatie-scopingnota",
+                "gebeurtenis:verslag-planteam"
+            ]
         },
         {
-            "id": "concept:procedurestap/startnota",
+            "id": "stap:startnota",
             "_type": [
+                "p-plan:Step",
                 "skos:Concept",
-                "p-plan:MultiStep",
-                "p-plan:Step"
+                "p-plan:Plan",
+                "p-plan:MultiStep"
             ],
-            "isDecomposedAsPlan": "concept:procedure/startnota",
-            "isPrecededBy": "concept:procedurestap/voorbereiding",
-            "isStepOfPlan": "concept:procedure/grup",
+            "isPrecededBy": "stap:voorbereiding",
+            "isStepOfPlan": "procedure:grup",
             "seeAlso": "https://www.ejustice.just.fgov.be/eli/decreet/2016/07/01/2016036276/justel",
-            "inScheme": "conceptscheme:vizier-procedurestap",
+            "broader": "procedure:grup",
+            "broaderTransitive": "procedure:grup",
+            "inScheme": "conceptscheme:vizier",
+            "narrower": [
+                "substap:goedkeuring-startnota-participatieperiode",
+                "substap:opmaak-startnota-procesnota"
+            ],
+            "narrowerTransitive": [
+                "gebeurtenis:goedkeuring-startnota",
+                "substap:goedkeuring-startnota-participatieperiode",
+                "gebeurtenis:participatiemoment",
+                "gebeurtenis:participatieperiode",
+                "gebeurtenis:verslag-planteam",
+                "substap:opmaak-startnota-procesnota",
+                "gebeurtenis:voorstel-startnota-kabinet"
+            ],
             "code": "2",
             "prefLabel": "Startnota",
-            "related": [
-                "concept:gebeurtenis/goedkeuring-startnota",
-                "concept:gebeurtenis/participatiemoment",
-                "concept:gebeurtenis/participatieperiode",
-                "concept:gebeurtenis/verslag-planteam",
-                "concept:gebeurtenis/voorstel-startnota-kabinet"
-            ],
             "semanticRelation": [
-                "concept:gebeurtenis/goedkeuring-startnota",
-                "concept:gebeurtenis/participatiemoment",
-                "concept:gebeurtenis/participatieperiode",
-                "concept:gebeurtenis/verslag-planteam",
-                "concept:gebeurtenis/voorstel-startnota-kabinet"
-            ],
-            "topConceptOf": "conceptscheme:vizier-procedurestap"
+                "procedure:grup",
+                "gebeurtenis:goedkeuring-startnota",
+                "substap:goedkeuring-startnota-participatieperiode",
+                "gebeurtenis:participatiemoment",
+                "gebeurtenis:participatieperiode",
+                "gebeurtenis:verslag-planteam",
+                "substap:opmaak-startnota-procesnota",
+                "gebeurtenis:voorstel-startnota-kabinet"
+            ]
         },
         {
-            "id": "concept:procedurestap/voorbereiding",
+            "id": "stap:voorbereiding",
             "_type": [
+                "p-plan:Step",
                 "skos:Concept",
-                "p-plan:MultiStep",
-                "p-plan:Step"
+                "p-plan:Plan",
+                "p-plan:MultiStep"
             ],
-            "isDecomposedAsPlan": "concept:procedure/voorbereiding",
-            "isStepOfPlan": "concept:procedure/grup",
-            "inScheme": "conceptscheme:vizier-procedurestap",
+            "isStepOfPlan": "procedure:grup",
+            "broader": "procedure:grup",
+            "broaderTransitive": "procedure:grup",
+            "inScheme": "conceptscheme:vizier",
+            "narrower": [
+                "substap:verkenning",
+                "substap:nog-niet-opgestart"
+            ],
+            "narrowerTransitive": [
+                "gebeurtenis:agenderingsnota",
+                "substap:verkenning",
+                "gebeurtenis:verslag-planteam",
+                "gebeurtenis:voordrachtfiche",
+                "substap:nog-niet-opgestart"
+            ],
             "code": "1",
             "prefLabel": "Voorbereiding",
-            "related": [
-                "concept:gebeurtenis/agenderingsnota",
-                "concept:gebeurtenis/verslag-planteam",
-                "concept:gebeurtenis/voordrachtfiche"
-            ],
             "semanticRelation": [
-                "concept:gebeurtenis/agenderingsnota",
-                "concept:gebeurtenis/verslag-planteam",
-                "concept:gebeurtenis/voordrachtfiche"
-            ],
-            "topConceptOf": "conceptscheme:vizier-procedurestap"
+                "procedure:grup",
+                "gebeurtenis:agenderingsnota",
+                "substap:verkenning",
+                "gebeurtenis:verslag-planteam",
+                "gebeurtenis:voordrachtfiche",
+                "substap:nog-niet-opgestart"
+            ]
         },
         {
-            "id": "concept:procedurestap/voorontwerp",
+            "id": "stap:voorontwerp",
             "_type": [
+                "p-plan:Step",
                 "skos:Concept",
-                "p-plan:MultiStep",
-                "p-plan:Step"
+                "p-plan:Plan",
+                "p-plan:MultiStep"
             ],
-            "isDecomposedAsPlan": "concept:procedure/voorontwerp",
-            "isPrecededBy": "concept:procedurestap/scopingnota",
-            "isStepOfPlan": "concept:procedure/grup",
+            "isPrecededBy": "stap:scopingnota",
+            "isStepOfPlan": "procedure:grup",
             "seeAlso": "https://www.ejustice.just.fgov.be/eli/decreet/2016/07/01/2016036276/justel",
-            "inScheme": "conceptscheme:vizier-procedurestap",
+            "broader": "procedure:grup",
+            "broaderTransitive": "procedure:grup",
+            "inScheme": "conceptscheme:vizier",
+            "narrower": [
+                "substap:plenaire-vergadering-verslag",
+                "substap:opmaak-voorontwerp"
+            ],
+            "narrowerTransitive": [
+                "gebeurtenis:einddatum-reacties-verslag-plenaire-vergadering",
+                "gebeurtenis:publicatie-verslag",
+                "substap:plenaire-vergadering-verslag",
+                "gebeurtenis:kwaliteitsadvies-vecm",
+                "substap:opmaak-voorontwerp",
+                "gebeurtenis:plenaire-vergadering-einddatum-adviesperiode",
+                "gebeurtenis:versturen-uitnodiging-plenaire-vergadering",
+                "gebeurtenis:verslag-planteam",
+                "gebeurtenis:voorstel-voorontwerp-kabinet"
+            ],
             "code": "4",
             "prefLabel": "Voorontwerp",
-            "related": [
-                "concept:gebeurtenis/einddatum-reacties-verslag-plenaire-vergadering",
-                "concept:gebeurtenis/kwaliteitsadvies-vecm",
-                "concept:gebeurtenis/plenaire-vergadering-einddatum-adviesperiode",
-                "concept:gebeurtenis/publicatie-verslag",
-                "concept:gebeurtenis/verslag-planteam",
-                "concept:gebeurtenis/versturen-uitnodiging-plenaire-vergadering",
-                "concept:gebeurtenis/voorstel-voorontwerp-kabinet"
-            ],
             "semanticRelation": [
-                "concept:gebeurtenis/einddatum-reacties-verslag-plenaire-vergadering",
-                "concept:gebeurtenis/kwaliteitsadvies-vecm",
-                "concept:gebeurtenis/plenaire-vergadering-einddatum-adviesperiode",
-                "concept:gebeurtenis/publicatie-verslag",
-                "concept:gebeurtenis/verslag-planteam",
-                "concept:gebeurtenis/versturen-uitnodiging-plenaire-vergadering",
-                "concept:gebeurtenis/voorstel-voorontwerp-kabinet"
-            ],
-            "topConceptOf": "conceptscheme:vizier-procedurestap"
+                "procedure:grup",
+                "gebeurtenis:einddatum-reacties-verslag-plenaire-vergadering",
+                "gebeurtenis:publicatie-verslag",
+                "substap:plenaire-vergadering-verslag",
+                "gebeurtenis:kwaliteitsadvies-vecm",
+                "substap:opmaak-voorontwerp",
+                "gebeurtenis:plenaire-vergadering-einddatum-adviesperiode",
+                "gebeurtenis:versturen-uitnodiging-plenaire-vergadering",
+                "gebeurtenis:verslag-planteam",
+                "gebeurtenis:voorstel-voorontwerp-kabinet"
+            ]
         },
         {
-            "id": "concept:proceduresubstap/definitieve-vaststelling-publicatie-bs",
+            "id": "substap:definitieve-vaststelling-publicatie-bs",
             "_type": [
+                "p-plan:Step",
                 "skos:Concept",
-                "p-plan:Step"
+                "p-plan:Plan",
+                "p-plan:MultiStep"
             ],
-            "isPrecededBy": "concept:proceduresubstap/verwerking-advies-rvs-opmaak-definitief-grup",
-            "isStepOfPlan": "concept:procedure/definitieve-vaststelling",
-            "inScheme": "conceptscheme:vizier-proceduresubstap",
+            "isPrecededBy": "substap:verwerking-advies-rvs-opmaak-definitief-grup",
+            "isStepOfPlan": "stap:definitieve-vaststelling",
+            "broader": "stap:definitieve-vaststelling",
+            "broaderTransitive": [
+                "procedure:grup",
+                "stap:definitieve-vaststelling"
+            ],
+            "inScheme": "conceptscheme:vizier",
+            "narrower": [
+                "gebeurtenis:aanschrijven-eigenaar-recht-van-voorkoop",
+                "gebeurtenis:publicatie-bs",
+                "gebeurtenis:definitieve-vaststelling",
+                "gebeurtenis:inwerkingtreding-grup",
+                "gebeurtenis:termijn-definitieve-vaststelling"
+            ],
+            "narrowerTransitive": [
+                "gebeurtenis:aanschrijven-eigenaar-recht-van-voorkoop",
+                "gebeurtenis:publicatie-bs",
+                "gebeurtenis:definitieve-vaststelling",
+                "gebeurtenis:inwerkingtreding-grup",
+                "gebeurtenis:termijn-definitieve-vaststelling"
+            ],
+            "code": "7.2",
             "prefLabel": "Definitieve vaststelling + publicatie Belgisch Staatsblad",
-            "topConceptOf": "conceptscheme:vizier-proceduresubstap"
+            "semanticRelation": [
+                "procedure:grup",
+                "gebeurtenis:aanschrijven-eigenaar-recht-van-voorkoop",
+                "gebeurtenis:publicatie-bs",
+                "stap:definitieve-vaststelling",
+                "gebeurtenis:definitieve-vaststelling",
+                "gebeurtenis:inwerkingtreding-grup",
+                "gebeurtenis:termijn-definitieve-vaststelling"
+            ]
         },
         {
-            "id": "concept:proceduresubstap/goedkeuring-startnota-participatieperiode",
+            "id": "substap:goedkeuring-startnota-participatieperiode",
             "_type": [
+                "p-plan:Step",
                 "skos:Concept",
-                "p-plan:Step"
+                "p-plan:Plan",
+                "p-plan:MultiStep"
             ],
-            "isPrecededBy": "concept:proceduresubstap/opmaak-startnota-procesnota",
-            "isStepOfPlan": "concept:procedure/startnota",
-            "inScheme": "conceptscheme:vizier-proceduresubstap",
+            "isPrecededBy": "substap:opmaak-startnota-procesnota",
+            "isStepOfPlan": "stap:startnota",
+            "broader": "stap:startnota",
+            "broaderTransitive": [
+                "procedure:grup",
+                "stap:startnota"
+            ],
+            "inScheme": "conceptscheme:vizier",
+            "narrower": [
+                "gebeurtenis:goedkeuring-startnota",
+                "gebeurtenis:participatiemoment",
+                "gebeurtenis:participatieperiode"
+            ],
+            "narrowerTransitive": [
+                "gebeurtenis:goedkeuring-startnota",
+                "gebeurtenis:participatiemoment",
+                "gebeurtenis:participatieperiode"
+            ],
+            "code": "2.2",
             "prefLabel": "Goedkeuring startnota en participatieperiode",
-            "topConceptOf": "conceptscheme:vizier-proceduresubstap"
+            "semanticRelation": [
+                "procedure:grup",
+                "gebeurtenis:goedkeuring-startnota",
+                "stap:startnota",
+                "gebeurtenis:participatiemoment",
+                "gebeurtenis:participatieperiode"
+            ]
         },
         {
-            "id": "concept:proceduresubstap/nog-niet-opgestart",
+            "id": "substap:nog-niet-opgestart",
             "_type": [
+                "p-plan:Step",
                 "skos:Concept",
-                "p-plan:Step"
+                "p-plan:Plan",
+                "p-plan:MultiStep"
             ],
-            "isStepOfPlan": "concept:procedure/voorbereiding",
-            "inScheme": "conceptscheme:vizier-proceduresubstap",
+            "isStepOfPlan": "stap:voorbereiding",
+            "broader": "stap:voorbereiding",
+            "broaderTransitive": [
+                "procedure:grup",
+                "stap:voorbereiding"
+            ],
+            "inScheme": "conceptscheme:vizier",
+            "code": "1.1",
             "prefLabel": "Nog niet opgestart",
-            "topConceptOf": "conceptscheme:vizier-proceduresubstap"
+            "semanticRelation": [
+                "procedure:grup",
+                "stap:voorbereiding"
+            ]
         },
         {
-            "id": "concept:proceduresubstap/opmaak-ontwerp",
+            "id": "substap:opmaak-ontwerp",
             "_type": [
+                "p-plan:Step",
                 "skos:Concept",
-                "p-plan:Step"
+                "p-plan:Plan",
+                "p-plan:MultiStep"
             ],
-            "isStepOfPlan": "concept:procedure/ontwerp",
-            "inScheme": "conceptscheme:vizier-proceduresubstap",
+            "isStepOfPlan": "stap:ontwerp",
+            "broader": "stap:ontwerp",
+            "broaderTransitive": [
+                "procedure:grup",
+                "stap:ontwerp"
+            ],
+            "inScheme": "conceptscheme:vizier",
+            "narrower": [
+                "gebeurtenis:kwaliteitsadvies-vecm",
+                "gebeurtenis:verslag-planteam",
+                "gebeurtenis:voorstel-ontwerp-kabinet"
+            ],
+            "narrowerTransitive": [
+                "gebeurtenis:kwaliteitsadvies-vecm",
+                "gebeurtenis:verslag-planteam",
+                "gebeurtenis:voorstel-ontwerp-kabinet"
+            ],
+            "code": "5.1",
             "prefLabel": "Opmaak ontwerp",
-            "topConceptOf": "conceptscheme:vizier-proceduresubstap"
+            "semanticRelation": [
+                "procedure:grup",
+                "stap:ontwerp",
+                "gebeurtenis:kwaliteitsadvies-vecm",
+                "gebeurtenis:verslag-planteam",
+                "gebeurtenis:voorstel-ontwerp-kabinet"
+            ]
         },
         {
-            "id": "concept:proceduresubstap/opmaak-principiele-goedkeuring",
+            "id": "substap:opmaak-principiele-goedkeuring",
             "_type": [
+                "p-plan:Step",
                 "skos:Concept",
-                "p-plan:Step"
+                "p-plan:Plan",
+                "p-plan:MultiStep"
             ],
-            "isStepOfPlan": "concept:procedure/principiele-vaststelling",
-            "inScheme": "conceptscheme:vizier-proceduresubstap",
+            "isStepOfPlan": "stap:principiele-vaststelling",
+            "broader": "stap:principiele-vaststelling",
+            "broaderTransitive": [
+                "procedure:grup",
+                "stap:principiele-vaststelling"
+            ],
+            "inScheme": "conceptscheme:vizier",
+            "code": "6.1",
             "prefLabel": "Opmaak principiële goedkeuring",
-            "topConceptOf": "conceptscheme:vizier-proceduresubstap"
+            "semanticRelation": [
+                "procedure:grup",
+                "stap:principiele-vaststelling"
+            ]
         },
         {
-            "id": "concept:proceduresubstap/opmaak-scopingnota",
+            "id": "substap:opmaak-scopingnota",
             "_type": [
+                "p-plan:Step",
                 "skos:Concept",
-                "p-plan:Step"
+                "p-plan:Plan",
+                "p-plan:MultiStep"
             ],
-            "isStepOfPlan": "concept:procedure/scopingnota",
-            "inScheme": "conceptscheme:vizier-proceduresubstap",
+            "isStepOfPlan": "stap:scopingnota",
+            "broader": "stap:scopingnota",
+            "broaderTransitive": [
+                "procedure:grup",
+                "stap:scopingnota"
+            ],
+            "inScheme": "conceptscheme:vizier",
+            "narrower": [
+                "gebeurtenis:advies-vecm",
+                "gebeurtenis:adviesvraag-vecm",
+                "gebeurtenis:verslag-planteam"
+            ],
+            "narrowerTransitive": [
+                "gebeurtenis:advies-vecm",
+                "gebeurtenis:adviesvraag-vecm",
+                "gebeurtenis:verslag-planteam"
+            ],
+            "code": "3.1",
             "prefLabel": "Opmaak scopingnota",
-            "topConceptOf": "conceptscheme:vizier-proceduresubstap"
+            "semanticRelation": [
+                "procedure:grup",
+                "gebeurtenis:advies-vecm",
+                "gebeurtenis:adviesvraag-vecm",
+                "stap:scopingnota",
+                "gebeurtenis:verslag-planteam"
+            ]
         },
         {
-            "id": "concept:proceduresubstap/opmaak-startnota-procesnota",
+            "id": "substap:opmaak-startnota-procesnota",
             "_type": [
+                "p-plan:Step",
                 "skos:Concept",
-                "p-plan:Step"
+                "p-plan:Plan",
+                "p-plan:MultiStep"
             ],
-            "isStepOfPlan": "concept:procedure/startnota",
-            "inScheme": "conceptscheme:vizier-proceduresubstap",
+            "isStepOfPlan": "stap:startnota",
+            "broader": "stap:startnota",
+            "broaderTransitive": [
+                "procedure:grup",
+                "stap:startnota"
+            ],
+            "inScheme": "conceptscheme:vizier",
+            "narrower": [
+                "gebeurtenis:verslag-planteam",
+                "gebeurtenis:voorstel-startnota-kabinet"
+            ],
+            "narrowerTransitive": [
+                "gebeurtenis:verslag-planteam",
+                "gebeurtenis:voorstel-startnota-kabinet"
+            ],
+            "code": "2.1",
             "prefLabel": "Opmaak startnota en procesnota",
-            "topConceptOf": "conceptscheme:vizier-proceduresubstap"
+            "semanticRelation": [
+                "procedure:grup",
+                "stap:startnota",
+                "gebeurtenis:verslag-planteam",
+                "gebeurtenis:voorstel-startnota-kabinet"
+            ]
         },
         {
-            "id": "concept:proceduresubstap/opmaak-voorontwerp",
+            "id": "substap:opmaak-voorontwerp",
             "_type": [
+                "p-plan:Step",
                 "skos:Concept",
-                "p-plan:Step"
+                "p-plan:Plan",
+                "p-plan:MultiStep"
             ],
-            "isStepOfPlan": "concept:procedure/voorontwerp",
-            "inScheme": "conceptscheme:vizier-proceduresubstap",
+            "isStepOfPlan": "stap:voorontwerp",
+            "broader": "stap:voorontwerp",
+            "broaderTransitive": [
+                "procedure:grup",
+                "stap:voorontwerp"
+            ],
+            "inScheme": "conceptscheme:vizier",
+            "narrower": [
+                "gebeurtenis:kwaliteitsadvies-vecm",
+                "gebeurtenis:verslag-planteam",
+                "gebeurtenis:voorstel-voorontwerp-kabinet"
+            ],
+            "narrowerTransitive": [
+                "gebeurtenis:kwaliteitsadvies-vecm",
+                "gebeurtenis:verslag-planteam",
+                "gebeurtenis:voorstel-voorontwerp-kabinet"
+            ],
+            "code": "4.1",
             "prefLabel": "Opmaak voorontwerp",
-            "topConceptOf": "conceptscheme:vizier-proceduresubstap"
+            "semanticRelation": [
+                "procedure:grup",
+                "stap:voorontwerp",
+                "gebeurtenis:kwaliteitsadvies-vecm",
+                "gebeurtenis:verslag-planteam",
+                "gebeurtenis:voorstel-voorontwerp-kabinet"
+            ]
         },
         {
-            "id": "concept:proceduresubstap/plenaire-vergadering-verslag",
+            "id": "substap:plenaire-vergadering-verslag",
             "_type": [
+                "p-plan:Step",
                 "skos:Concept",
-                "p-plan:Step"
+                "p-plan:Plan",
+                "p-plan:MultiStep"
             ],
-            "isPrecededBy": "concept:proceduresubstap/opmaak-voorontwerp",
-            "isStepOfPlan": "concept:procedure/voorontwerp",
-            "inScheme": "conceptscheme:vizier-proceduresubstap",
+            "isPrecededBy": "substap:opmaak-voorontwerp",
+            "isStepOfPlan": "stap:voorontwerp",
+            "broader": "stap:voorontwerp",
+            "broaderTransitive": [
+                "procedure:grup",
+                "stap:voorontwerp"
+            ],
+            "inScheme": "conceptscheme:vizier",
+            "narrower": [
+                "gebeurtenis:einddatum-reacties-verslag-plenaire-vergadering",
+                "gebeurtenis:publicatie-verslag",
+                "gebeurtenis:plenaire-vergadering-einddatum-adviesperiode",
+                "gebeurtenis:versturen-uitnodiging-plenaire-vergadering"
+            ],
+            "narrowerTransitive": [
+                "gebeurtenis:einddatum-reacties-verslag-plenaire-vergadering",
+                "gebeurtenis:publicatie-verslag",
+                "gebeurtenis:plenaire-vergadering-einddatum-adviesperiode",
+                "gebeurtenis:versturen-uitnodiging-plenaire-vergadering"
+            ],
+            "code": "4.2",
             "prefLabel": "Plenaire vergadering + verslag",
-            "topConceptOf": "conceptscheme:vizier-proceduresubstap"
+            "semanticRelation": [
+                "procedure:grup",
+                "gebeurtenis:einddatum-reacties-verslag-plenaire-vergadering",
+                "gebeurtenis:publicatie-verslag",
+                "stap:voorontwerp",
+                "gebeurtenis:plenaire-vergadering-einddatum-adviesperiode",
+                "gebeurtenis:versturen-uitnodiging-plenaire-vergadering"
+            ]
         },
         {
-            "id": "concept:proceduresubstap/principiele-goedkeuring-adviesvraag-rvs",
+            "id": "substap:principiele-goedkeuring-adviesvraag-rvs",
             "_type": [
+                "p-plan:Step",
                 "skos:Concept",
-                "p-plan:Step"
+                "p-plan:Plan",
+                "p-plan:MultiStep"
             ],
-            "isPrecededBy": "concept:proceduresubstap/opmaak-principiele-goedkeuring",
-            "isStepOfPlan": "concept:procedure/principiele-vaststelling",
-            "inScheme": "conceptscheme:vizier-proceduresubstap",
+            "isPrecededBy": "substap:opmaak-principiele-goedkeuring",
+            "isStepOfPlan": "stap:principiele-vaststelling",
+            "broader": "stap:principiele-vaststelling",
+            "broaderTransitive": [
+                "procedure:grup",
+                "stap:principiele-vaststelling"
+            ],
+            "inScheme": "conceptscheme:vizier",
+            "narrower": [
+                "gebeurtenis:advies-rvs",
+                "gebeurtenis:ontvangstbewijs-adviesvraag-rvs",
+                "gebeurtenis:principiele-vaststelling"
+            ],
+            "narrowerTransitive": [
+                "gebeurtenis:advies-rvs",
+                "gebeurtenis:ontvangstbewijs-adviesvraag-rvs",
+                "gebeurtenis:principiele-vaststelling"
+            ],
+            "code": "6.2",
             "prefLabel": "Principiële goedkeuring + adviesvraag naar Raad van State",
-            "topConceptOf": "conceptscheme:vizier-proceduresubstap"
+            "semanticRelation": [
+                "procedure:grup",
+                "gebeurtenis:advies-rvs",
+                "gebeurtenis:ontvangstbewijs-adviesvraag-rvs",
+                "stap:principiele-vaststelling",
+                "gebeurtenis:principiele-vaststelling"
+            ]
         },
         {
-            "id": "concept:proceduresubstap/publicatie-scopingnota",
+            "id": "substap:publicatie-scopingnota",
             "_type": [
+                "p-plan:Step",
                 "skos:Concept",
-                "p-plan:Step"
+                "p-plan:Plan",
+                "p-plan:MultiStep"
             ],
-            "isPrecededBy": "concept:proceduresubstap/opmaak-scopingnota",
-            "isStepOfPlan": "concept:procedure/scopingnota",
-            "inScheme": "conceptscheme:vizier-proceduresubstap",
+            "isPrecededBy": "substap:opmaak-scopingnota",
+            "isStepOfPlan": "stap:scopingnota",
+            "broader": "stap:scopingnota",
+            "broaderTransitive": [
+                "procedure:grup",
+                "stap:scopingnota"
+            ],
+            "inScheme": "conceptscheme:vizier",
+            "narrower": [
+                "gebeurtenis:publicatie-scopingnota"
+            ],
+            "narrowerTransitive": [
+                "gebeurtenis:publicatie-scopingnota"
+            ],
+            "code": "3.2",
             "prefLabel": "Publicatie scopingnota",
-            "topConceptOf": "conceptscheme:vizier-proceduresubstap"
+            "semanticRelation": [
+                "procedure:grup",
+                "stap:scopingnota",
+                "gebeurtenis:publicatie-scopingnota"
+            ]
         },
         {
-            "id": "concept:proceduresubstap/verkenning",
+            "id": "substap:verkenning",
             "_type": [
+                "p-plan:Step",
                 "skos:Concept",
-                "p-plan:Step"
+                "p-plan:Plan",
+                "p-plan:MultiStep"
             ],
-            "isPrecededBy": "concept:proceduresubstap/nog-niet-opgestart",
-            "isStepOfPlan": "concept:procedure/voorbereiding",
-            "inScheme": "conceptscheme:vizier-proceduresubstap",
+            "isPrecededBy": "substap:nog-niet-opgestart",
+            "isStepOfPlan": "stap:voorbereiding",
+            "broader": "stap:voorbereiding",
+            "broaderTransitive": [
+                "procedure:grup",
+                "stap:voorbereiding"
+            ],
+            "inScheme": "conceptscheme:vizier",
+            "narrower": [
+                "gebeurtenis:agenderingsnota",
+                "gebeurtenis:verslag-planteam",
+                "gebeurtenis:voordrachtfiche"
+            ],
+            "narrowerTransitive": [
+                "gebeurtenis:agenderingsnota",
+                "gebeurtenis:verslag-planteam",
+                "gebeurtenis:voordrachtfiche"
+            ],
+            "code": "1.2",
             "prefLabel": "Verkenning",
-            "topConceptOf": "conceptscheme:vizier-proceduresubstap"
+            "semanticRelation": [
+                "procedure:grup",
+                "gebeurtenis:agenderingsnota",
+                "stap:voorbereiding",
+                "gebeurtenis:verslag-planteam",
+                "gebeurtenis:voordrachtfiche"
+            ]
         },
         {
-            "id": "concept:proceduresubstap/verwerking-advies-rvs-opmaak-definitief-grup",
+            "id": "substap:verwerking-advies-rvs-opmaak-definitief-grup",
             "_type": [
+                "p-plan:Step",
                 "skos:Concept",
-                "p-plan:Step"
+                "p-plan:Plan",
+                "p-plan:MultiStep"
             ],
-            "isStepOfPlan": "concept:procedure/definitieve-vaststelling",
-            "inScheme": "conceptscheme:vizier-proceduresubstap",
+            "isStepOfPlan": "stap:definitieve-vaststelling",
+            "broader": "stap:definitieve-vaststelling",
+            "broaderTransitive": [
+                "procedure:grup",
+                "stap:definitieve-vaststelling"
+            ],
+            "inScheme": "conceptscheme:vizier",
+            "narrower": [
+                "gebeurtenis:voorstel-grup-kabinet"
+            ],
+            "narrowerTransitive": [
+                "gebeurtenis:voorstel-grup-kabinet"
+            ],
+            "code": "7.1",
             "prefLabel": "Verwerking advies Raad van State + opmaak definitief GRUP",
-            "topConceptOf": "conceptscheme:vizier-proceduresubstap"
+            "semanticRelation": [
+                "procedure:grup",
+                "stap:definitieve-vaststelling",
+                "gebeurtenis:voorstel-grup-kabinet"
+            ]
         },
         {
-            "id": "concept:proceduresubstap/voorlopige-vaststelling-openbaar-onderzoek",
+            "id": "substap:voorlopige-vaststelling-openbaar-onderzoek",
             "_type": [
+                "p-plan:Step",
                 "skos:Concept",
-                "p-plan:Step"
+                "p-plan:Plan",
+                "p-plan:MultiStep"
             ],
-            "isPrecededBy": "concept:proceduresubstap/opmaak-ontwerp",
-            "isStepOfPlan": "concept:procedure/ontwerp",
-            "inScheme": "conceptscheme:vizier-proceduresubstap",
+            "isPrecededBy": "substap:opmaak-ontwerp",
+            "isStepOfPlan": "stap:ontwerp",
+            "broader": "stap:ontwerp",
+            "broaderTransitive": [
+                "procedure:grup",
+                "stap:ontwerp"
+            ],
+            "inScheme": "conceptscheme:vizier",
+            "narrower": [
+                "gebeurtenis:aanschrijven-eigenaar-onteigening",
+                "gebeurtenis:publicatie-openbaar-onderzoek-website",
+                "gebeurtenis:openbaar-onderzoek",
+                "gebeurtenis:publicatie-openbaar-onderzoek-bs",
+                "gebeurtenis:voorlopige-vaststelling",
+                "gebeurtenis:verlengingsbeslissing"
+            ],
+            "narrowerTransitive": [
+                "gebeurtenis:aanschrijven-eigenaar-onteigening",
+                "gebeurtenis:publicatie-openbaar-onderzoek-website",
+                "gebeurtenis:openbaar-onderzoek",
+                "gebeurtenis:publicatie-openbaar-onderzoek-bs",
+                "gebeurtenis:voorlopige-vaststelling",
+                "gebeurtenis:verlengingsbeslissing"
+            ],
+            "code": "5.2",
             "prefLabel": "Voorlopige vaststelling en openbaar onderzoek",
-            "topConceptOf": "conceptscheme:vizier-proceduresubstap"
+            "semanticRelation": [
+                "gebeurtenis:aanschrijven-eigenaar-onteigening",
+                "gebeurtenis:publicatie-openbaar-onderzoek-website",
+                "procedure:grup",
+                "stap:ontwerp",
+                "gebeurtenis:openbaar-onderzoek",
+                "gebeurtenis:publicatie-openbaar-onderzoek-bs",
+                "gebeurtenis:voorlopige-vaststelling",
+                "gebeurtenis:verlengingsbeslissing"
+            ]
         },
         {
-            "id": "conceptscheme:vizier-gebeurtenis",
+            "id": "conceptscheme:vizier",
             "_type": [
                 "skos:ConceptScheme"
             ],
-            "definition": "Gebeurtenissen op de tijdlijn van de procedure van een gewestelijk ruimtelijk uitvoeringsplan (GRUP).",
+            "definition": "Procedure voor de opmaak van een gewestelijk ruimtelijk uitvoeringsplan (GRUP), met haar procedurestappen, substappen en de gebeurtenissen op de tijdlijn.",
             "hasTopConcept": [
-                "concept:gebeurtenis/aanschrijven-eigenaar-onteigening",
-                "concept:gebeurtenis/aanschrijven-eigenaar-recht-van-voorkoop",
-                "concept:gebeurtenis/advies-rvs",
-                "concept:gebeurtenis/advies-vecm",
-                "concept:gebeurtenis/adviesvraag-vecm",
-                "concept:gebeurtenis/agenderingsnota",
-                "concept:gebeurtenis/definitieve-vaststelling",
-                "concept:gebeurtenis/einddatum-reacties-verslag-plenaire-vergadering",
-                "concept:gebeurtenis/goedkeuring-startnota",
-                "concept:gebeurtenis/inwerkingtreding-grup",
-                "concept:gebeurtenis/kwaliteitsadvies-vecm",
-                "concept:gebeurtenis/ontvangstbewijs-adviesvraag-rvs",
-                "concept:gebeurtenis/openbaar-onderzoek",
-                "concept:gebeurtenis/participatiemoment",
-                "concept:gebeurtenis/participatieperiode",
-                "concept:gebeurtenis/plenaire-vergadering-einddatum-adviesperiode",
-                "concept:gebeurtenis/principiele-vaststelling",
-                "concept:gebeurtenis/publicatie-bs",
-                "concept:gebeurtenis/publicatie-openbaar-onderzoek-bs",
-                "concept:gebeurtenis/publicatie-openbaar-onderzoek-website",
-                "concept:gebeurtenis/publicatie-scopingnota",
-                "concept:gebeurtenis/publicatie-verslag",
-                "concept:gebeurtenis/termijn-definitieve-vaststelling",
-                "concept:gebeurtenis/verlengingsbeslissing",
-                "concept:gebeurtenis/verslag-planteam",
-                "concept:gebeurtenis/versturen-uitnodiging-plenaire-vergadering",
-                "concept:gebeurtenis/voordrachtfiche",
-                "concept:gebeurtenis/voorlopige-vaststelling",
-                "concept:gebeurtenis/voorstel-grup-kabinet",
-                "concept:gebeurtenis/voorstel-ontwerp-kabinet",
-                "concept:gebeurtenis/voorstel-startnota-kabinet",
-                "concept:gebeurtenis/voorstel-voorontwerp-kabinet"
+                "procedure:grup"
             ],
-            "note": "Gebeurtenissen op de tijdlijn van de procedure van een gewestelijk ruimtelijk uitvoeringsplan (GRUP).",
-            "prefLabel": "Conceptschema tijdlijngebeurtenissen"
-        },
-        {
-            "id": "conceptscheme:vizier-procedure",
-            "_type": [
-                "skos:ConceptScheme"
-            ],
-            "definition": "Procedures (plannen) voor de opmaak van een gewestelijk ruimtelijk uitvoeringsplan (GRUP) en de deelprocedures per procedurestap.",
-            "hasTopConcept": [
-                "concept:procedure/grup"
-            ],
-            "note": "Procedures (plannen) voor de opmaak van een gewestelijk ruimtelijk uitvoeringsplan (GRUP) en de deelprocedures per procedurestap.",
-            "prefLabel": "Conceptschema procedures"
-        },
-        {
-            "id": "conceptscheme:vizier-procedurestap",
-            "_type": [
-                "skos:ConceptScheme"
-            ],
-            "definition": "Stappen in de procedure van een gewestelijk ruimtelijk uitvoeringsplan (GRUP).",
-            "hasTopConcept": [
-                "concept:procedurestap/ontwerp",
-                "concept:procedurestap/definitieve-vaststelling",
-                "concept:procedurestap/principiele-vaststelling",
-                "concept:procedurestap/scopingnota",
-                "concept:procedurestap/voorbereiding",
-                "concept:procedurestap/voorontwerp",
-                "concept:procedurestap/startnota"
-            ],
-            "note": "Stappen in de procedure van een gewestelijk ruimtelijk uitvoeringsplan (GRUP).",
-            "prefLabel": "Conceptschema procedurestappen"
-        },
-        {
-            "id": "conceptscheme:vizier-proceduresubstap",
-            "_type": [
-                "skos:ConceptScheme"
-            ],
-            "definition": "Substappen in de procedure van een gewestelijk ruimtelijk uitvoeringsplan (GRUP).",
-            "hasTopConcept": [
-                "concept:proceduresubstap/definitieve-vaststelling-publicatie-bs",
-                "concept:proceduresubstap/verwerking-advies-rvs-opmaak-definitief-grup",
-                "concept:proceduresubstap/goedkeuring-startnota-participatieperiode",
-                "concept:proceduresubstap/opmaak-startnota-procesnota",
-                "concept:proceduresubstap/nog-niet-opgestart",
-                "concept:proceduresubstap/opmaak-ontwerp",
-                "concept:proceduresubstap/opmaak-principiele-goedkeuring",
-                "concept:proceduresubstap/opmaak-scopingnota",
-                "concept:proceduresubstap/opmaak-voorontwerp",
-                "concept:proceduresubstap/plenaire-vergadering-verslag",
-                "concept:proceduresubstap/principiele-goedkeuring-adviesvraag-rvs",
-                "concept:proceduresubstap/publicatie-scopingnota",
-                "concept:proceduresubstap/verkenning",
-                "concept:proceduresubstap/voorlopige-vaststelling-openbaar-onderzoek"
-            ],
-            "note": "Substappen in de procedure van een gewestelijk ruimtelijk uitvoeringsplan (GRUP).",
-            "prefLabel": "Conceptschema proceduresubstappen"
+            "note": "Procedure voor de opmaak van een gewestelijk ruimtelijk uitvoeringsplan (GRUP), met haar procedurestappen, substappen en de gebeurtenissen op de tijdlijn.",
+            "prefLabel": "Conceptschema VIZIER"
         }
     ]
 }

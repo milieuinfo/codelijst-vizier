@@ -1,0 +1,74 @@
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dct:     <http://purl.org/dc/terms/> .
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+@prefix omg_ont: <https://data.omgeving.vlaanderen.be/id/ontology/> .
+@prefix ons:     <https://data.omgeving.vlaanderen.be/id/nodeshape/> .
+@prefix p-plan:  <http://purl.org/net/p-plan#> .
+
+# Aanvullende SPARQL-constraints bij vizier-ap-constraints.ttl.
+#
+# Deze regels vragen SHACL-SPARQL. De Node-pipeline (rdf-validate-shacl) ondersteunt
+# enkel SHACL Core en laadt dit bestand daarom niet; de ld-vocab MCP-server (Jena) wel
+# (zie --shapes in .mcp.json).
+
+omg_ont:vizier-ap-sparql-constraints
+    a               owl:Ontology ;
+    rdfs:label      "vizier AP SPARQL Constraints"@en ;
+    dct:description "SPARQL-constraints bij het vizier applicatieprofiel: notaties die de volgorde en de hiërarchie van (sub)stappen volgen, geen lussen in de volgorde van stappen, en uniciteit van voorkeurslabels onder hetzelfde bredere concept. Vult vizier-ap-constraints aan."@en ;
+    rdfs:seeAlso    omg_ont:vizier-ap-constraints ;
+    owl:versionInfo "Versie 0.3.0"@en ;
+    sh:declare      [ sh:prefix "skos"  ; sh:namespace "http://www.w3.org/2004/02/skos/core#"^^xsd:anyURI ] ,
+                    [ sh:prefix "pplan" ; sh:namespace "http://purl.org/net/p-plan#"^^xsd:anyURI ] ,
+                    [ sh:prefix "xsd"   ; sh:namespace "http://www.w3.org/2001/XMLSchema#"^^xsd:anyURI ] .
+
+
+ons:concept_sparql
+    a              sh:NodeShape ;
+    rdfs:label     "concept (SPARQL)"@en ;
+    sh:targetClass skos:Concept ;
+    sh:sparql      [ a sh:SPARQLConstraint ;
+                     rdfs:label  "uniek voorkeurslabel onder hetzelfde bredere concept"@en ;
+                     sh:message  "Een ander concept met hetzelfde bredere concept heeft hetzelfde voorkeurslabel ({?value})." ;
+                     sh:prefixes omg_ont:vizier-ap-sparql-constraints ;
+                     sh:select   """
+                       SELECT $this ?value WHERE {
+                         $this skos:prefLabel ?value ; skos:broader ?parent .
+                         ?other skos:prefLabel ?value ; skos:broader ?parent .
+                         FILTER (?other != $this)
+                       }""" ] .
+
+
+ons:step_sparql
+    a                  sh:NodeShape ;
+    rdfs:label         "volgorde van stappen (SPARQL)"@en ;
+    sh:targetSubjectsOf p-plan:isPrecededBy ;
+    sh:sparql          [ a sh:SPARQLConstraint ;
+                         rdfs:label  "geen lus"@en ;
+                         sh:message  "De volgorde van stappen bevat een lus." ;
+                         sh:prefixes omg_ont:vizier-ap-sparql-constraints ;
+                         sh:select   """
+                           SELECT $this WHERE { $this pplan:isPrecededBy+ $this }""" ] .
+
+
+
+ons:multistep_sparql
+    a              sh:NodeShape ;
+    rdfs:label     "procedurestap en proceduresubstap (SPARQL)"@en ;
+    sh:targetClass p-plan:MultiStep ;
+    sh:sparql      [ a sh:SPARQLConstraint ;
+                     rdfs:label  "notatie volgt de volgorde van stappen"@en ;
+                     sh:message  "De notatie ({?value}) moet {?expected} zijn: de notatie van het plan gevolgd door een punt (enkel bij een substap), en dan 1 voor de eerste stap of 1 hoger dan de voorafgaande stap." ;
+                     sh:prefixes omg_ont:vizier-ap-sparql-constraints ;
+                     sh:select   """
+                       SELECT $this ?value ?expected WHERE {
+                         $this skos:notation ?value .
+                         OPTIONAL { $this pplan:isPrecededBy/skos:notation ?prev }
+                         OPTIONAL { $this pplan:isStepOfPlan/skos:notation ?parent }
+                         BIND (IF(BOUND(?parent), CONCAT(STR(?parent), "."), "") AS ?prefix)
+                         BIND (IF(BOUND(?prev), xsd:integer(REPLACE(STR(?prev), "^.*[.]", "")) + 1, 1) AS ?seq)
+                         BIND (CONCAT(?prefix, STR(?seq)) AS ?expected)
+                         FILTER (STR(?value) != ?expected)
+                       }""" ] .
