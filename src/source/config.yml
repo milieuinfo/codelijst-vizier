@@ -65,10 +65,12 @@ metadata :
     publisher : http://data.vlaanderen.be/id/organisatie/OVO003323
     rightsHolder :  http://data.vlaanderen.be/id/organisatie/OVO003323
     theme :
-      - http://eurovoc.europa.eu/2407
+      - http://eurovoc.europa.eu/5433
       - http://publications.europa.eu/resource/authority/data-theme/ENVI
+      - http://publications.europa.eu/resource/authority/data-theme/REGI
       - http://vocab.belgif.be/auth/datatheme/ENVI
-      - http://www.eionet.europa.eu/gemet/concept/10087
+      - http://vocab.belgif.be/auth/datatheme/REGI
+      - http://www.eionet.europa.eu/gemet/concept/6225
     spatial :
       - http://publications.europa.eu/resource/authority/country/BEL
       - https://sws.geonames.org/3337388/
@@ -82,12 +84,12 @@ metadata :
     uri : https://data.omgeving.vlaanderen.be/id/catalog/codelijst
     type: http://www.w3.org/ns/dcat#Catalog
   dataset :
-    title: "Dataset van de codelijst vizier."
-    description: "TODO: beschrijving van de dataset van de codelijst vizier."
+    title: "Dataset van de codelijst VIZIER: procedurestappen, substappen en gebeurtenissen van de GRUP-procedure"
+    description: "Codelijst van de procedure voor de opmaak van een gewestelijk ruimtelijk uitvoeringsplan (GRUP), zoals die in VIZIER gevolgd wordt. De codelijst bevat de procedurestappen, hun substappen en de gebeurtenissen op de tijdlijn, in één SKOS-conceptschema. De hiërarchie en de volgorde worden ook met P-Plan uitgedrukt. De procedurestappen volgen de fasen van het geïntegreerde planningsproces uit de Vlaamse Codex Ruimtelijke Ordening (art. 2.2.4 en 2.2.7 tot 2.2.11); de substappen en gebeurtenissen komen van de werking."
     temporal : https://data.omgeving.vlaanderen.be/id/periodoftime/dataset_omg
     type : http://www.w3.org/ns/dcat#Dataset
     provenance:
-      label: "TODO: herkomst van de codelijst vizier."
+      label: "De codelijst is afgeleid van de VIZIER-codelijsten die door de werking beheerd worden op https://confluence.omgeving.vlaanderen.be/confluence/x/AYH8Gw. De procedurestappen zijn getoetst aan de Vlaamse Codex Ruimtelijke Ordening (https://www.ejustice.just.fgov.be/eli/decreet/2016/07/01/2016036276/justel)."
   distribution :
     parquet:
       title: "Codelijst vizier, geserialiseerd als parquet-formaat."

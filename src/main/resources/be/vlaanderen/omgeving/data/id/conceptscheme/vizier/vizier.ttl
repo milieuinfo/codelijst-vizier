@@ -159,6 +159,24 @@ gebeurtenis:einddatum-reacties-verslag-plenaire-vergadering p-plan:isPrecededBy 
     skos:note "Datum publicatie verslag + 14 dagen"@nl;
     skos:prefLabel "Einddatum reacties verslag plenaire vergadering"@nl;
     skos:semanticRelation procedure:grup, stap:voorontwerp, substap:plenaire-vergadering-verslag.
+gebeurtenis:gedeeltelijke-schorsing p-plan:isStepOfPlan substap:definitieve-vaststelling-publicatie-bs;
+    a p-plan:Step, skos:Concept;
+    skos:broader substap:definitieve-vaststelling-publicatie-bs;
+    skos:broaderTransitive procedure:grup, stap:definitieve-vaststelling, substap:definitieve-vaststelling-publicatie-bs;
+    skos:definition "Een verzoekschrift bij de Raad van State kan leiden tot een gedeeltelijke schorsing van de definitieve vaststelling van een grup"@nl;
+    skos:inScheme conceptscheme:vizier;
+    skos:note "Een verzoekschrift bij de Raad van State kan leiden tot een gedeeltelijke schorsing van de definitieve vaststelling van een grup"@nl;
+    skos:prefLabel "Gedeeltelijke schorsing"@nl;
+    skos:semanticRelation procedure:grup, stap:definitieve-vaststelling, substap:definitieve-vaststelling-publicatie-bs.
+gebeurtenis:gedeeltelijke-vernietiging p-plan:isStepOfPlan substap:definitieve-vaststelling-publicatie-bs, substap:voorlopige-vaststelling-openbaar-onderzoek;
+    a p-plan:Step, skos:Concept;
+    skos:broader substap:definitieve-vaststelling-publicatie-bs, substap:voorlopige-vaststelling-openbaar-onderzoek;
+    skos:broaderTransitive procedure:grup, stap:definitieve-vaststelling, stap:ontwerp, substap:definitieve-vaststelling-publicatie-bs, substap:voorlopige-vaststelling-openbaar-onderzoek;
+    skos:definition "Een arrest van de Raad van State kan leiden tot een gedeeltelijke vernietiging van het ontwerp-grup of van de definitieve vaststelling van een grup"@nl;
+    skos:inScheme conceptscheme:vizier;
+    skos:note "Een arrest van de Raad van State kan leiden tot een gedeeltelijke vernietiging van het ontwerp-grup of van de definitieve vaststelling van een grup"@nl;
+    skos:prefLabel "Gedeeltelijke vernietiging"@nl;
+    skos:semanticRelation procedure:grup, stap:definitieve-vaststelling, stap:ontwerp, substap:definitieve-vaststelling-publicatie-bs, substap:voorlopige-vaststelling-openbaar-onderzoek.
 gebeurtenis:goedkeuring-startnota p-plan:isStepOfPlan substap:goedkeuring-startnota-participatieperiode;
     a p-plan:Step, skos:Concept;
     skos:broader substap:goedkeuring-startnota-participatieperiode;
@@ -168,16 +186,24 @@ gebeurtenis:goedkeuring-startnota p-plan:isStepOfPlan substap:goedkeuring-startn
     skos:note "Goedkeuring startnota door de Vlaamse Regering"@nl;
     skos:prefLabel "Goedkeuring startnota"@nl;
     skos:semanticRelation procedure:grup, stap:startnota, substap:goedkeuring-startnota-participatieperiode.
-gebeurtenis:inwerkingtreding-grup p-plan:isPrecededBy gebeurtenis:aanschrijven-eigenaar-recht-van-voorkoop;
-    p-plan:isStepOfPlan substap:definitieve-vaststelling-publicatie-bs;
+gebeurtenis:in-werking-getreden p-plan:isStepOfPlan substap:definitieve-vaststelling-publicatie-bs;
     a p-plan:Step, skos:Concept;
     skos:broader substap:definitieve-vaststelling-publicatie-bs;
     skos:broaderTransitive procedure:grup, stap:definitieve-vaststelling, substap:definitieve-vaststelling-publicatie-bs;
-    skos:definition "Datum waarop het GRUP in werking treedt: datum publicatie in Belgisch Staatsblad + 14 dagen"@nl;
+    skos:definition "Datum waarop het grup in werking treedt: datum publicatie in Belgisch Staatsblad + 14 dagen"@nl;
     skos:inScheme conceptscheme:vizier;
-    skos:note "Datum waarop het GRUP in werking treedt: datum publicatie in Belgisch Staatsblad + 14 dagen"@nl;
-    skos:prefLabel "Inwerkingtreding GRUP"@nl;
+    skos:note "Datum waarop het grup in werking treedt: datum publicatie in Belgisch Staatsblad + 14 dagen"@nl;
+    skos:prefLabel "In werking getreden"@nl;
     skos:semanticRelation procedure:grup, stap:definitieve-vaststelling, substap:definitieve-vaststelling-publicatie-bs.
+gebeurtenis:intrekking p-plan:isStepOfPlan substap:definitieve-vaststelling-publicatie-bs, substap:voorlopige-vaststelling-openbaar-onderzoek;
+    a p-plan:Step, skos:Concept;
+    skos:broader substap:definitieve-vaststelling-publicatie-bs, substap:voorlopige-vaststelling-openbaar-onderzoek;
+    skos:broaderTransitive procedure:grup, stap:definitieve-vaststelling, stap:ontwerp, substap:definitieve-vaststelling-publicatie-bs, substap:voorlopige-vaststelling-openbaar-onderzoek;
+    skos:definition "Een grup kan ingetrokken worden naar aanleiding van materiële fouten of gegronde redenen van een verzoekschrift bij de Raad van State"@nl;
+    skos:inScheme conceptscheme:vizier;
+    skos:note "Een grup kan ingetrokken worden naar aanleiding van materiële fouten of gegronde redenen van een verzoekschrift bij de Raad van State"@nl;
+    skos:prefLabel "Intrekking"@nl;
+    skos:semanticRelation procedure:grup, stap:definitieve-vaststelling, stap:ontwerp, substap:definitieve-vaststelling-publicatie-bs, substap:voorlopige-vaststelling-openbaar-onderzoek.
 gebeurtenis:kwaliteitsadvies-vecm p-plan:isStepOfPlan substap:opmaak-ontwerp, substap:opmaak-voorontwerp;
     a p-plan:Step, skos:Concept;
     skos:broader substap:opmaak-ontwerp, substap:opmaak-voorontwerp;
@@ -207,26 +233,33 @@ gebeurtenis:openbaar-onderzoek p-plan:isPrecededBy gebeurtenis:aanschrijven-eige
     skos:note "Openbaar onderzoek"@nl;
     skos:prefLabel "Openbaar onderzoek"@nl;
     skos:semanticRelation procedure:grup, stap:ontwerp, substap:voorlopige-vaststelling-openbaar-onderzoek.
-gebeurtenis:participatiemoment p-plan:isPrecededBy gebeurtenis:participatieperiode;
-    p-plan:isStepOfPlan substap:goedkeuring-startnota-participatieperiode;
+gebeurtenis:participatiemoment p-plan:isStepOfPlan substap:goedkeuring-startnota-participatieperiode, substap:opmaak-scopingnota;
     a p-plan:Step, skos:Concept;
-    skos:broader substap:goedkeuring-startnota-participatieperiode;
-    skos:broaderTransitive procedure:grup, stap:startnota, substap:goedkeuring-startnota-participatieperiode;
+    skos:broader substap:goedkeuring-startnota-participatieperiode, substap:opmaak-scopingnota;
+    skos:broaderTransitive procedure:grup, stap:scopingnota, stap:startnota, substap:goedkeuring-startnota-participatieperiode, substap:opmaak-scopingnota;
     skos:definition "Participatiemoment"@nl;
     skos:inScheme conceptscheme:vizier;
     skos:note "Participatiemoment"@nl;
     skos:prefLabel "Participatiemoment"@nl;
-    skos:semanticRelation procedure:grup, stap:startnota, substap:goedkeuring-startnota-participatieperiode.
-gebeurtenis:participatieperiode p-plan:isPrecededBy gebeurtenis:goedkeuring-startnota;
-    p-plan:isStepOfPlan substap:goedkeuring-startnota-participatieperiode;
+    skos:semanticRelation procedure:grup, stap:scopingnota, stap:startnota, substap:goedkeuring-startnota-participatieperiode, substap:opmaak-scopingnota.
+gebeurtenis:participatieperiode p-plan:isStepOfPlan substap:goedkeuring-startnota-participatieperiode, substap:opmaak-scopingnota;
     a p-plan:Step, skos:Concept;
-    skos:broader substap:goedkeuring-startnota-participatieperiode;
-    skos:broaderTransitive procedure:grup, stap:startnota, substap:goedkeuring-startnota-participatieperiode;
+    skos:broader substap:goedkeuring-startnota-participatieperiode, substap:opmaak-scopingnota;
+    skos:broaderTransitive procedure:grup, stap:scopingnota, stap:startnota, substap:goedkeuring-startnota-participatieperiode, substap:opmaak-scopingnota;
     skos:definition "Participatieperiode"@nl;
     skos:inScheme conceptscheme:vizier;
     skos:note "Participatieperiode"@nl;
     skos:prefLabel "Participatieperiode"@nl;
-    skos:semanticRelation procedure:grup, stap:startnota, substap:goedkeuring-startnota-participatieperiode.
+    skos:semanticRelation procedure:grup, stap:scopingnota, stap:startnota, substap:goedkeuring-startnota-participatieperiode, substap:opmaak-scopingnota.
+gebeurtenis:planteam p-plan:isStepOfPlan substap:opmaak-ontwerp, substap:opmaak-scopingnota, substap:opmaak-startnota-procesnota, substap:opmaak-voorontwerp, substap:verkenning;
+    a p-plan:Step, skos:Concept;
+    skos:broader substap:opmaak-ontwerp, substap:opmaak-scopingnota, substap:opmaak-startnota-procesnota, substap:opmaak-voorontwerp, substap:verkenning;
+    skos:broaderTransitive procedure:grup, stap:ontwerp, stap:scopingnota, stap:startnota, stap:voorbereiding, stap:voorontwerp, substap:opmaak-ontwerp, substap:opmaak-scopingnota, substap:opmaak-startnota-procesnota, substap:opmaak-voorontwerp, substap:verkenning;
+    skos:definition "De datum waarop het planteam is samengekomen"@nl;
+    skos:inScheme conceptscheme:vizier;
+    skos:note "De datum waarop het planteam is samengekomen"@nl;
+    skos:prefLabel "Planteam"@nl;
+    skos:semanticRelation procedure:grup, stap:ontwerp, stap:scopingnota, stap:startnota, stap:voorbereiding, stap:voorontwerp, substap:opmaak-ontwerp, substap:opmaak-scopingnota, substap:opmaak-startnota-procesnota, substap:opmaak-voorontwerp, substap:verkenning.
 gebeurtenis:plenaire-vergadering-einddatum-adviesperiode p-plan:isPrecededBy gebeurtenis:versturen-uitnodiging-plenaire-vergadering;
     p-plan:isStepOfPlan substap:plenaire-vergadering-verslag;
     a p-plan:Step, skos:Concept;
@@ -295,6 +328,15 @@ gebeurtenis:publicatie-verslag p-plan:isPrecededBy gebeurtenis:plenaire-vergader
     skos:note "Datum waarop het verslag van de plenaire vergadering gepubliceerd wordt"@nl;
     skos:prefLabel "Publicatie verslag"@nl;
     skos:semanticRelation procedure:grup, stap:voorontwerp, substap:plenaire-vergadering-verslag.
+gebeurtenis:schorsing p-plan:isStepOfPlan substap:definitieve-vaststelling-publicatie-bs;
+    a p-plan:Step, skos:Concept;
+    skos:broader substap:definitieve-vaststelling-publicatie-bs;
+    skos:broaderTransitive procedure:grup, stap:definitieve-vaststelling, substap:definitieve-vaststelling-publicatie-bs;
+    skos:definition "Een verzoekschrift bij de Raad van State kan leiden tot een schorsing van de definitieve vaststelling van een grup"@nl;
+    skos:inScheme conceptscheme:vizier;
+    skos:note "Een verzoekschrift bij de Raad van State kan leiden tot een schorsing van de definitieve vaststelling van een grup"@nl;
+    skos:prefLabel "Schorsing"@nl;
+    skos:semanticRelation procedure:grup, stap:definitieve-vaststelling, substap:definitieve-vaststelling-publicatie-bs.
 gebeurtenis:termijn-definitieve-vaststelling p-plan:isStepOfPlan substap:definitieve-vaststelling-publicatie-bs;
     a p-plan:Step, skos:Concept;
     skos:broader substap:definitieve-vaststelling-publicatie-bs;
@@ -304,25 +346,24 @@ gebeurtenis:termijn-definitieve-vaststelling p-plan:isStepOfPlan substap:definit
     skos:note "Termijn waarbinnen de definitieve vaststelling moet plaatsvinden; wordt handmatig berekend door planner."@nl;
     skos:prefLabel "Termijn definitieve vaststelling"@nl;
     skos:semanticRelation procedure:grup, stap:definitieve-vaststelling, substap:definitieve-vaststelling-publicatie-bs.
-gebeurtenis:verlengingsbeslissing p-plan:isPrecededBy gebeurtenis:openbaar-onderzoek;
-    p-plan:isStepOfPlan substap:voorlopige-vaststelling-openbaar-onderzoek;
+gebeurtenis:termijnverval p-plan:isStepOfPlan substap:voorlopige-vaststelling-openbaar-onderzoek;
     a p-plan:Step, skos:Concept;
     skos:broader substap:voorlopige-vaststelling-openbaar-onderzoek;
     skos:broaderTransitive procedure:grup, stap:ontwerp, substap:voorlopige-vaststelling-openbaar-onderzoek;
+    skos:definition "Wanneer een grup niet definitief wordt vastgesteld binnen de vastgelegde termijn vervalt het ontwerp-grup van rechtswege."@nl;
+    skos:inScheme conceptscheme:vizier;
+    skos:note "Wanneer een grup niet definitief wordt vastgesteld binnen de vastgelegde termijn vervalt het ontwerp-grup van rechtswege."@nl;
+    skos:prefLabel "Termijnverval"@nl;
+    skos:semanticRelation procedure:grup, stap:ontwerp, substap:voorlopige-vaststelling-openbaar-onderzoek.
+gebeurtenis:verlengingsbeslissing p-plan:isStepOfPlan substap:opmaak-principiele-goedkeuring;
+    a p-plan:Step, skos:Concept;
+    skos:broader substap:opmaak-principiele-goedkeuring;
+    skos:broaderTransitive procedure:grup, stap:principiele-vaststelling, substap:opmaak-principiele-goedkeuring;
     skos:definition "Datum waarop de verlengingsbeslissing wordt genomen door de Vlaamse Regering"@nl;
     skos:inScheme conceptscheme:vizier;
     skos:note "Datum waarop de verlengingsbeslissing wordt genomen door de Vlaamse Regering"@nl;
     skos:prefLabel "Verlengingsbeslissing"@nl;
-    skos:semanticRelation procedure:grup, stap:ontwerp, substap:voorlopige-vaststelling-openbaar-onderzoek.
-gebeurtenis:verslag-planteam p-plan:isStepOfPlan substap:opmaak-ontwerp, substap:opmaak-scopingnota, substap:opmaak-startnota-procesnota, substap:opmaak-voorontwerp, substap:verkenning;
-    a p-plan:Step, skos:Concept;
-    skos:broader substap:opmaak-ontwerp, substap:opmaak-scopingnota, substap:opmaak-startnota-procesnota, substap:opmaak-voorontwerp, substap:verkenning;
-    skos:broaderTransitive procedure:grup, stap:ontwerp, stap:scopingnota, stap:startnota, stap:voorbereiding, stap:voorontwerp, substap:opmaak-ontwerp, substap:opmaak-scopingnota, substap:opmaak-startnota-procesnota, substap:opmaak-voorontwerp, substap:verkenning;
-    skos:definition "Verslag planteam"@nl;
-    skos:inScheme conceptscheme:vizier;
-    skos:note "Verslag planteam"@nl;
-    skos:prefLabel "Verslag planteam"@nl;
-    skos:semanticRelation procedure:grup, stap:ontwerp, stap:scopingnota, stap:startnota, stap:voorbereiding, stap:voorontwerp, substap:opmaak-ontwerp, substap:opmaak-scopingnota, substap:opmaak-startnota-procesnota, substap:opmaak-voorontwerp, substap:verkenning.
+    skos:semanticRelation procedure:grup, stap:principiele-vaststelling, substap:opmaak-principiele-goedkeuring.
 gebeurtenis:versturen-uitnodiging-plenaire-vergadering p-plan:isStepOfPlan substap:plenaire-vergadering-verslag;
     a p-plan:Step, skos:Concept;
     skos:broader substap:plenaire-vergadering-verslag;
@@ -332,6 +373,15 @@ gebeurtenis:versturen-uitnodiging-plenaire-vergadering p-plan:isStepOfPlan subst
     skos:note "Versturen van uitnodiging plenaire vergadering naar adviesinstanties"@nl;
     skos:prefLabel "Versturen van uitnodiging plenaire vergadering"@nl;
     skos:semanticRelation procedure:grup, stap:voorontwerp, substap:plenaire-vergadering-verslag.
+gebeurtenis:volledige-vernietiging p-plan:isStepOfPlan substap:definitieve-vaststelling-publicatie-bs, substap:voorlopige-vaststelling-openbaar-onderzoek;
+    a p-plan:Step, skos:Concept;
+    skos:broader substap:definitieve-vaststelling-publicatie-bs, substap:voorlopige-vaststelling-openbaar-onderzoek;
+    skos:broaderTransitive procedure:grup, stap:definitieve-vaststelling, stap:ontwerp, substap:definitieve-vaststelling-publicatie-bs, substap:voorlopige-vaststelling-openbaar-onderzoek;
+    skos:definition "Een arrest van de Raad van State kan leiden tot een volledige vernietiging van het ontwerp-grup of van de definitieve vaststelling van een grup"@nl;
+    skos:inScheme conceptscheme:vizier;
+    skos:note "Een arrest van de Raad van State kan leiden tot een volledige vernietiging van het ontwerp-grup of van de definitieve vaststelling van een grup"@nl;
+    skos:prefLabel "Volledige vernietiging"@nl;
+    skos:semanticRelation procedure:grup, stap:definitieve-vaststelling, stap:ontwerp, substap:definitieve-vaststelling-publicatie-bs, substap:voorlopige-vaststelling-openbaar-onderzoek.
 gebeurtenis:voordrachtfiche p-plan:isPrecededBy gebeurtenis:agenderingsnota;
     p-plan:isStepOfPlan substap:verkenning;
     a p-plan:Step, skos:Concept;
@@ -392,10 +442,10 @@ procedure:grup a p-plan:Plan, skos:Concept;
     skos:definition "Procedure voor de opmaak van een gewestelijk ruimtelijk uitvoeringsplan (GRUP), opgebouwd uit opeenvolgende procedurestappen."@nl;
     skos:inScheme conceptscheme:vizier;
     skos:narrower stap:definitieve-vaststelling, stap:ontwerp, stap:principiele-vaststelling, stap:scopingnota, stap:startnota, stap:voorbereiding, stap:voorontwerp;
-    skos:narrowerTransitive gebeurtenis:aanschrijven-eigenaar-onteigening, gebeurtenis:aanschrijven-eigenaar-recht-van-voorkoop, gebeurtenis:advies-rvs, gebeurtenis:advies-vecm, gebeurtenis:adviesvraag-vecm, gebeurtenis:agenderingsnota, gebeurtenis:definitieve-vaststelling, gebeurtenis:einddatum-reacties-verslag-plenaire-vergadering, gebeurtenis:goedkeuring-startnota, gebeurtenis:inwerkingtreding-grup, gebeurtenis:kwaliteitsadvies-vecm, gebeurtenis:ontvangstbewijs-adviesvraag-rvs, gebeurtenis:openbaar-onderzoek, gebeurtenis:participatiemoment, gebeurtenis:participatieperiode, gebeurtenis:plenaire-vergadering-einddatum-adviesperiode, gebeurtenis:principiele-vaststelling, gebeurtenis:publicatie-bs, gebeurtenis:publicatie-openbaar-onderzoek-bs, gebeurtenis:publicatie-openbaar-onderzoek-website, gebeurtenis:publicatie-scopingnota, gebeurtenis:publicatie-verslag, gebeurtenis:termijn-definitieve-vaststelling, gebeurtenis:verlengingsbeslissing, gebeurtenis:verslag-planteam, gebeurtenis:versturen-uitnodiging-plenaire-vergadering, gebeurtenis:voordrachtfiche, gebeurtenis:voorlopige-vaststelling, gebeurtenis:voorstel-grup-kabinet, gebeurtenis:voorstel-ontwerp-kabinet, gebeurtenis:voorstel-startnota-kabinet, gebeurtenis:voorstel-voorontwerp-kabinet, stap:definitieve-vaststelling, stap:ontwerp, stap:principiele-vaststelling, stap:scopingnota, stap:startnota, stap:voorbereiding, stap:voorontwerp, substap:definitieve-vaststelling-publicatie-bs, substap:goedkeuring-startnota-participatieperiode, substap:nog-niet-opgestart, substap:opmaak-ontwerp, substap:opmaak-principiele-goedkeuring, substap:opmaak-scopingnota, substap:opmaak-startnota-procesnota, substap:opmaak-voorontwerp, substap:plenaire-vergadering-verslag, substap:principiele-goedkeuring-adviesvraag-rvs, substap:publicatie-scopingnota, substap:verkenning, substap:verwerking-advies-rvs-opmaak-definitief-grup, substap:voorlopige-vaststelling-openbaar-onderzoek;
+    skos:narrowerTransitive gebeurtenis:aanschrijven-eigenaar-onteigening, gebeurtenis:aanschrijven-eigenaar-recht-van-voorkoop, gebeurtenis:advies-rvs, gebeurtenis:advies-vecm, gebeurtenis:adviesvraag-vecm, gebeurtenis:agenderingsnota, gebeurtenis:definitieve-vaststelling, gebeurtenis:einddatum-reacties-verslag-plenaire-vergadering, gebeurtenis:gedeeltelijke-schorsing, gebeurtenis:gedeeltelijke-vernietiging, gebeurtenis:goedkeuring-startnota, gebeurtenis:in-werking-getreden, gebeurtenis:intrekking, gebeurtenis:kwaliteitsadvies-vecm, gebeurtenis:ontvangstbewijs-adviesvraag-rvs, gebeurtenis:openbaar-onderzoek, gebeurtenis:participatiemoment, gebeurtenis:participatieperiode, gebeurtenis:planteam, gebeurtenis:plenaire-vergadering-einddatum-adviesperiode, gebeurtenis:principiele-vaststelling, gebeurtenis:publicatie-bs, gebeurtenis:publicatie-openbaar-onderzoek-bs, gebeurtenis:publicatie-openbaar-onderzoek-website, gebeurtenis:publicatie-scopingnota, gebeurtenis:publicatie-verslag, gebeurtenis:schorsing, gebeurtenis:termijn-definitieve-vaststelling, gebeurtenis:termijnverval, gebeurtenis:verlengingsbeslissing, gebeurtenis:versturen-uitnodiging-plenaire-vergadering, gebeurtenis:volledige-vernietiging, gebeurtenis:voordrachtfiche, gebeurtenis:voorlopige-vaststelling, gebeurtenis:voorstel-grup-kabinet, gebeurtenis:voorstel-ontwerp-kabinet, gebeurtenis:voorstel-startnota-kabinet, gebeurtenis:voorstel-voorontwerp-kabinet, stap:definitieve-vaststelling, stap:ontwerp, stap:principiele-vaststelling, stap:scopingnota, stap:startnota, stap:voorbereiding, stap:voorontwerp, substap:definitieve-vaststelling-publicatie-bs, substap:goedkeuring-startnota-participatieperiode, substap:nog-niet-opgestart, substap:opmaak-ontwerp, substap:opmaak-principiele-goedkeuring, substap:opmaak-scopingnota, substap:opmaak-startnota-procesnota, substap:opmaak-voorontwerp, substap:plenaire-vergadering-verslag, substap:principiele-goedkeuring-adviesvraag-rvs, substap:publicatie-scopingnota, substap:verkenning, substap:verwerking-advies-rvs-opmaak-definitief-grup, substap:voorlopige-vaststelling-openbaar-onderzoek;
     skos:note "Procedure voor de opmaak van een gewestelijk ruimtelijk uitvoeringsplan (GRUP), opgebouwd uit opeenvolgende procedurestappen."@nl;
     skos:prefLabel "GRUP-procedure"@nl;
-    skos:semanticRelation gebeurtenis:aanschrijven-eigenaar-onteigening, gebeurtenis:aanschrijven-eigenaar-recht-van-voorkoop, gebeurtenis:advies-rvs, gebeurtenis:advies-vecm, gebeurtenis:adviesvraag-vecm, gebeurtenis:agenderingsnota, gebeurtenis:definitieve-vaststelling, gebeurtenis:einddatum-reacties-verslag-plenaire-vergadering, gebeurtenis:goedkeuring-startnota, gebeurtenis:inwerkingtreding-grup, gebeurtenis:kwaliteitsadvies-vecm, gebeurtenis:ontvangstbewijs-adviesvraag-rvs, gebeurtenis:openbaar-onderzoek, gebeurtenis:participatiemoment, gebeurtenis:participatieperiode, gebeurtenis:plenaire-vergadering-einddatum-adviesperiode, gebeurtenis:principiele-vaststelling, gebeurtenis:publicatie-bs, gebeurtenis:publicatie-openbaar-onderzoek-bs, gebeurtenis:publicatie-openbaar-onderzoek-website, gebeurtenis:publicatie-scopingnota, gebeurtenis:publicatie-verslag, gebeurtenis:termijn-definitieve-vaststelling, gebeurtenis:verlengingsbeslissing, gebeurtenis:verslag-planteam, gebeurtenis:versturen-uitnodiging-plenaire-vergadering, gebeurtenis:voordrachtfiche, gebeurtenis:voorlopige-vaststelling, gebeurtenis:voorstel-grup-kabinet, gebeurtenis:voorstel-ontwerp-kabinet, gebeurtenis:voorstel-startnota-kabinet, gebeurtenis:voorstel-voorontwerp-kabinet, stap:definitieve-vaststelling, stap:ontwerp, stap:principiele-vaststelling, stap:scopingnota, stap:startnota, stap:voorbereiding, stap:voorontwerp, substap:definitieve-vaststelling-publicatie-bs, substap:goedkeuring-startnota-participatieperiode, substap:nog-niet-opgestart, substap:opmaak-ontwerp, substap:opmaak-principiele-goedkeuring, substap:opmaak-scopingnota, substap:opmaak-startnota-procesnota, substap:opmaak-voorontwerp, substap:plenaire-vergadering-verslag, substap:principiele-goedkeuring-adviesvraag-rvs, substap:publicatie-scopingnota, substap:verkenning, substap:verwerking-advies-rvs-opmaak-definitief-grup, substap:voorlopige-vaststelling-openbaar-onderzoek;
+    skos:semanticRelation gebeurtenis:aanschrijven-eigenaar-onteigening, gebeurtenis:aanschrijven-eigenaar-recht-van-voorkoop, gebeurtenis:advies-rvs, gebeurtenis:advies-vecm, gebeurtenis:adviesvraag-vecm, gebeurtenis:agenderingsnota, gebeurtenis:definitieve-vaststelling, gebeurtenis:einddatum-reacties-verslag-plenaire-vergadering, gebeurtenis:gedeeltelijke-schorsing, gebeurtenis:gedeeltelijke-vernietiging, gebeurtenis:goedkeuring-startnota, gebeurtenis:in-werking-getreden, gebeurtenis:intrekking, gebeurtenis:kwaliteitsadvies-vecm, gebeurtenis:ontvangstbewijs-adviesvraag-rvs, gebeurtenis:openbaar-onderzoek, gebeurtenis:participatiemoment, gebeurtenis:participatieperiode, gebeurtenis:planteam, gebeurtenis:plenaire-vergadering-einddatum-adviesperiode, gebeurtenis:principiele-vaststelling, gebeurtenis:publicatie-bs, gebeurtenis:publicatie-openbaar-onderzoek-bs, gebeurtenis:publicatie-openbaar-onderzoek-website, gebeurtenis:publicatie-scopingnota, gebeurtenis:publicatie-verslag, gebeurtenis:schorsing, gebeurtenis:termijn-definitieve-vaststelling, gebeurtenis:termijnverval, gebeurtenis:verlengingsbeslissing, gebeurtenis:versturen-uitnodiging-plenaire-vergadering, gebeurtenis:volledige-vernietiging, gebeurtenis:voordrachtfiche, gebeurtenis:voorlopige-vaststelling, gebeurtenis:voorstel-grup-kabinet, gebeurtenis:voorstel-ontwerp-kabinet, gebeurtenis:voorstel-startnota-kabinet, gebeurtenis:voorstel-voorontwerp-kabinet, stap:definitieve-vaststelling, stap:ontwerp, stap:principiele-vaststelling, stap:scopingnota, stap:startnota, stap:voorbereiding, stap:voorontwerp, substap:definitieve-vaststelling-publicatie-bs, substap:goedkeuring-startnota-participatieperiode, substap:nog-niet-opgestart, substap:opmaak-ontwerp, substap:opmaak-principiele-goedkeuring, substap:opmaak-scopingnota, substap:opmaak-startnota-procesnota, substap:opmaak-voorontwerp, substap:plenaire-vergadering-verslag, substap:principiele-goedkeuring-adviesvraag-rvs, substap:publicatie-scopingnota, substap:verkenning, substap:verwerking-advies-rvs-opmaak-definitief-grup, substap:voorlopige-vaststelling-openbaar-onderzoek;
     skos:topConceptOf conceptscheme:vizier.
 stap:definitieve-vaststelling p-plan:isPrecededBy stap:principiele-vaststelling;
     p-plan:isStepOfPlan procedure:grup;
@@ -405,10 +455,10 @@ stap:definitieve-vaststelling p-plan:isPrecededBy stap:principiele-vaststelling;
     skos:broaderTransitive procedure:grup;
     skos:inScheme conceptscheme:vizier;
     skos:narrower substap:definitieve-vaststelling-publicatie-bs, substap:verwerking-advies-rvs-opmaak-definitief-grup;
-    skos:narrowerTransitive gebeurtenis:aanschrijven-eigenaar-recht-van-voorkoop, gebeurtenis:definitieve-vaststelling, gebeurtenis:inwerkingtreding-grup, gebeurtenis:publicatie-bs, gebeurtenis:termijn-definitieve-vaststelling, gebeurtenis:voorstel-grup-kabinet, substap:definitieve-vaststelling-publicatie-bs, substap:verwerking-advies-rvs-opmaak-definitief-grup;
+    skos:narrowerTransitive gebeurtenis:aanschrijven-eigenaar-recht-van-voorkoop, gebeurtenis:definitieve-vaststelling, gebeurtenis:gedeeltelijke-schorsing, gebeurtenis:gedeeltelijke-vernietiging, gebeurtenis:in-werking-getreden, gebeurtenis:intrekking, gebeurtenis:publicatie-bs, gebeurtenis:schorsing, gebeurtenis:termijn-definitieve-vaststelling, gebeurtenis:volledige-vernietiging, gebeurtenis:voorstel-grup-kabinet, substap:definitieve-vaststelling-publicatie-bs, substap:verwerking-advies-rvs-opmaak-definitief-grup;
     skos:notation "7";
     skos:prefLabel "Definitieve vaststelling"@nl;
-    skos:semanticRelation gebeurtenis:aanschrijven-eigenaar-recht-van-voorkoop, gebeurtenis:definitieve-vaststelling, gebeurtenis:inwerkingtreding-grup, gebeurtenis:publicatie-bs, gebeurtenis:termijn-definitieve-vaststelling, gebeurtenis:voorstel-grup-kabinet, procedure:grup, substap:definitieve-vaststelling-publicatie-bs, substap:verwerking-advies-rvs-opmaak-definitief-grup.
+    skos:semanticRelation gebeurtenis:aanschrijven-eigenaar-recht-van-voorkoop, gebeurtenis:definitieve-vaststelling, gebeurtenis:gedeeltelijke-schorsing, gebeurtenis:gedeeltelijke-vernietiging, gebeurtenis:in-werking-getreden, gebeurtenis:intrekking, gebeurtenis:publicatie-bs, gebeurtenis:schorsing, gebeurtenis:termijn-definitieve-vaststelling, gebeurtenis:volledige-vernietiging, gebeurtenis:voorstel-grup-kabinet, procedure:grup, substap:definitieve-vaststelling-publicatie-bs, substap:verwerking-advies-rvs-opmaak-definitief-grup.
 stap:ontwerp p-plan:isPrecededBy stap:voorontwerp;
     p-plan:isStepOfPlan procedure:grup;
     a p-plan:MultiStep, p-plan:Plan, p-plan:Step, skos:Concept;
@@ -417,10 +467,10 @@ stap:ontwerp p-plan:isPrecededBy stap:voorontwerp;
     skos:broaderTransitive procedure:grup;
     skos:inScheme conceptscheme:vizier;
     skos:narrower substap:opmaak-ontwerp, substap:voorlopige-vaststelling-openbaar-onderzoek;
-    skos:narrowerTransitive gebeurtenis:aanschrijven-eigenaar-onteigening, gebeurtenis:kwaliteitsadvies-vecm, gebeurtenis:openbaar-onderzoek, gebeurtenis:publicatie-openbaar-onderzoek-bs, gebeurtenis:publicatie-openbaar-onderzoek-website, gebeurtenis:verlengingsbeslissing, gebeurtenis:verslag-planteam, gebeurtenis:voorlopige-vaststelling, gebeurtenis:voorstel-ontwerp-kabinet, substap:opmaak-ontwerp, substap:voorlopige-vaststelling-openbaar-onderzoek;
+    skos:narrowerTransitive gebeurtenis:aanschrijven-eigenaar-onteigening, gebeurtenis:gedeeltelijke-vernietiging, gebeurtenis:intrekking, gebeurtenis:kwaliteitsadvies-vecm, gebeurtenis:openbaar-onderzoek, gebeurtenis:planteam, gebeurtenis:publicatie-openbaar-onderzoek-bs, gebeurtenis:publicatie-openbaar-onderzoek-website, gebeurtenis:termijnverval, gebeurtenis:volledige-vernietiging, gebeurtenis:voorlopige-vaststelling, gebeurtenis:voorstel-ontwerp-kabinet, substap:opmaak-ontwerp, substap:voorlopige-vaststelling-openbaar-onderzoek;
     skos:notation "5";
     skos:prefLabel "Ontwerp"@nl;
-    skos:semanticRelation gebeurtenis:aanschrijven-eigenaar-onteigening, gebeurtenis:kwaliteitsadvies-vecm, gebeurtenis:openbaar-onderzoek, gebeurtenis:publicatie-openbaar-onderzoek-bs, gebeurtenis:publicatie-openbaar-onderzoek-website, gebeurtenis:verlengingsbeslissing, gebeurtenis:verslag-planteam, gebeurtenis:voorlopige-vaststelling, gebeurtenis:voorstel-ontwerp-kabinet, procedure:grup, substap:opmaak-ontwerp, substap:voorlopige-vaststelling-openbaar-onderzoek.
+    skos:semanticRelation gebeurtenis:aanschrijven-eigenaar-onteigening, gebeurtenis:gedeeltelijke-vernietiging, gebeurtenis:intrekking, gebeurtenis:kwaliteitsadvies-vecm, gebeurtenis:openbaar-onderzoek, gebeurtenis:planteam, gebeurtenis:publicatie-openbaar-onderzoek-bs, gebeurtenis:publicatie-openbaar-onderzoek-website, gebeurtenis:termijnverval, gebeurtenis:volledige-vernietiging, gebeurtenis:voorlopige-vaststelling, gebeurtenis:voorstel-ontwerp-kabinet, procedure:grup, substap:opmaak-ontwerp, substap:voorlopige-vaststelling-openbaar-onderzoek.
 stap:principiele-vaststelling p-plan:isPrecededBy stap:ontwerp;
     p-plan:isStepOfPlan procedure:grup;
     a p-plan:MultiStep, p-plan:Plan, p-plan:Step, skos:Concept;
@@ -429,10 +479,10 @@ stap:principiele-vaststelling p-plan:isPrecededBy stap:ontwerp;
     skos:broaderTransitive procedure:grup;
     skos:inScheme conceptscheme:vizier;
     skos:narrower substap:opmaak-principiele-goedkeuring, substap:principiele-goedkeuring-adviesvraag-rvs;
-    skos:narrowerTransitive gebeurtenis:advies-rvs, gebeurtenis:ontvangstbewijs-adviesvraag-rvs, gebeurtenis:principiele-vaststelling, substap:opmaak-principiele-goedkeuring, substap:principiele-goedkeuring-adviesvraag-rvs;
+    skos:narrowerTransitive gebeurtenis:advies-rvs, gebeurtenis:ontvangstbewijs-adviesvraag-rvs, gebeurtenis:principiele-vaststelling, gebeurtenis:verlengingsbeslissing, substap:opmaak-principiele-goedkeuring, substap:principiele-goedkeuring-adviesvraag-rvs;
     skos:notation "6";
     skos:prefLabel "Principiële vaststelling"@nl;
-    skos:semanticRelation gebeurtenis:advies-rvs, gebeurtenis:ontvangstbewijs-adviesvraag-rvs, gebeurtenis:principiele-vaststelling, procedure:grup, substap:opmaak-principiele-goedkeuring, substap:principiele-goedkeuring-adviesvraag-rvs.
+    skos:semanticRelation gebeurtenis:advies-rvs, gebeurtenis:ontvangstbewijs-adviesvraag-rvs, gebeurtenis:principiele-vaststelling, gebeurtenis:verlengingsbeslissing, procedure:grup, substap:opmaak-principiele-goedkeuring, substap:principiele-goedkeuring-adviesvraag-rvs.
 stap:scopingnota p-plan:isPrecededBy stap:startnota;
     p-plan:isStepOfPlan procedure:grup;
     a p-plan:MultiStep, p-plan:Plan, p-plan:Step, skos:Concept;
@@ -441,10 +491,10 @@ stap:scopingnota p-plan:isPrecededBy stap:startnota;
     skos:broaderTransitive procedure:grup;
     skos:inScheme conceptscheme:vizier;
     skos:narrower substap:opmaak-scopingnota, substap:publicatie-scopingnota;
-    skos:narrowerTransitive gebeurtenis:advies-vecm, gebeurtenis:adviesvraag-vecm, gebeurtenis:publicatie-scopingnota, gebeurtenis:verslag-planteam, substap:opmaak-scopingnota, substap:publicatie-scopingnota;
+    skos:narrowerTransitive gebeurtenis:advies-vecm, gebeurtenis:adviesvraag-vecm, gebeurtenis:participatiemoment, gebeurtenis:participatieperiode, gebeurtenis:planteam, gebeurtenis:publicatie-scopingnota, substap:opmaak-scopingnota, substap:publicatie-scopingnota;
     skos:notation "3";
     skos:prefLabel "Scopingnota"@nl;
-    skos:semanticRelation gebeurtenis:advies-vecm, gebeurtenis:adviesvraag-vecm, gebeurtenis:publicatie-scopingnota, gebeurtenis:verslag-planteam, procedure:grup, substap:opmaak-scopingnota, substap:publicatie-scopingnota.
+    skos:semanticRelation gebeurtenis:advies-vecm, gebeurtenis:adviesvraag-vecm, gebeurtenis:participatiemoment, gebeurtenis:participatieperiode, gebeurtenis:planteam, gebeurtenis:publicatie-scopingnota, procedure:grup, substap:opmaak-scopingnota, substap:publicatie-scopingnota.
 stap:startnota p-plan:isPrecededBy stap:voorbereiding;
     p-plan:isStepOfPlan procedure:grup;
     a p-plan:MultiStep, p-plan:Plan, p-plan:Step, skos:Concept;
@@ -453,20 +503,20 @@ stap:startnota p-plan:isPrecededBy stap:voorbereiding;
     skos:broaderTransitive procedure:grup;
     skos:inScheme conceptscheme:vizier;
     skos:narrower substap:goedkeuring-startnota-participatieperiode, substap:opmaak-startnota-procesnota;
-    skos:narrowerTransitive gebeurtenis:goedkeuring-startnota, gebeurtenis:participatiemoment, gebeurtenis:participatieperiode, gebeurtenis:verslag-planteam, gebeurtenis:voorstel-startnota-kabinet, substap:goedkeuring-startnota-participatieperiode, substap:opmaak-startnota-procesnota;
+    skos:narrowerTransitive gebeurtenis:goedkeuring-startnota, gebeurtenis:participatiemoment, gebeurtenis:participatieperiode, gebeurtenis:planteam, gebeurtenis:voorstel-startnota-kabinet, substap:goedkeuring-startnota-participatieperiode, substap:opmaak-startnota-procesnota;
     skos:notation "2";
     skos:prefLabel "Startnota"@nl;
-    skos:semanticRelation gebeurtenis:goedkeuring-startnota, gebeurtenis:participatiemoment, gebeurtenis:participatieperiode, gebeurtenis:verslag-planteam, gebeurtenis:voorstel-startnota-kabinet, procedure:grup, substap:goedkeuring-startnota-participatieperiode, substap:opmaak-startnota-procesnota.
+    skos:semanticRelation gebeurtenis:goedkeuring-startnota, gebeurtenis:participatiemoment, gebeurtenis:participatieperiode, gebeurtenis:planteam, gebeurtenis:voorstel-startnota-kabinet, procedure:grup, substap:goedkeuring-startnota-participatieperiode, substap:opmaak-startnota-procesnota.
 stap:voorbereiding p-plan:isStepOfPlan procedure:grup;
     a p-plan:MultiStep, p-plan:Plan, p-plan:Step, skos:Concept;
     skos:broader procedure:grup;
     skos:broaderTransitive procedure:grup;
     skos:inScheme conceptscheme:vizier;
     skos:narrower substap:nog-niet-opgestart, substap:verkenning;
-    skos:narrowerTransitive gebeurtenis:agenderingsnota, gebeurtenis:verslag-planteam, gebeurtenis:voordrachtfiche, substap:nog-niet-opgestart, substap:verkenning;
+    skos:narrowerTransitive gebeurtenis:agenderingsnota, gebeurtenis:planteam, gebeurtenis:voordrachtfiche, substap:nog-niet-opgestart, substap:verkenning;
     skos:notation "1";
     skos:prefLabel "Voorbereiding"@nl;
-    skos:semanticRelation gebeurtenis:agenderingsnota, gebeurtenis:verslag-planteam, gebeurtenis:voordrachtfiche, procedure:grup, substap:nog-niet-opgestart, substap:verkenning.
+    skos:semanticRelation gebeurtenis:agenderingsnota, gebeurtenis:planteam, gebeurtenis:voordrachtfiche, procedure:grup, substap:nog-niet-opgestart, substap:verkenning.
 stap:voorontwerp p-plan:isPrecededBy stap:scopingnota;
     p-plan:isStepOfPlan procedure:grup;
     a p-plan:MultiStep, p-plan:Plan, p-plan:Step, skos:Concept;
@@ -475,21 +525,21 @@ stap:voorontwerp p-plan:isPrecededBy stap:scopingnota;
     skos:broaderTransitive procedure:grup;
     skos:inScheme conceptscheme:vizier;
     skos:narrower substap:opmaak-voorontwerp, substap:plenaire-vergadering-verslag;
-    skos:narrowerTransitive gebeurtenis:einddatum-reacties-verslag-plenaire-vergadering, gebeurtenis:kwaliteitsadvies-vecm, gebeurtenis:plenaire-vergadering-einddatum-adviesperiode, gebeurtenis:publicatie-verslag, gebeurtenis:verslag-planteam, gebeurtenis:versturen-uitnodiging-plenaire-vergadering, gebeurtenis:voorstel-voorontwerp-kabinet, substap:opmaak-voorontwerp, substap:plenaire-vergadering-verslag;
+    skos:narrowerTransitive gebeurtenis:einddatum-reacties-verslag-plenaire-vergadering, gebeurtenis:kwaliteitsadvies-vecm, gebeurtenis:planteam, gebeurtenis:plenaire-vergadering-einddatum-adviesperiode, gebeurtenis:publicatie-verslag, gebeurtenis:versturen-uitnodiging-plenaire-vergadering, gebeurtenis:voorstel-voorontwerp-kabinet, substap:opmaak-voorontwerp, substap:plenaire-vergadering-verslag;
     skos:notation "4";
     skos:prefLabel "Voorontwerp"@nl;
-    skos:semanticRelation gebeurtenis:einddatum-reacties-verslag-plenaire-vergadering, gebeurtenis:kwaliteitsadvies-vecm, gebeurtenis:plenaire-vergadering-einddatum-adviesperiode, gebeurtenis:publicatie-verslag, gebeurtenis:verslag-planteam, gebeurtenis:versturen-uitnodiging-plenaire-vergadering, gebeurtenis:voorstel-voorontwerp-kabinet, procedure:grup, substap:opmaak-voorontwerp, substap:plenaire-vergadering-verslag.
+    skos:semanticRelation gebeurtenis:einddatum-reacties-verslag-plenaire-vergadering, gebeurtenis:kwaliteitsadvies-vecm, gebeurtenis:planteam, gebeurtenis:plenaire-vergadering-einddatum-adviesperiode, gebeurtenis:publicatie-verslag, gebeurtenis:versturen-uitnodiging-plenaire-vergadering, gebeurtenis:voorstel-voorontwerp-kabinet, procedure:grup, substap:opmaak-voorontwerp, substap:plenaire-vergadering-verslag.
 substap:definitieve-vaststelling-publicatie-bs p-plan:isPrecededBy substap:verwerking-advies-rvs-opmaak-definitief-grup;
     p-plan:isStepOfPlan stap:definitieve-vaststelling;
     a p-plan:MultiStep, p-plan:Plan, p-plan:Step, skos:Concept;
     skos:broader stap:definitieve-vaststelling;
     skos:broaderTransitive procedure:grup, stap:definitieve-vaststelling;
     skos:inScheme conceptscheme:vizier;
-    skos:narrower gebeurtenis:aanschrijven-eigenaar-recht-van-voorkoop, gebeurtenis:definitieve-vaststelling, gebeurtenis:inwerkingtreding-grup, gebeurtenis:publicatie-bs, gebeurtenis:termijn-definitieve-vaststelling;
-    skos:narrowerTransitive gebeurtenis:aanschrijven-eigenaar-recht-van-voorkoop, gebeurtenis:definitieve-vaststelling, gebeurtenis:inwerkingtreding-grup, gebeurtenis:publicatie-bs, gebeurtenis:termijn-definitieve-vaststelling;
+    skos:narrower gebeurtenis:aanschrijven-eigenaar-recht-van-voorkoop, gebeurtenis:definitieve-vaststelling, gebeurtenis:gedeeltelijke-schorsing, gebeurtenis:gedeeltelijke-vernietiging, gebeurtenis:in-werking-getreden, gebeurtenis:intrekking, gebeurtenis:publicatie-bs, gebeurtenis:schorsing, gebeurtenis:termijn-definitieve-vaststelling, gebeurtenis:volledige-vernietiging;
+    skos:narrowerTransitive gebeurtenis:aanschrijven-eigenaar-recht-van-voorkoop, gebeurtenis:definitieve-vaststelling, gebeurtenis:gedeeltelijke-schorsing, gebeurtenis:gedeeltelijke-vernietiging, gebeurtenis:in-werking-getreden, gebeurtenis:intrekking, gebeurtenis:publicatie-bs, gebeurtenis:schorsing, gebeurtenis:termijn-definitieve-vaststelling, gebeurtenis:volledige-vernietiging;
     skos:notation "7.2";
     skos:prefLabel "Definitieve vaststelling + publicatie Belgisch Staatsblad"@nl;
-    skos:semanticRelation gebeurtenis:aanschrijven-eigenaar-recht-van-voorkoop, gebeurtenis:definitieve-vaststelling, gebeurtenis:inwerkingtreding-grup, gebeurtenis:publicatie-bs, gebeurtenis:termijn-definitieve-vaststelling, procedure:grup, stap:definitieve-vaststelling.
+    skos:semanticRelation gebeurtenis:aanschrijven-eigenaar-recht-van-voorkoop, gebeurtenis:definitieve-vaststelling, gebeurtenis:gedeeltelijke-schorsing, gebeurtenis:gedeeltelijke-vernietiging, gebeurtenis:in-werking-getreden, gebeurtenis:intrekking, gebeurtenis:publicatie-bs, gebeurtenis:schorsing, gebeurtenis:termijn-definitieve-vaststelling, gebeurtenis:volledige-vernietiging, procedure:grup, stap:definitieve-vaststelling.
 substap:goedkeuring-startnota-participatieperiode p-plan:isPrecededBy substap:opmaak-startnota-procesnota;
     p-plan:isStepOfPlan stap:startnota;
     a p-plan:MultiStep, p-plan:Plan, p-plan:Step, skos:Concept;
@@ -514,49 +564,51 @@ substap:opmaak-ontwerp p-plan:isStepOfPlan stap:ontwerp;
     skos:broader stap:ontwerp;
     skos:broaderTransitive procedure:grup, stap:ontwerp;
     skos:inScheme conceptscheme:vizier;
-    skos:narrower gebeurtenis:kwaliteitsadvies-vecm, gebeurtenis:verslag-planteam, gebeurtenis:voorstel-ontwerp-kabinet;
-    skos:narrowerTransitive gebeurtenis:kwaliteitsadvies-vecm, gebeurtenis:verslag-planteam, gebeurtenis:voorstel-ontwerp-kabinet;
+    skos:narrower gebeurtenis:kwaliteitsadvies-vecm, gebeurtenis:planteam, gebeurtenis:voorstel-ontwerp-kabinet;
+    skos:narrowerTransitive gebeurtenis:kwaliteitsadvies-vecm, gebeurtenis:planteam, gebeurtenis:voorstel-ontwerp-kabinet;
     skos:notation "5.1";
     skos:prefLabel "Opmaak ontwerp"@nl;
-    skos:semanticRelation gebeurtenis:kwaliteitsadvies-vecm, gebeurtenis:verslag-planteam, gebeurtenis:voorstel-ontwerp-kabinet, procedure:grup, stap:ontwerp.
+    skos:semanticRelation gebeurtenis:kwaliteitsadvies-vecm, gebeurtenis:planteam, gebeurtenis:voorstel-ontwerp-kabinet, procedure:grup, stap:ontwerp.
 substap:opmaak-principiele-goedkeuring p-plan:isStepOfPlan stap:principiele-vaststelling;
     a p-plan:MultiStep, p-plan:Plan, p-plan:Step, skos:Concept;
     skos:broader stap:principiele-vaststelling;
     skos:broaderTransitive procedure:grup, stap:principiele-vaststelling;
     skos:inScheme conceptscheme:vizier;
+    skos:narrower gebeurtenis:verlengingsbeslissing;
+    skos:narrowerTransitive gebeurtenis:verlengingsbeslissing;
     skos:notation "6.1";
     skos:prefLabel "Opmaak principiële goedkeuring"@nl;
-    skos:semanticRelation procedure:grup, stap:principiele-vaststelling.
+    skos:semanticRelation gebeurtenis:verlengingsbeslissing, procedure:grup, stap:principiele-vaststelling.
 substap:opmaak-scopingnota p-plan:isStepOfPlan stap:scopingnota;
     a p-plan:MultiStep, p-plan:Plan, p-plan:Step, skos:Concept;
     skos:broader stap:scopingnota;
     skos:broaderTransitive procedure:grup, stap:scopingnota;
     skos:inScheme conceptscheme:vizier;
-    skos:narrower gebeurtenis:advies-vecm, gebeurtenis:adviesvraag-vecm, gebeurtenis:verslag-planteam;
-    skos:narrowerTransitive gebeurtenis:advies-vecm, gebeurtenis:adviesvraag-vecm, gebeurtenis:verslag-planteam;
+    skos:narrower gebeurtenis:advies-vecm, gebeurtenis:adviesvraag-vecm, gebeurtenis:participatiemoment, gebeurtenis:participatieperiode, gebeurtenis:planteam;
+    skos:narrowerTransitive gebeurtenis:advies-vecm, gebeurtenis:adviesvraag-vecm, gebeurtenis:participatiemoment, gebeurtenis:participatieperiode, gebeurtenis:planteam;
     skos:notation "3.1";
     skos:prefLabel "Opmaak scopingnota"@nl;
-    skos:semanticRelation gebeurtenis:advies-vecm, gebeurtenis:adviesvraag-vecm, gebeurtenis:verslag-planteam, procedure:grup, stap:scopingnota.
+    skos:semanticRelation gebeurtenis:advies-vecm, gebeurtenis:adviesvraag-vecm, gebeurtenis:participatiemoment, gebeurtenis:participatieperiode, gebeurtenis:planteam, procedure:grup, stap:scopingnota.
 substap:opmaak-startnota-procesnota p-plan:isStepOfPlan stap:startnota;
     a p-plan:MultiStep, p-plan:Plan, p-plan:Step, skos:Concept;
     skos:broader stap:startnota;
     skos:broaderTransitive procedure:grup, stap:startnota;
     skos:inScheme conceptscheme:vizier;
-    skos:narrower gebeurtenis:verslag-planteam, gebeurtenis:voorstel-startnota-kabinet;
-    skos:narrowerTransitive gebeurtenis:verslag-planteam, gebeurtenis:voorstel-startnota-kabinet;
+    skos:narrower gebeurtenis:planteam, gebeurtenis:voorstel-startnota-kabinet;
+    skos:narrowerTransitive gebeurtenis:planteam, gebeurtenis:voorstel-startnota-kabinet;
     skos:notation "2.1";
     skos:prefLabel "Opmaak startnota en procesnota"@nl;
-    skos:semanticRelation gebeurtenis:verslag-planteam, gebeurtenis:voorstel-startnota-kabinet, procedure:grup, stap:startnota.
+    skos:semanticRelation gebeurtenis:planteam, gebeurtenis:voorstel-startnota-kabinet, procedure:grup, stap:startnota.
 substap:opmaak-voorontwerp p-plan:isStepOfPlan stap:voorontwerp;
     a p-plan:MultiStep, p-plan:Plan, p-plan:Step, skos:Concept;
     skos:broader stap:voorontwerp;
     skos:broaderTransitive procedure:grup, stap:voorontwerp;
     skos:inScheme conceptscheme:vizier;
-    skos:narrower gebeurtenis:kwaliteitsadvies-vecm, gebeurtenis:verslag-planteam, gebeurtenis:voorstel-voorontwerp-kabinet;
-    skos:narrowerTransitive gebeurtenis:kwaliteitsadvies-vecm, gebeurtenis:verslag-planteam, gebeurtenis:voorstel-voorontwerp-kabinet;
+    skos:narrower gebeurtenis:kwaliteitsadvies-vecm, gebeurtenis:planteam, gebeurtenis:voorstel-voorontwerp-kabinet;
+    skos:narrowerTransitive gebeurtenis:kwaliteitsadvies-vecm, gebeurtenis:planteam, gebeurtenis:voorstel-voorontwerp-kabinet;
     skos:notation "4.1";
     skos:prefLabel "Opmaak voorontwerp"@nl;
-    skos:semanticRelation gebeurtenis:kwaliteitsadvies-vecm, gebeurtenis:verslag-planteam, gebeurtenis:voorstel-voorontwerp-kabinet, procedure:grup, stap:voorontwerp.
+    skos:semanticRelation gebeurtenis:kwaliteitsadvies-vecm, gebeurtenis:planteam, gebeurtenis:voorstel-voorontwerp-kabinet, procedure:grup, stap:voorontwerp.
 substap:plenaire-vergadering-verslag p-plan:isPrecededBy substap:opmaak-voorontwerp;
     p-plan:isStepOfPlan stap:voorontwerp;
     a p-plan:MultiStep, p-plan:Plan, p-plan:Step, skos:Concept;
@@ -596,11 +648,11 @@ substap:verkenning p-plan:isPrecededBy substap:nog-niet-opgestart;
     skos:broader stap:voorbereiding;
     skos:broaderTransitive procedure:grup, stap:voorbereiding;
     skos:inScheme conceptscheme:vizier;
-    skos:narrower gebeurtenis:agenderingsnota, gebeurtenis:verslag-planteam, gebeurtenis:voordrachtfiche;
-    skos:narrowerTransitive gebeurtenis:agenderingsnota, gebeurtenis:verslag-planteam, gebeurtenis:voordrachtfiche;
+    skos:narrower gebeurtenis:agenderingsnota, gebeurtenis:planteam, gebeurtenis:voordrachtfiche;
+    skos:narrowerTransitive gebeurtenis:agenderingsnota, gebeurtenis:planteam, gebeurtenis:voordrachtfiche;
     skos:notation "1.2";
     skos:prefLabel "Verkenning"@nl;
-    skos:semanticRelation gebeurtenis:agenderingsnota, gebeurtenis:verslag-planteam, gebeurtenis:voordrachtfiche, procedure:grup, stap:voorbereiding.
+    skos:semanticRelation gebeurtenis:agenderingsnota, gebeurtenis:planteam, gebeurtenis:voordrachtfiche, procedure:grup, stap:voorbereiding.
 substap:verwerking-advies-rvs-opmaak-definitief-grup p-plan:isStepOfPlan stap:definitieve-vaststelling;
     a p-plan:MultiStep, p-plan:Plan, p-plan:Step, skos:Concept;
     skos:broader stap:definitieve-vaststelling;
@@ -617,11 +669,11 @@ substap:voorlopige-vaststelling-openbaar-onderzoek p-plan:isPrecededBy substap:o
     skos:broader stap:ontwerp;
     skos:broaderTransitive procedure:grup, stap:ontwerp;
     skos:inScheme conceptscheme:vizier;
-    skos:narrower gebeurtenis:aanschrijven-eigenaar-onteigening, gebeurtenis:openbaar-onderzoek, gebeurtenis:publicatie-openbaar-onderzoek-bs, gebeurtenis:publicatie-openbaar-onderzoek-website, gebeurtenis:verlengingsbeslissing, gebeurtenis:voorlopige-vaststelling;
-    skos:narrowerTransitive gebeurtenis:aanschrijven-eigenaar-onteigening, gebeurtenis:openbaar-onderzoek, gebeurtenis:publicatie-openbaar-onderzoek-bs, gebeurtenis:publicatie-openbaar-onderzoek-website, gebeurtenis:verlengingsbeslissing, gebeurtenis:voorlopige-vaststelling;
+    skos:narrower gebeurtenis:aanschrijven-eigenaar-onteigening, gebeurtenis:gedeeltelijke-vernietiging, gebeurtenis:intrekking, gebeurtenis:openbaar-onderzoek, gebeurtenis:publicatie-openbaar-onderzoek-bs, gebeurtenis:publicatie-openbaar-onderzoek-website, gebeurtenis:termijnverval, gebeurtenis:volledige-vernietiging, gebeurtenis:voorlopige-vaststelling;
+    skos:narrowerTransitive gebeurtenis:aanschrijven-eigenaar-onteigening, gebeurtenis:gedeeltelijke-vernietiging, gebeurtenis:intrekking, gebeurtenis:openbaar-onderzoek, gebeurtenis:publicatie-openbaar-onderzoek-bs, gebeurtenis:publicatie-openbaar-onderzoek-website, gebeurtenis:termijnverval, gebeurtenis:volledige-vernietiging, gebeurtenis:voorlopige-vaststelling;
     skos:notation "5.2";
     skos:prefLabel "Voorlopige vaststelling en openbaar onderzoek"@nl;
-    skos:semanticRelation gebeurtenis:aanschrijven-eigenaar-onteigening, gebeurtenis:openbaar-onderzoek, gebeurtenis:publicatie-openbaar-onderzoek-bs, gebeurtenis:publicatie-openbaar-onderzoek-website, gebeurtenis:verlengingsbeslissing, gebeurtenis:voorlopige-vaststelling, procedure:grup, stap:ontwerp.
+    skos:semanticRelation gebeurtenis:aanschrijven-eigenaar-onteigening, gebeurtenis:gedeeltelijke-vernietiging, gebeurtenis:intrekking, gebeurtenis:openbaar-onderzoek, gebeurtenis:publicatie-openbaar-onderzoek-bs, gebeurtenis:publicatie-openbaar-onderzoek-website, gebeurtenis:termijnverval, gebeurtenis:volledige-vernietiging, gebeurtenis:voorlopige-vaststelling, procedure:grup, stap:ontwerp.
 conceptscheme:vizier a skos:ConceptScheme;
     skos:definition "Procedure voor de opmaak van een gewestelijk ruimtelijk uitvoeringsplan (GRUP), met haar procedurestappen, substappen en de gebeurtenissen op de tijdlijn."@nl;
     skos:hasTopConcept procedure:grup;

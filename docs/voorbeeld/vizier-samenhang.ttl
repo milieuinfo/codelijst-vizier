@@ -16,8 +16,8 @@
 #
 # p-plan:MultiStep is een subklasse van p-plan:Plan en p-plan:Step: een (sub)stap is
 # zelf het plan van de stappen eronder. De volgorde binnen een plan loopt via
-# p-plan:isPrecededBy; een gebeurtenis die bij meerdere substappen hoort (verslag
-# planteam) staat niet in een volgorde.
+# p-plan:isPrecededBy; een gebeurtenis die bij meerdere substappen hoort (planteam,
+# participatieperiode, participatiemoment) staat niet in een volgorde.
 #
 # Bron: src/main/resources/be/vlaanderen/omgeving/data/id/conceptscheme/vizier/vizier.ttl
 # Dit uittreksel wordt niet automatisch bijgewerkt en niet gepubliceerd; bij wijzigingen in vizier.ttl opnieuw afleiden.
@@ -80,7 +80,7 @@ substap:verkenning a p-plan:MultiStep, p-plan:Plan, p-plan:Step, skos:Concept;
     p-plan:isStepOfPlan stap:voorbereiding;
     skos:broader stap:voorbereiding;
     p-plan:isPrecededBy substap:nog-niet-opgestart;
-    skos:narrower gebeurtenis:agenderingsnota, gebeurtenis:voordrachtfiche, gebeurtenis:verslag-planteam.
+    skos:narrower gebeurtenis:agenderingsnota, gebeurtenis:voordrachtfiche, gebeurtenis:planteam.
 
 # Niveau 3: de gebeurtenissen van verkenning.
 
@@ -104,10 +104,10 @@ gebeurtenis:voordrachtfiche a p-plan:Step, skos:Concept;
 # Gebeurtenis van meerdere substappen: meerdere bredere concepten, geen volgorde.
 # (In vizier.ttl ook onder opmaak-scopingnota, opmaak-voorontwerp en opmaak-ontwerp.)
 
-gebeurtenis:verslag-planteam a p-plan:Step, skos:Concept;
-    skos:prefLabel "Verslag planteam"@nl;
-    skos:definition "Verslag planteam"@nl;
-    skos:note "Verslag planteam"@nl;
+gebeurtenis:planteam a p-plan:Step, skos:Concept;
+    skos:prefLabel "Planteam"@nl;
+    skos:definition "De datum waarop het planteam is samengekomen"@nl;
+    skos:note "De datum waarop het planteam is samengekomen"@nl;
     skos:inScheme conceptscheme:vizier;
     p-plan:isStepOfPlan substap:verkenning, substap:opmaak-startnota-procesnota;
     skos:broader substap:verkenning, substap:opmaak-startnota-procesnota.
@@ -131,7 +131,7 @@ substap:opmaak-startnota-procesnota a p-plan:MultiStep, p-plan:Plan, p-plan:Step
     skos:inScheme conceptscheme:vizier;
     p-plan:isStepOfPlan stap:startnota;
     skos:broader stap:startnota;
-    skos:narrower gebeurtenis:voorstel-startnota-kabinet, gebeurtenis:verslag-planteam.
+    skos:narrower gebeurtenis:voorstel-startnota-kabinet, gebeurtenis:planteam.
 
 gebeurtenis:voorstel-startnota-kabinet a p-plan:Step, skos:Concept;
     skos:prefLabel "Voorstel van startnota naar kabinet (eerste keer)"@nl;
@@ -150,7 +150,9 @@ substap:goedkeuring-startnota-participatieperiode a p-plan:MultiStep, p-plan:Pla
     p-plan:isPrecededBy substap:opmaak-startnota-procesnota;
     skos:narrower gebeurtenis:goedkeuring-startnota, gebeurtenis:participatieperiode, gebeurtenis:participatiemoment.
 
-# Een volgorde van 3 gebeurtenissen: goedkeuring -> participatieperiode -> participatiemoment.
+# Goedkeuring startnota hoort bij precies 1 substap. Participatieperiode en participatiemoment
+# horen ook bij substap:opmaak-scopingnota (buiten deze selectie, hier weggelaten): ze hebben
+# daarom meerdere bredere concepten en staan niet in een volgorde.
 
 gebeurtenis:goedkeuring-startnota a p-plan:Step, skos:Concept;
     skos:prefLabel "Goedkeuring startnota"@nl;
@@ -166,8 +168,7 @@ gebeurtenis:participatieperiode a p-plan:Step, skos:Concept;
     skos:note "Participatieperiode"@nl;
     skos:inScheme conceptscheme:vizier;
     p-plan:isStepOfPlan substap:goedkeuring-startnota-participatieperiode;
-    skos:broader substap:goedkeuring-startnota-participatieperiode;
-    p-plan:isPrecededBy gebeurtenis:goedkeuring-startnota.
+    skos:broader substap:goedkeuring-startnota-participatieperiode.
 
 gebeurtenis:participatiemoment a p-plan:Step, skos:Concept;
     skos:prefLabel "Participatiemoment"@nl;
@@ -175,5 +176,4 @@ gebeurtenis:participatiemoment a p-plan:Step, skos:Concept;
     skos:note "Participatiemoment"@nl;
     skos:inScheme conceptscheme:vizier;
     p-plan:isStepOfPlan substap:goedkeuring-startnota-participatieperiode;
-    skos:broader substap:goedkeuring-startnota-participatieperiode;
-    p-plan:isPrecededBy gebeurtenis:participatieperiode.
+    skos:broader substap:goedkeuring-startnota-participatieperiode.
