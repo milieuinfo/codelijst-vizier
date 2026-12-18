@@ -17,6 +17,8 @@ Leeswijzer:
 - `gebeurtenis:planteam` hoort bij meerdere substappen. Daarom heeft het meerdere bredere concepten en staat het in
   geen enkele volgorde. Hetzelfde geldt voor `gebeurtenis:participatieperiode` en `gebeurtenis:participatiemoment`:
   die horen ook bij `substap:opmaak-scopingnota`, die buiten deze selectie valt en niet getekend is.
+- `annotatie:timing` is een annotatie volgens het W3C Web Annotation Data Model: het kenmerk *timing* met als doel
+  (`oa:hasTarget`) de gebeurtenissen waarvoor het geldt. In deze selectie is dat alleen de participatieperiode.
 
 ```mermaid
 classDiagram
@@ -93,6 +95,12 @@ classDiagram
         prefLabel = Participatiemoment
     }
 
+    class annotatie_timing["annotatie:timing"] {
+        <<oa:Annotation>>
+        motivatedBy = oa:tagging
+        bodyValue = timing
+    }
+
     %% topconcept
     grup --> vizier : topConceptOf
 
@@ -113,6 +121,9 @@ classDiagram
     gb_goedkeuring_startnota --> sub_goedkeuring_startnota : isStepOfPlan / broader
     gb_participatieperiode --> sub_goedkeuring_startnota : isStepOfPlan / broader
     gb_participatiemoment --> sub_goedkeuring_startnota : isStepOfPlan / broader
+
+    %% annotatie: oa:hasTarget
+    annotatie_timing ..> gb_participatieperiode : hasTarget
 
     %% volgorde: p-plan:isPrecededBy
     stap_startnota ..> stap_voorbereiding : isPrecededBy

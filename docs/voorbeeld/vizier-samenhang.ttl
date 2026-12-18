@@ -31,6 +31,8 @@
 @prefix stap: <https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/> .
 @prefix substap: <https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/> .
 @prefix gebeurtenis: <https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/> .
+@prefix oa: <http://www.w3.org/ns/oa#> .
+@prefix annotatie: <https://data.omgeving.vlaanderen.be/id/annotation/vizier/> .
 
 
 # Het conceptschema, met de procedure als enig topconcept.
@@ -169,6 +171,15 @@ gebeurtenis:participatieperiode a p-plan:Step, skos:Concept;
     skos:inScheme conceptscheme:vizier;
     p-plan:isStepOfPlan substap:goedkeuring-startnota-participatieperiode;
     skos:broader substap:goedkeuring-startnota-participatieperiode.
+
+# Annotatie (W3C Web Annotation Data Model): het kenmerk timing, met als doel de
+# gebeurtenissen waarvoor het geldt. In vizier.ttl heeft annotatie:timing nog 4 doelen
+# buiten deze selectie; annotatie:juridische-informatie heeft er geen in deze selectie.
+
+annotatie:timing a oa:Annotation;
+    oa:motivatedBy oa:tagging;
+    oa:bodyValue "timing";
+    oa:hasTarget gebeurtenis:participatieperiode.
 
 gebeurtenis:participatiemoment a p-plan:Step, skos:Concept;
     skos:prefLabel "Participatiemoment"@nl;

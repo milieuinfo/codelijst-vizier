@@ -46,6 +46,9 @@
             "@id": "http://www.w3.org/ns/sparql-service-description#availableGraphs",
             "@type": "@id"
         },
+        "bodyValue": {
+            "@id": "http://www.w3.org/ns/oa#bodyValue"
+        },
         "bedrijfsklasse": {
             "@id": "https://data.vlaanderen.be/ns/omgevingsvergunning#juridischeKwalificatie",
             "@type": "@id"
@@ -251,6 +254,11 @@
             "@type": "@id",
             "@container": "@set"
         },
+        "hasTarget": {
+            "@id": "http://www.w3.org/ns/oa#hasTarget",
+            "@type": "@id",
+            "@container": "@set"
+        },
         "hasVersion": {
             "@id": "http://purl.org/dc/terms/hasVersion",
             "@type": "@id"
@@ -368,6 +376,10 @@
         },
         "mediaType": {
             "@id": "http://www.w3.org/ns/dcat#mediaType",
+            "@type": "@id"
+        },
+        "motivatedBy": {
+            "@id": "http://www.w3.org/ns/oa#motivatedBy",
             "@type": "@id"
         },
         "member": {
@@ -643,6 +655,7 @@
         "collectie": "https://data.omgeving.vlaanderen.be/id/collection/vizier/",
         "access_right": "http://publications.europa.eu/resource/authority/access-right/",
         "adms": "http://www.w3.org/ns/adms#",
+        "annotatie": "https://data.omgeving.vlaanderen.be/id/annotation/vizier/",
         "assettype": "http://purl.org/adms/assettype/",
         "conceptscheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/",
         "country": "http://publications.europa.eu/resource/authority/country/",
@@ -666,6 +679,7 @@
         "licence": "http://data.vlaanderen.be/id/licentie/modellicentie-gratis-hergebruik/",
         "locn": "http://www.w3.org/ns/locn#",
         "metadata": "https://data.omgeving.vlaanderen.be/ns/metadata#",
+        "oa": "http://www.w3.org/ns/oa#",
         "omg_catalog_doc": "https://data.omgeving.vlaanderen.be/doc/catalog/",
         "omg_catalog": "https://data.omgeving.vlaanderen.be/id/catalog/",
         "omg_collection": "https://data.omgeving.vlaanderen.be/id/collection/",
@@ -725,6 +739,38 @@
         "@base": "https://data.omgeving.vlaanderen.be/id/concept/vizier/"
     },
     "graph": [
+        {
+            "id": "annotatie:juridische-informatie",
+            "_type": [
+                "oa:Annotation"
+            ],
+            "bodyValue": "juridische informatie",
+            "hasTarget": [
+                "gebeurtenis:gedeeltelijke-schorsing",
+                "gebeurtenis:gedeeltelijke-vernietiging",
+                "gebeurtenis:in-werking-getreden",
+                "gebeurtenis:intrekking",
+                "gebeurtenis:schorsing",
+                "gebeurtenis:termijnverval",
+                "gebeurtenis:volledige-vernietiging"
+            ],
+            "motivatedBy": "oa:tagging"
+        },
+        {
+            "id": "annotatie:timing",
+            "_type": [
+                "oa:Annotation"
+            ],
+            "bodyValue": "timing",
+            "hasTarget": [
+                "gebeurtenis:einddatum-reacties-verslag-plenaire-vergadering",
+                "gebeurtenis:openbaar-onderzoek",
+                "gebeurtenis:participatieperiode",
+                "gebeurtenis:plenaire-vergadering-einddatum-adviesperiode",
+                "gebeurtenis:termijn-definitieve-vaststelling"
+            ],
+            "motivatedBy": "oa:tagging"
+        },
         {
             "id": "gebeurtenis:aanschrijven-eigenaar-onteigening",
             "_type": [
@@ -1719,6 +1765,18 @@
                 "stap:startnota"
             ],
             "narrowerTransitive": [
+                "gebeurtenis:gedeeltelijke-schorsing",
+                "gebeurtenis:gedeeltelijke-vernietiging",
+                "gebeurtenis:in-werking-getreden",
+                "gebeurtenis:intrekking",
+                "gebeurtenis:schorsing",
+                "gebeurtenis:termijnverval",
+                "gebeurtenis:volledige-vernietiging",
+                "gebeurtenis:einddatum-reacties-verslag-plenaire-vergadering",
+                "gebeurtenis:openbaar-onderzoek",
+                "gebeurtenis:participatieperiode",
+                "gebeurtenis:plenaire-vergadering-einddatum-adviesperiode",
+                "gebeurtenis:termijn-definitieve-vaststelling",
                 "gebeurtenis:aanschrijven-eigenaar-onteigening",
                 "gebeurtenis:publicatie-openbaar-onderzoek-website",
                 "substap:voorlopige-vaststelling-openbaar-onderzoek",
@@ -1739,38 +1797,26 @@
                 "substap:verkenning",
                 "stap:voorbereiding",
                 "gebeurtenis:definitieve-vaststelling",
-                "gebeurtenis:einddatum-reacties-verslag-plenaire-vergadering",
                 "gebeurtenis:publicatie-verslag",
                 "substap:plenaire-vergadering-verslag",
                 "stap:voorontwerp",
-                "gebeurtenis:gedeeltelijke-schorsing",
-                "gebeurtenis:gedeeltelijke-vernietiging",
                 "gebeurtenis:goedkeuring-startnota",
                 "substap:goedkeuring-startnota-participatieperiode",
                 "stap:startnota",
-                "gebeurtenis:in-werking-getreden",
-                "gebeurtenis:intrekking",
                 "gebeurtenis:kwaliteitsadvies-vecm",
                 "substap:opmaak-ontwerp",
                 "substap:opmaak-voorontwerp",
                 "gebeurtenis:principiele-vaststelling",
-                "gebeurtenis:openbaar-onderzoek",
                 "gebeurtenis:participatiemoment",
-                "gebeurtenis:participatieperiode",
                 "gebeurtenis:planteam",
                 "substap:opmaak-startnota-procesnota",
-                "gebeurtenis:plenaire-vergadering-einddatum-adviesperiode",
                 "gebeurtenis:versturen-uitnodiging-plenaire-vergadering",
                 "gebeurtenis:publicatie-openbaar-onderzoek-bs",
                 "gebeurtenis:voorlopige-vaststelling",
                 "gebeurtenis:publicatie-scopingnota",
                 "substap:publicatie-scopingnota",
-                "gebeurtenis:schorsing",
-                "gebeurtenis:termijn-definitieve-vaststelling",
-                "gebeurtenis:termijnverval",
                 "gebeurtenis:verlengingsbeslissing",
                 "substap:opmaak-principiele-goedkeuring",
-                "gebeurtenis:volledige-vernietiging",
                 "gebeurtenis:voordrachtfiche",
                 "gebeurtenis:voorstel-grup-kabinet",
                 "substap:verwerking-advies-rvs-opmaak-definitief-grup",
@@ -1782,6 +1828,18 @@
             "note": "Procedure voor de opmaak van een gewestelijk ruimtelijk uitvoeringsplan (GRUP), opgebouwd uit opeenvolgende procedurestappen.",
             "prefLabel": "GRUP-procedure",
             "semanticRelation": [
+                "gebeurtenis:gedeeltelijke-schorsing",
+                "gebeurtenis:gedeeltelijke-vernietiging",
+                "gebeurtenis:in-werking-getreden",
+                "gebeurtenis:intrekking",
+                "gebeurtenis:schorsing",
+                "gebeurtenis:termijnverval",
+                "gebeurtenis:volledige-vernietiging",
+                "gebeurtenis:einddatum-reacties-verslag-plenaire-vergadering",
+                "gebeurtenis:openbaar-onderzoek",
+                "gebeurtenis:participatieperiode",
+                "gebeurtenis:plenaire-vergadering-einddatum-adviesperiode",
+                "gebeurtenis:termijn-definitieve-vaststelling",
                 "gebeurtenis:aanschrijven-eigenaar-onteigening",
                 "gebeurtenis:publicatie-openbaar-onderzoek-website",
                 "substap:voorlopige-vaststelling-openbaar-onderzoek",
@@ -1802,38 +1860,26 @@
                 "substap:verkenning",
                 "stap:voorbereiding",
                 "gebeurtenis:definitieve-vaststelling",
-                "gebeurtenis:einddatum-reacties-verslag-plenaire-vergadering",
                 "gebeurtenis:publicatie-verslag",
                 "substap:plenaire-vergadering-verslag",
                 "stap:voorontwerp",
-                "gebeurtenis:gedeeltelijke-schorsing",
-                "gebeurtenis:gedeeltelijke-vernietiging",
                 "gebeurtenis:goedkeuring-startnota",
                 "substap:goedkeuring-startnota-participatieperiode",
                 "stap:startnota",
-                "gebeurtenis:in-werking-getreden",
-                "gebeurtenis:intrekking",
                 "gebeurtenis:kwaliteitsadvies-vecm",
                 "substap:opmaak-ontwerp",
                 "substap:opmaak-voorontwerp",
                 "gebeurtenis:principiele-vaststelling",
-                "gebeurtenis:openbaar-onderzoek",
                 "gebeurtenis:participatiemoment",
-                "gebeurtenis:participatieperiode",
                 "gebeurtenis:planteam",
                 "substap:opmaak-startnota-procesnota",
-                "gebeurtenis:plenaire-vergadering-einddatum-adviesperiode",
                 "gebeurtenis:versturen-uitnodiging-plenaire-vergadering",
                 "gebeurtenis:publicatie-openbaar-onderzoek-bs",
                 "gebeurtenis:voorlopige-vaststelling",
                 "gebeurtenis:publicatie-scopingnota",
                 "substap:publicatie-scopingnota",
-                "gebeurtenis:schorsing",
-                "gebeurtenis:termijn-definitieve-vaststelling",
-                "gebeurtenis:termijnverval",
                 "gebeurtenis:verlengingsbeslissing",
                 "substap:opmaak-principiele-goedkeuring",
-                "gebeurtenis:volledige-vernietiging",
                 "gebeurtenis:voordrachtfiche",
                 "gebeurtenis:voorstel-grup-kabinet",
                 "substap:verwerking-advies-rvs-opmaak-definitief-grup",
@@ -1863,35 +1909,35 @@
                 "substap:verwerking-advies-rvs-opmaak-definitief-grup"
             ],
             "narrowerTransitive": [
-                "gebeurtenis:aanschrijven-eigenaar-recht-van-voorkoop",
-                "gebeurtenis:publicatie-bs",
-                "substap:definitieve-vaststelling-publicatie-bs",
-                "gebeurtenis:definitieve-vaststelling",
                 "gebeurtenis:gedeeltelijke-schorsing",
                 "gebeurtenis:gedeeltelijke-vernietiging",
                 "gebeurtenis:in-werking-getreden",
                 "gebeurtenis:intrekking",
                 "gebeurtenis:schorsing",
-                "gebeurtenis:termijn-definitieve-vaststelling",
                 "gebeurtenis:volledige-vernietiging",
+                "gebeurtenis:termijn-definitieve-vaststelling",
+                "gebeurtenis:aanschrijven-eigenaar-recht-van-voorkoop",
+                "gebeurtenis:publicatie-bs",
+                "substap:definitieve-vaststelling-publicatie-bs",
+                "gebeurtenis:definitieve-vaststelling",
                 "gebeurtenis:voorstel-grup-kabinet",
                 "substap:verwerking-advies-rvs-opmaak-definitief-grup"
             ],
             "code": "7",
             "prefLabel": "Definitieve vaststelling",
             "semanticRelation": [
-                "procedure:grup",
-                "gebeurtenis:aanschrijven-eigenaar-recht-van-voorkoop",
-                "gebeurtenis:publicatie-bs",
-                "substap:definitieve-vaststelling-publicatie-bs",
-                "gebeurtenis:definitieve-vaststelling",
                 "gebeurtenis:gedeeltelijke-schorsing",
                 "gebeurtenis:gedeeltelijke-vernietiging",
                 "gebeurtenis:in-werking-getreden",
                 "gebeurtenis:intrekking",
                 "gebeurtenis:schorsing",
-                "gebeurtenis:termijn-definitieve-vaststelling",
                 "gebeurtenis:volledige-vernietiging",
+                "gebeurtenis:termijn-definitieve-vaststelling",
+                "procedure:grup",
+                "gebeurtenis:aanschrijven-eigenaar-recht-van-voorkoop",
+                "gebeurtenis:publicatie-bs",
+                "substap:definitieve-vaststelling-publicatie-bs",
+                "gebeurtenis:definitieve-vaststelling",
                 "gebeurtenis:voorstel-grup-kabinet",
                 "substap:verwerking-advies-rvs-opmaak-definitief-grup"
             ]
@@ -1915,38 +1961,38 @@
                 "substap:opmaak-ontwerp"
             ],
             "narrowerTransitive": [
+                "gebeurtenis:gedeeltelijke-vernietiging",
+                "gebeurtenis:intrekking",
+                "gebeurtenis:termijnverval",
+                "gebeurtenis:volledige-vernietiging",
+                "gebeurtenis:openbaar-onderzoek",
                 "gebeurtenis:aanschrijven-eigenaar-onteigening",
                 "gebeurtenis:publicatie-openbaar-onderzoek-website",
                 "substap:voorlopige-vaststelling-openbaar-onderzoek",
-                "gebeurtenis:gedeeltelijke-vernietiging",
-                "gebeurtenis:intrekking",
                 "gebeurtenis:kwaliteitsadvies-vecm",
                 "substap:opmaak-ontwerp",
-                "gebeurtenis:openbaar-onderzoek",
                 "gebeurtenis:planteam",
                 "gebeurtenis:publicatie-openbaar-onderzoek-bs",
                 "gebeurtenis:voorlopige-vaststelling",
-                "gebeurtenis:termijnverval",
-                "gebeurtenis:volledige-vernietiging",
                 "gebeurtenis:voorstel-ontwerp-kabinet"
             ],
             "code": "5",
             "prefLabel": "Ontwerp",
             "semanticRelation": [
+                "gebeurtenis:gedeeltelijke-vernietiging",
+                "gebeurtenis:intrekking",
+                "gebeurtenis:termijnverval",
+                "gebeurtenis:volledige-vernietiging",
+                "gebeurtenis:openbaar-onderzoek",
                 "gebeurtenis:aanschrijven-eigenaar-onteigening",
                 "gebeurtenis:publicatie-openbaar-onderzoek-website",
                 "substap:voorlopige-vaststelling-openbaar-onderzoek",
                 "procedure:grup",
-                "gebeurtenis:gedeeltelijke-vernietiging",
-                "gebeurtenis:intrekking",
                 "gebeurtenis:kwaliteitsadvies-vecm",
                 "substap:opmaak-ontwerp",
-                "gebeurtenis:openbaar-onderzoek",
                 "gebeurtenis:planteam",
                 "gebeurtenis:publicatie-openbaar-onderzoek-bs",
                 "gebeurtenis:voorlopige-vaststelling",
-                "gebeurtenis:termijnverval",
-                "gebeurtenis:volledige-vernietiging",
                 "gebeurtenis:voorstel-ontwerp-kabinet"
             ]
         },
@@ -2007,11 +2053,11 @@
                 "substap:publicatie-scopingnota"
             ],
             "narrowerTransitive": [
+                "gebeurtenis:participatieperiode",
                 "gebeurtenis:advies-vecm",
                 "gebeurtenis:adviesvraag-vecm",
                 "substap:opmaak-scopingnota",
                 "gebeurtenis:participatiemoment",
-                "gebeurtenis:participatieperiode",
                 "gebeurtenis:planteam",
                 "gebeurtenis:publicatie-scopingnota",
                 "substap:publicatie-scopingnota"
@@ -2019,12 +2065,12 @@
             "code": "3",
             "prefLabel": "Scopingnota",
             "semanticRelation": [
+                "gebeurtenis:participatieperiode",
                 "procedure:grup",
                 "gebeurtenis:advies-vecm",
                 "gebeurtenis:adviesvraag-vecm",
                 "substap:opmaak-scopingnota",
                 "gebeurtenis:participatiemoment",
-                "gebeurtenis:participatieperiode",
                 "gebeurtenis:planteam",
                 "gebeurtenis:publicatie-scopingnota",
                 "substap:publicatie-scopingnota"
@@ -2049,10 +2095,10 @@
                 "substap:opmaak-startnota-procesnota"
             ],
             "narrowerTransitive": [
+                "gebeurtenis:participatieperiode",
                 "gebeurtenis:goedkeuring-startnota",
                 "substap:goedkeuring-startnota-participatieperiode",
                 "gebeurtenis:participatiemoment",
-                "gebeurtenis:participatieperiode",
                 "gebeurtenis:planteam",
                 "substap:opmaak-startnota-procesnota",
                 "gebeurtenis:voorstel-startnota-kabinet"
@@ -2060,11 +2106,11 @@
             "code": "2",
             "prefLabel": "Startnota",
             "semanticRelation": [
+                "gebeurtenis:participatieperiode",
                 "procedure:grup",
                 "gebeurtenis:goedkeuring-startnota",
                 "substap:goedkeuring-startnota-participatieperiode",
                 "gebeurtenis:participatiemoment",
-                "gebeurtenis:participatieperiode",
                 "gebeurtenis:planteam",
                 "substap:opmaak-startnota-procesnota",
                 "gebeurtenis:voorstel-startnota-kabinet"
@@ -2124,26 +2170,26 @@
             ],
             "narrowerTransitive": [
                 "gebeurtenis:einddatum-reacties-verslag-plenaire-vergadering",
+                "gebeurtenis:plenaire-vergadering-einddatum-adviesperiode",
                 "gebeurtenis:publicatie-verslag",
                 "substap:plenaire-vergadering-verslag",
                 "gebeurtenis:kwaliteitsadvies-vecm",
                 "substap:opmaak-voorontwerp",
                 "gebeurtenis:planteam",
-                "gebeurtenis:plenaire-vergadering-einddatum-adviesperiode",
                 "gebeurtenis:versturen-uitnodiging-plenaire-vergadering",
                 "gebeurtenis:voorstel-voorontwerp-kabinet"
             ],
             "code": "4",
             "prefLabel": "Voorontwerp",
             "semanticRelation": [
-                "procedure:grup",
                 "gebeurtenis:einddatum-reacties-verslag-plenaire-vergadering",
+                "gebeurtenis:plenaire-vergadering-einddatum-adviesperiode",
+                "procedure:grup",
                 "gebeurtenis:publicatie-verslag",
                 "substap:plenaire-vergadering-verslag",
                 "gebeurtenis:kwaliteitsadvies-vecm",
                 "substap:opmaak-voorontwerp",
                 "gebeurtenis:planteam",
-                "gebeurtenis:plenaire-vergadering-einddatum-adviesperiode",
                 "gebeurtenis:versturen-uitnodiging-plenaire-vergadering",
                 "gebeurtenis:voorstel-voorontwerp-kabinet"
             ]
@@ -2165,44 +2211,44 @@
             ],
             "inScheme": "conceptscheme:vizier",
             "narrower": [
-                "gebeurtenis:aanschrijven-eigenaar-recht-van-voorkoop",
-                "gebeurtenis:publicatie-bs",
-                "gebeurtenis:definitieve-vaststelling",
                 "gebeurtenis:gedeeltelijke-schorsing",
                 "gebeurtenis:gedeeltelijke-vernietiging",
                 "gebeurtenis:in-werking-getreden",
                 "gebeurtenis:intrekking",
                 "gebeurtenis:schorsing",
+                "gebeurtenis:volledige-vernietiging",
                 "gebeurtenis:termijn-definitieve-vaststelling",
-                "gebeurtenis:volledige-vernietiging"
+                "gebeurtenis:aanschrijven-eigenaar-recht-van-voorkoop",
+                "gebeurtenis:publicatie-bs",
+                "gebeurtenis:definitieve-vaststelling"
             ],
             "narrowerTransitive": [
-                "gebeurtenis:aanschrijven-eigenaar-recht-van-voorkoop",
-                "gebeurtenis:publicatie-bs",
-                "gebeurtenis:definitieve-vaststelling",
                 "gebeurtenis:gedeeltelijke-schorsing",
                 "gebeurtenis:gedeeltelijke-vernietiging",
                 "gebeurtenis:in-werking-getreden",
                 "gebeurtenis:intrekking",
                 "gebeurtenis:schorsing",
+                "gebeurtenis:volledige-vernietiging",
                 "gebeurtenis:termijn-definitieve-vaststelling",
-                "gebeurtenis:volledige-vernietiging"
+                "gebeurtenis:aanschrijven-eigenaar-recht-van-voorkoop",
+                "gebeurtenis:publicatie-bs",
+                "gebeurtenis:definitieve-vaststelling"
             ],
             "code": "7.2",
             "prefLabel": "Definitieve vaststelling + publicatie Belgisch Staatsblad",
             "semanticRelation": [
-                "procedure:grup",
-                "gebeurtenis:aanschrijven-eigenaar-recht-van-voorkoop",
-                "gebeurtenis:publicatie-bs",
-                "stap:definitieve-vaststelling",
-                "gebeurtenis:definitieve-vaststelling",
                 "gebeurtenis:gedeeltelijke-schorsing",
                 "gebeurtenis:gedeeltelijke-vernietiging",
                 "gebeurtenis:in-werking-getreden",
                 "gebeurtenis:intrekking",
                 "gebeurtenis:schorsing",
+                "gebeurtenis:volledige-vernietiging",
                 "gebeurtenis:termijn-definitieve-vaststelling",
-                "gebeurtenis:volledige-vernietiging"
+                "procedure:grup",
+                "gebeurtenis:aanschrijven-eigenaar-recht-van-voorkoop",
+                "gebeurtenis:publicatie-bs",
+                "stap:definitieve-vaststelling",
+                "gebeurtenis:definitieve-vaststelling"
             ]
         },
         {
@@ -2222,23 +2268,23 @@
             ],
             "inScheme": "conceptscheme:vizier",
             "narrower": [
+                "gebeurtenis:participatieperiode",
                 "gebeurtenis:goedkeuring-startnota",
-                "gebeurtenis:participatiemoment",
-                "gebeurtenis:participatieperiode"
+                "gebeurtenis:participatiemoment"
             ],
             "narrowerTransitive": [
+                "gebeurtenis:participatieperiode",
                 "gebeurtenis:goedkeuring-startnota",
-                "gebeurtenis:participatiemoment",
-                "gebeurtenis:participatieperiode"
+                "gebeurtenis:participatiemoment"
             ],
             "code": "2.2",
             "prefLabel": "Goedkeuring startnota en participatieperiode",
             "semanticRelation": [
+                "gebeurtenis:participatieperiode",
                 "procedure:grup",
                 "gebeurtenis:goedkeuring-startnota",
                 "stap:startnota",
-                "gebeurtenis:participatiemoment",
-                "gebeurtenis:participatieperiode"
+                "gebeurtenis:participatiemoment"
             ]
         },
         {
@@ -2343,28 +2389,28 @@
             ],
             "inScheme": "conceptscheme:vizier",
             "narrower": [
+                "gebeurtenis:participatieperiode",
                 "gebeurtenis:advies-vecm",
                 "gebeurtenis:adviesvraag-vecm",
                 "gebeurtenis:participatiemoment",
-                "gebeurtenis:participatieperiode",
                 "gebeurtenis:planteam"
             ],
             "narrowerTransitive": [
+                "gebeurtenis:participatieperiode",
                 "gebeurtenis:advies-vecm",
                 "gebeurtenis:adviesvraag-vecm",
                 "gebeurtenis:participatiemoment",
-                "gebeurtenis:participatieperiode",
                 "gebeurtenis:planteam"
             ],
             "code": "3.1",
             "prefLabel": "Opmaak scopingnota",
             "semanticRelation": [
+                "gebeurtenis:participatieperiode",
                 "procedure:grup",
                 "gebeurtenis:advies-vecm",
                 "gebeurtenis:adviesvraag-vecm",
                 "stap:scopingnota",
                 "gebeurtenis:participatiemoment",
-                "gebeurtenis:participatieperiode",
                 "gebeurtenis:planteam"
             ]
         },
@@ -2453,24 +2499,24 @@
             "inScheme": "conceptscheme:vizier",
             "narrower": [
                 "gebeurtenis:einddatum-reacties-verslag-plenaire-vergadering",
-                "gebeurtenis:publicatie-verslag",
                 "gebeurtenis:plenaire-vergadering-einddatum-adviesperiode",
+                "gebeurtenis:publicatie-verslag",
                 "gebeurtenis:versturen-uitnodiging-plenaire-vergadering"
             ],
             "narrowerTransitive": [
                 "gebeurtenis:einddatum-reacties-verslag-plenaire-vergadering",
-                "gebeurtenis:publicatie-verslag",
                 "gebeurtenis:plenaire-vergadering-einddatum-adviesperiode",
+                "gebeurtenis:publicatie-verslag",
                 "gebeurtenis:versturen-uitnodiging-plenaire-vergadering"
             ],
             "code": "4.2",
             "prefLabel": "Plenaire vergadering + verslag",
             "semanticRelation": [
-                "procedure:grup",
                 "gebeurtenis:einddatum-reacties-verslag-plenaire-vergadering",
+                "gebeurtenis:plenaire-vergadering-einddatum-adviesperiode",
+                "procedure:grup",
                 "gebeurtenis:publicatie-verslag",
                 "stap:voorontwerp",
-                "gebeurtenis:plenaire-vergadering-einddatum-adviesperiode",
                 "gebeurtenis:versturen-uitnodiging-plenaire-vergadering"
             ]
         },
@@ -2622,41 +2668,41 @@
             ],
             "inScheme": "conceptscheme:vizier",
             "narrower": [
-                "gebeurtenis:aanschrijven-eigenaar-onteigening",
-                "gebeurtenis:publicatie-openbaar-onderzoek-website",
                 "gebeurtenis:gedeeltelijke-vernietiging",
                 "gebeurtenis:intrekking",
-                "gebeurtenis:openbaar-onderzoek",
-                "gebeurtenis:publicatie-openbaar-onderzoek-bs",
-                "gebeurtenis:voorlopige-vaststelling",
                 "gebeurtenis:termijnverval",
-                "gebeurtenis:volledige-vernietiging"
+                "gebeurtenis:volledige-vernietiging",
+                "gebeurtenis:openbaar-onderzoek",
+                "gebeurtenis:aanschrijven-eigenaar-onteigening",
+                "gebeurtenis:publicatie-openbaar-onderzoek-website",
+                "gebeurtenis:publicatie-openbaar-onderzoek-bs",
+                "gebeurtenis:voorlopige-vaststelling"
             ],
             "narrowerTransitive": [
-                "gebeurtenis:aanschrijven-eigenaar-onteigening",
-                "gebeurtenis:publicatie-openbaar-onderzoek-website",
                 "gebeurtenis:gedeeltelijke-vernietiging",
                 "gebeurtenis:intrekking",
-                "gebeurtenis:openbaar-onderzoek",
-                "gebeurtenis:publicatie-openbaar-onderzoek-bs",
-                "gebeurtenis:voorlopige-vaststelling",
                 "gebeurtenis:termijnverval",
-                "gebeurtenis:volledige-vernietiging"
+                "gebeurtenis:volledige-vernietiging",
+                "gebeurtenis:openbaar-onderzoek",
+                "gebeurtenis:aanschrijven-eigenaar-onteigening",
+                "gebeurtenis:publicatie-openbaar-onderzoek-website",
+                "gebeurtenis:publicatie-openbaar-onderzoek-bs",
+                "gebeurtenis:voorlopige-vaststelling"
             ],
             "code": "5.2",
             "prefLabel": "Voorlopige vaststelling en openbaar onderzoek",
             "semanticRelation": [
+                "gebeurtenis:gedeeltelijke-vernietiging",
+                "gebeurtenis:intrekking",
+                "gebeurtenis:termijnverval",
+                "gebeurtenis:volledige-vernietiging",
+                "gebeurtenis:openbaar-onderzoek",
                 "gebeurtenis:aanschrijven-eigenaar-onteigening",
                 "gebeurtenis:publicatie-openbaar-onderzoek-website",
                 "procedure:grup",
                 "stap:ontwerp",
-                "gebeurtenis:gedeeltelijke-vernietiging",
-                "gebeurtenis:intrekking",
-                "gebeurtenis:openbaar-onderzoek",
                 "gebeurtenis:publicatie-openbaar-onderzoek-bs",
-                "gebeurtenis:voorlopige-vaststelling",
-                "gebeurtenis:termijnverval",
-                "gebeurtenis:volledige-vernietiging"
+                "gebeurtenis:voorlopige-vaststelling"
             ]
         },
         {

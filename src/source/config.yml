@@ -139,6 +139,7 @@ metadata :
 prefixes :
   access_right: http://publications.europa.eu/resource/authority/access-right/
   adms: http://www.w3.org/ns/adms#
+  annotatie: https://data.omgeving.vlaanderen.be/id/annotation/vizier/
   assettype: http://purl.org/adms/assettype/
   conceptscheme: https://data.omgeving.vlaanderen.be/id/conceptscheme/
   country: http://publications.europa.eu/resource/authority/country/
@@ -162,6 +163,7 @@ prefixes :
   licence: http://data.vlaanderen.be/id/licentie/modellicentie-gratis-hergebruik/
   locn: http://www.w3.org/ns/locn#
   metadata: https://data.omgeving.vlaanderen.be/ns/metadata#
+  oa: http://www.w3.org/ns/oa#
   omg_catalog_doc: https://data.omgeving.vlaanderen.be/doc/catalog/
   omg_catalog: https://data.omgeving.vlaanderen.be/id/catalog/
   omg_collection: https://data.omgeving.vlaanderen.be/id/collection/

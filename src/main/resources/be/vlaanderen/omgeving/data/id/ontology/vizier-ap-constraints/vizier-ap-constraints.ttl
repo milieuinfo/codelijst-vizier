@@ -18,6 +18,7 @@
 @prefix foaf:          <http://xmlns.com/foaf/0.1/> .
 @prefix p-plan:        <http://purl.org/net/p-plan#> .
 @prefix conceptscheme: <https://data.omgeving.vlaanderen.be/id/conceptscheme/> .
+@prefix oa:            <http://www.w3.org/ns/oa#> .
 
 omg_ont:vizier-ap-constraints
     a               owl:Ontology ;
@@ -27,9 +28,9 @@ omg_ont:vizier-ap-constraints
     dct:abstract    "Het vizier applicatieprofiel specifieert de RDF termen (klassen en properties) en bijhorende constraints die gebruikt worden voor het beschrijven van de codelijst vizier. Het maakt hierbij zoveel mogelijk gebruik van bestaande termen (klassen en properties) uit bestaande vocabularia zoals skos en p-plan."@en ;
     dct:alternative "vizier AP Shapes"@en ;
     dct:creator     omg_ag_cl:creator ;
-    dct:description "Dit is de SHACL encodering van het applicatieprofiel van de codelijst vizier. Alle concepten zitten in 1 conceptschema met de procedure (p-plan:Plan) als enig topconcept. Daaronder procedurestappen en proceduresubstappen (p-plan:MultiStep) en gebeurtenissen (p-plan:Step); de hiërarchie is dubbel uitgedrukt met p-plan:isStepOfPlan en skos:broader, de volgorde met p-plan:isPrecededBy. Per soort concept legt een gesloten shape de toegelaten eigenschappen, kardinaliteiten, types en IRI-vorm vast. Dit bestand gebruikt enkel SHACL Core. Aanvullende SPARQL-constraints (opeenvolgende notaties, lussen, uniciteit van labels onder hetzelfde bredere concept) staan in vizier-ap-sparql-constraints.ttl."@en ;
+    dct:description "Dit is de SHACL encodering van het applicatieprofiel van de codelijst vizier. Alle concepten zitten in 1 conceptschema met de procedure (p-plan:Plan) als enig topconcept. Daaronder procedurestappen en proceduresubstappen (p-plan:MultiStep) en gebeurtenissen (p-plan:Step); de hiërarchie is dubbel uitgedrukt met p-plan:isStepOfPlan en skos:broader, de volgorde met p-plan:isPrecededBy. Kenmerken van gebeurtenissen (juridische informatie, timing) staan in annotaties volgens het W3C Web Annotation Data Model (oa:Annotation, motivatie oa:tagging), met de gebeurtenissen als doel. Per soort concept legt een gesloten shape de toegelaten eigenschappen, kardinaliteiten, types en IRI-vorm vast. Dit bestand gebruikt enkel SHACL Core. Aanvullende SPARQL-constraints (opeenvolgende notaties, lussen, uniciteit van labels onder hetzelfde bredere concept) staan in vizier-ap-sparql-constraints.ttl."@en ;
     dct:issued      "2026-10-26"^^xsd:date ;
-    dct:modified    "2026-12-04"^^xsd:date ;
+    dct:modified    "2026-12-18"^^xsd:date ;
     dct:title       "vizier AP Constraints"@en ;
     xkos:belongsTo  omg_dataset:codelijst-vizier ;
     xhv:last        omg_voc:vizier-ap-constraints ;
@@ -216,6 +217,30 @@ ons:gebeurtenis
 
 
 ##############################################################################
+# Node Shapes: annotaties (W3C Web Annotation Data Model)
+#
+# De ja/nee-kolommen bij de activiteittypes van de werking (juridische informatie,
+# timing) zijn annotaties: per kenmerk 1 oa:Annotation met als doel (oa:hasTarget)
+# alle gebeurtenissen waarvoor het kenmerk geldt. Geen annotatie betekent "nee".
+# https://www.w3.org/TR/annotation-model/
+##############################################################################
+
+ons:annotatie
+    a                sh:NodeShape ;
+    rdfs:label       "annotatie"@en ;
+    sh:name          "annotatie"@en ;
+    sh:description   "Een kenmerk van gebeurtenissen als oa:Annotation: motivatie oa:tagging, een tekstuele body (oa:bodyValue: juridische informatie of timing) en als doel 1 of meer gebeurtenissen. Gesloten."@en ;
+    rdfs:isDefinedBy omg_ont:vizier-ap-constraints, omg_voc:vizier-ap-constraints ;
+    sh:targetClass   oa:Annotation ;
+    sh:nodeKind      sh:IRI ;
+    sh:pattern       "^https://data\\.omgeving\\.vlaanderen\\.be/id/annotation/vizier/[a-z0-9]+(-[a-z0-9]+)*$" ;
+    sh:closed        true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property      [ sh:path rdf:type ; sh:in ( oa:Annotation ) ; sh:minCount 1 ; sh:maxCount 1 ] ,
+                     omg_ps:motivatedBy, omg_ps:bodyValue, omg_ps:hasTarget .
+
+
+##############################################################################
 # Node Shapes: p-plan klassen
 ##############################################################################
 
@@ -330,6 +355,40 @@ omg_ps:definition_optional
     sh:languageIn    ( "nl" ) ;
     sh:pattern       "^\\S+( \\S+)*$" ;
     sh:maxCount      1 .
+
+omg_ps:motivatedBy
+    a                sh:PropertyShape ;
+    rdfs:label       "motivatie"@en ;
+    sh:name          "motivatie"@en ;
+    sh:description   "De annotatie kent een kenmerk toe aan gebeurtenissen: motivatie oa:tagging."@en ;
+    rdfs:isDefinedBy omg_ont:vizier-ap-constraints, omg_voc:vizier-ap-constraints ;
+    sh:path          oa:motivatedBy ;
+    sh:in            ( oa:tagging ) ;
+    sh:minCount      1 ;
+    sh:maxCount      1 .
+
+omg_ps:bodyValue
+    a                sh:PropertyShape ;
+    rdfs:label       "body"@en ;
+    sh:name          "body"@en ;
+    sh:description   "Precies 1 tekstuele body: het kenmerk, juridische informatie of timing."@en ;
+    rdfs:isDefinedBy omg_ont:vizier-ap-constraints, omg_voc:vizier-ap-constraints ;
+    sh:path          oa:bodyValue ;
+    sh:datatype      xsd:string ;
+    sh:in            ( "juridische informatie" "timing" ) ;
+    sh:minCount      1 ;
+    sh:maxCount      1 .
+
+omg_ps:hasTarget
+    a                sh:PropertyShape ;
+    rdfs:label       "doel"@en ;
+    sh:name          "doel"@en ;
+    sh:description   "De gebeurtenissen waarvoor het kenmerk geldt: minstens 1."@en ;
+    rdfs:isDefinedBy omg_ont:vizier-ap-constraints, omg_voc:vizier-ap-constraints ;
+    sh:path          oa:hasTarget ;
+    sh:nodeKind      sh:IRI ;
+    sh:pattern       "^https://data\\.omgeving\\.vlaanderen\\.be/id/concept/vizier/gebeurtenis/" ;
+    sh:minCount      1 .
 
 omg_ps:note_required
     a                sh:PropertyShape ;

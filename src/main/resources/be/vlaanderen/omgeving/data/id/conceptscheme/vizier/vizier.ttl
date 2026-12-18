@@ -2,6 +2,7 @@
 @prefix collectie: <https://data.omgeving.vlaanderen.be/id/collection/vizier/>.
 @prefix access_right: <http://publications.europa.eu/resource/authority/access-right/>.
 @prefix adms: <http://www.w3.org/ns/adms#>.
+@prefix annotatie: <https://data.omgeving.vlaanderen.be/id/annotation/vizier/>.
 @prefix assettype: <http://purl.org/adms/assettype/>.
 @prefix conceptscheme: <https://data.omgeving.vlaanderen.be/id/conceptscheme/>.
 @prefix country: <http://publications.europa.eu/resource/authority/country/>.
@@ -25,6 +26,7 @@
 @prefix licence: <http://data.vlaanderen.be/id/licentie/modellicentie-gratis-hergebruik/>.
 @prefix locn: <http://www.w3.org/ns/locn#>.
 @prefix metadata: <https://data.omgeving.vlaanderen.be/ns/metadata#>.
+@prefix oa: <http://www.w3.org/ns/oa#>.
 @prefix omg_catalog_doc: <https://data.omgeving.vlaanderen.be/doc/catalog/>.
 @prefix omg_catalog: <https://data.omgeving.vlaanderen.be/id/catalog/>.
 @prefix omg_collection: <https://data.omgeving.vlaanderen.be/id/collection/>.
@@ -82,6 +84,14 @@
 @prefix xkos: <http://rdf-vocabulary.ddialliance.org/xkos#>.
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
 
+annotatie:juridische-informatie a oa:Annotation;
+    oa:bodyValue "juridische informatie";
+    oa:hasTarget gebeurtenis:gedeeltelijke-schorsing, gebeurtenis:gedeeltelijke-vernietiging, gebeurtenis:in-werking-getreden, gebeurtenis:intrekking, gebeurtenis:schorsing, gebeurtenis:termijnverval, gebeurtenis:volledige-vernietiging;
+    oa:motivatedBy oa:tagging.
+annotatie:timing a oa:Annotation;
+    oa:bodyValue "timing";
+    oa:hasTarget gebeurtenis:einddatum-reacties-verslag-plenaire-vergadering, gebeurtenis:openbaar-onderzoek, gebeurtenis:participatieperiode, gebeurtenis:plenaire-vergadering-einddatum-adviesperiode, gebeurtenis:termijn-definitieve-vaststelling;
+    oa:motivatedBy oa:tagging.
 gebeurtenis:aanschrijven-eigenaar-onteigening p-plan:isPrecededBy gebeurtenis:publicatie-openbaar-onderzoek-website;
     p-plan:isStepOfPlan substap:voorlopige-vaststelling-openbaar-onderzoek;
     a p-plan:Step, skos:Concept;

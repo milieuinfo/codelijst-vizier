@@ -45,6 +45,9 @@
     "@id": "http://www.w3.org/ns/sparql-service-description#availableGraphs",
     "@type": "@id"
   },
+  "bodyValue": {
+    "@id": "http://www.w3.org/ns/oa#bodyValue"
+  },
   "bedrijfsklasse": {
     "@id": "https://data.vlaanderen.be/ns/omgevingsvergunning#juridischeKwalificatie",
     "@type": "@id"
@@ -250,6 +253,11 @@
     "@type": "@id",
     "@container": "@set"
   },
+  "hasTarget": {
+    "@id": "http://www.w3.org/ns/oa#hasTarget",
+    "@type": "@id",
+    "@container": "@set"
+  },
   "hasVersion": {
     "@id": "http://purl.org/dc/terms/hasVersion",
     "@type": "@id"
@@ -367,6 +375,10 @@
   },
   "mediaType": {
     "@id": "http://www.w3.org/ns/dcat#mediaType",
+    "@type": "@id"
+  },
+  "motivatedBy": {
+    "@id": "http://www.w3.org/ns/oa#motivatedBy",
     "@type": "@id"
   },
   "member": {

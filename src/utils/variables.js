@@ -16,7 +16,7 @@ const context_prefixes = Object.assign({},context , prefixes)
 
 const frame_skos_prefixes = {
     "@context": context_prefixes,
-    "@type": ["rdfs:Resource", "skos:ConceptScheme", "skos:Concept"],
+    "@type": ["rdfs:Resource", "skos:ConceptScheme", "skos:Concept", "oa:Annotation"],
     "member": {
         "@type": "skos:Concept",
         "@embed": "@never",
@@ -115,6 +115,14 @@ const frame_skos_prefixes = {
         "@embed": "@never",
         "@omitDefault": true
     },
+    "hasTarget":{
+        "@embed": "@never",
+        "@omitDefault": true
+    },
+    "motivatedBy":{
+        "@embed": "@never",
+        "@omitDefault": true
+    },
     "dct_type": {
         "@embed": "@never",
         "@omitDefault": true
@@ -123,7 +131,7 @@ const frame_skos_prefixes = {
 
 const frame_skos_no_prefixes = {
     "@context": context,
-    "type": ["http://www.w3.org/2004/02/skos/core#ConceptScheme", "http://www.w3.org/2004/02/skos/core#Concept"],
+    "type": ["http://www.w3.org/2004/02/skos/core#ConceptScheme", "http://www.w3.org/2004/02/skos/core#Concept", "http://www.w3.org/ns/oa#Annotation"],
     "member": {
         "@type": "http://www.w3.org/2004/02/skos/core#Concept",
         "@embed": "@never",
@@ -227,6 +235,14 @@ const frame_skos_no_prefixes = {
         "@omitDefault": true
     },
     "isDecomposedAsPlan" : {
+        "@embed": "@never",
+        "@omitDefault": true
+    },
+    "hasTarget" : {
+        "@embed": "@never",
+        "@omitDefault": true
+    },
+    "motivatedBy" : {
         "@embed": "@never",
         "@omitDefault": true
     },

@@ -27,6 +27,18 @@ Alle concepten zitten in één SKOS-conceptschema, `conceptscheme:vizier`. De hi
 - `p-plan:isStepOfPlan` en `skos:broader` wijzen altijd naar hetzelfde concept.
 - De volgorde binnen een plan staat in `p-plan:isPrecededBy`, waar die gekend is. Een gebeurtenis die bij meerdere
   substappen hoort (bv. *Planteam*) staat in geen enkele volgorde.
+- Kenmerken van gebeurtenissen staan in annotaties volgens het [W3C Web Annotation Data
+  Model](https://www.w3.org/TR/annotation-model/). Per kenmerk is er één `oa:Annotation` met motivatie `oa:tagging`,
+  het kenmerk als tekstuele body (`oa:bodyValue`) en als doel (`oa:hasTarget`) alle gebeurtenissen waarvoor het geldt.
+  Een gebeurtenis zonder annotatie heeft het kenmerk niet.
+
+  | annotatie | body | doel: gebeurtenissen die … |
+  |---|---|---|
+  | `annotatie:juridische-informatie` | juridische informatie | een juridisch gevolg zijn dat de status van het GRUP verandert (vernietiging, schorsing, intrekking, termijnverval, inwerkingtreding) |
+  | `annotatie:timing` | timing | een termijn of deadline aangeven (participatieperiode, openbaar onderzoek, …) |
+
+  De annotaties hebben IRI's onder `https://data.omgeving.vlaanderen.be/id/annotation/vizier/`. Het gebruik van `oa:`
+  in dit project (keuzes, validatie, onderhoud, SPARQL-voorbeelden) staat in [`docs/annotaties.md`](docs/annotaties.md).
 
 **Samenhang:** het [objectdiagram](docs/voorbeeld/vizier-samenhang.md) toont de samenhang aan de hand van een selectie
 uit de codelijst: de eerste twee procedurestappen met hun substappen en gebeurtenissen. De bijbehorende triples staan
@@ -56,20 +68,21 @@ Participatieperiode en participatiemoment horen daardoor bij meerdere substappen
 
 ### Betekenis van de twee ja/nee-kolommen bij de activiteittypes
 
-De tabel met activiteittypes heeft na de kolom *datum/periode* twee ja/nee-kolommen zonder kolomkop. Ze zijn nog niet
-in de codelijst opgenomen; ook de kolom *datum/periode* niet.
+De kolommen heten in de lijst van de werking (`docs/activiteit.csv`) *juridische informatie* en *timing*. Ze zijn als
+annotaties opgenomen (zie [Model](#model)). Wat ze precies betekenen, is niet beschreven; de omschrijving hierboven is
+afgeleid uit de waarden:
 
-1. **Eerste kolom**: *ja* bij termijnverval, volledige en gedeeltelijke vernietiging, intrekking, in werking getreden,
-   schorsing en gedeeltelijke schorsing. Vermoeden: een gebeurtenis die de status van het GRUP verandert (niet gepland,
-   juridisch gevolg). Op basis daarvan staat *in werking getreden* niet meer in de volgorde na *aanschrijven eigenaar(s)
-   recht van voorkoop*; als het vermoeden niet klopt, moet dat herbekeken worden.
-2. **Tweede kolom**: *ja* bij participatieperiode, plenaire vergadering/einddatum adviesperiode, einddatum reacties
-   verslag plenaire vergadering, openbaar onderzoek en termijn definitieve vaststelling. Vermoeden: een gebeurtenis die
-   een termijn of deadline aangeeft. *Is een periode* klopt niet (schorsing is een periode maar *nee*), *wordt berekend*
-   ook niet (einddatum reacties en in werking getreden zijn allebei publicatie + 14 dagen, maar verschillen).
+1. **Juridische informatie**: *ja* bij termijnverval, volledige en gedeeltelijke vernietiging, intrekking, in werking
+   getreden, schorsing en gedeeltelijke schorsing. Afgeleid: een juridisch gevolg dat de status van het GRUP verandert.
+   Op basis daarvan staat *in werking getreden* niet meer in de volgorde na *aanschrijven eigenaar(s) recht van
+   voorkoop*; als die lezing niet klopt, moet dat herbekeken worden.
+2. **Timing**: *ja* bij participatieperiode, plenaire vergadering/einddatum adviesperiode, einddatum reacties verslag
+   plenaire vergadering, openbaar onderzoek en termijn definitieve vaststelling. Afgeleid: de gebeurtenis geeft een
+   termijn of deadline aan. *Is een periode* klopt niet (schorsing is een periode maar *nee*), *wordt berekend* ook niet
+   (einddatum reacties en in werking getreden zijn allebei publicatie + 14 dagen, maar verschillen).
 
-Zodra de betekenis vaststaat: beslissen hoe de kolommen gemodelleerd worden (extra CSV-kolom met een eigenschap, of
-SKOS-collecties).
+Na te kijken door de werking: kloppen deze omschrijvingen? De kolom *tijdstype* (datum of periode) is nog niet in de
+codelijst opgenomen.
 
 ## Structuur
 
@@ -83,7 +96,8 @@ SKOS-collecties).
 | `src/main/shapes/…/vizier-ap-sparql-constraints.ttl` | aanvullende SHACL-SPARQL-constraints: notaties, lussen in de volgorde, unieke labels |
 | `src/main/rules/…/vizier-rules.n3` | N3-regels bij het genereren: `skos:broader` afgeleid uit `p-plan:isStepOfPlan` |
 | `src/main/rules/…/domain-range-subproperty.rules` | Jena-inferentieregels (domain, range, subproperty, inverse) voor validatie |
-| `src/main/vocab/` | gebruikte vocabularia (SKOS, P-Plan, DCTERMS, FOAF, XKOS) voor validatie |
+| `src/main/vocab/` | gebruikte vocabularia (SKOS, P-Plan, DCTERMS, FOAF, XKOS, Web Annotation) voor validatie |
+| `docs/annotaties.md` | gebruik van W3C Web Annotation (`oa:`) voor kenmerken van gebeurtenissen |
 | `docs/voorbeeld/` | selectie uit de codelijst en objectdiagram van de [samenhang](docs/voorbeeld/vizier-samenhang.md) |
 | `docs/` | bronmateriaal: overzicht VIZIER-codelijsten (svg) en de VCRO (html) |
 
