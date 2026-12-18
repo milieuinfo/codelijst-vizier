@@ -14,8 +14,9 @@ Leeswijzer:
   relatie topconcept ↔ schema getekend.
 - Alle concepten zijn ook `skos:Concept`. Een `p-plan:MultiStep` is tegelijk `p-plan:Plan` en `p-plan:Step`: een
   (sub)stap is zelf het plan van de stappen eronder.
-- `gebeurtenis:verslag-planteam` hoort bij meerdere substappen. Daarom heeft het meerdere bredere concepten en staat
-  het in geen enkele volgorde.
+- `gebeurtenis:planteam` hoort bij meerdere substappen. Daarom heeft het meerdere bredere concepten en staat het in
+  geen enkele volgorde. Hetzelfde geldt voor `gebeurtenis:participatieperiode` en `gebeurtenis:participatiemoment`:
+  die horen ook bij `substap:opmaak-scopingnota`, die buiten deze selectie valt en niet getekend is.
 
 ```mermaid
 classDiagram
@@ -71,9 +72,9 @@ classDiagram
         <<p-plan:Step>>
         prefLabel = Voordrachtfiche
     }
-    class gb_verslag_planteam["gebeurtenis:verslag-planteam"] {
+    class gb_planteam["gebeurtenis:planteam"] {
         <<p-plan:Step>>
-        prefLabel = Verslag planteam
+        prefLabel = Planteam
     }
     class gb_voorstel_startnota["gebeurtenis:voorstel-startnota-kabinet"] {
         <<p-plan:Step>>
@@ -106,8 +107,8 @@ classDiagram
 
     gb_agenderingsnota --> sub_verkenning : isStepOfPlan / broader
     gb_voordrachtfiche --> sub_verkenning : isStepOfPlan / broader
-    gb_verslag_planteam --> sub_verkenning : isStepOfPlan / broader
-    gb_verslag_planteam --> sub_opmaak_startnota : isStepOfPlan / broader
+    gb_planteam --> sub_verkenning : isStepOfPlan / broader
+    gb_planteam --> sub_opmaak_startnota : isStepOfPlan / broader
     gb_voorstel_startnota --> sub_opmaak_startnota : isStepOfPlan / broader
     gb_goedkeuring_startnota --> sub_goedkeuring_startnota : isStepOfPlan / broader
     gb_participatieperiode --> sub_goedkeuring_startnota : isStepOfPlan / broader
@@ -118,8 +119,6 @@ classDiagram
     sub_verkenning ..> sub_nog_niet_opgestart : isPrecededBy
     sub_goedkeuring_startnota ..> sub_opmaak_startnota : isPrecededBy
     gb_voordrachtfiche ..> gb_agenderingsnota : isPrecededBy
-    gb_participatieperiode ..> gb_goedkeuring_startnota : isPrecededBy
-    gb_participatiemoment ..> gb_participatieperiode : isPrecededBy
 ```
 
 Het label van `gebeurtenis:voorstel-startnota-kabinet` is in `vizier.ttl` "Voorstel van startnota naar kabinet (eerste

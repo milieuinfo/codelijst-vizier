@@ -189,6 +189,62 @@
         ]
     },
     {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/gedeeltelijke-schorsing",
+        "_type": [
+            "http://purl.org/net/p-plan#Step",
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "isStepOfPlan": "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/definitieve-vaststelling-publicatie-bs",
+        "broader": "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/definitieve-vaststelling-publicatie-bs",
+        "broaderTransitive": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/grup",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/definitieve-vaststelling-publicatie-bs",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/definitieve-vaststelling"
+        ],
+        "definition": "Een verzoekschrift bij de Raad van State kan leiden tot een gedeeltelijke schorsing van de definitieve vaststelling van een grup",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier",
+        "note": "Een verzoekschrift bij de Raad van State kan leiden tot een gedeeltelijke schorsing van de definitieve vaststelling van een grup",
+        "prefLabel": "Gedeeltelijke schorsing",
+        "semanticRelation": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/grup",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/definitieve-vaststelling-publicatie-bs",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/definitieve-vaststelling"
+        ]
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/gedeeltelijke-vernietiging",
+        "_type": [
+            "http://purl.org/net/p-plan#Step",
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "isStepOfPlan": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/voorlopige-vaststelling-openbaar-onderzoek",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/definitieve-vaststelling-publicatie-bs"
+        ],
+        "broader": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/voorlopige-vaststelling-openbaar-onderzoek",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/definitieve-vaststelling-publicatie-bs"
+        ],
+        "broaderTransitive": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/voorlopige-vaststelling-openbaar-onderzoek",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/grup",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/ontwerp",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/definitieve-vaststelling-publicatie-bs",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/definitieve-vaststelling"
+        ],
+        "definition": "Een arrest van de Raad van State kan leiden tot een gedeeltelijke vernietiging van het ontwerp-grup of van de definitieve vaststelling van een grup",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier",
+        "note": "Een arrest van de Raad van State kan leiden tot een gedeeltelijke vernietiging van het ontwerp-grup of van de definitieve vaststelling van een grup",
+        "prefLabel": "Gedeeltelijke vernietiging",
+        "semanticRelation": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/voorlopige-vaststelling-openbaar-onderzoek",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/grup",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/ontwerp",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/definitieve-vaststelling-publicatie-bs",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/definitieve-vaststelling"
+        ]
+    },
+    {
         "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/goedkeuring-startnota",
         "_type": [
             "http://purl.org/net/p-plan#Step",
@@ -212,12 +268,11 @@
         ]
     },
     {
-        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/inwerkingtreding-grup",
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/in-werking-getreden",
         "_type": [
             "http://purl.org/net/p-plan#Step",
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
-        "isPrecededBy": "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/aanschrijven-eigenaar-recht-van-voorkoop",
         "isStepOfPlan": "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/definitieve-vaststelling-publicatie-bs",
         "broader": "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/definitieve-vaststelling-publicatie-bs",
         "broaderTransitive": [
@@ -225,12 +280,45 @@
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/definitieve-vaststelling-publicatie-bs",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/definitieve-vaststelling"
         ],
-        "definition": "Datum waarop het GRUP in werking treedt: datum publicatie in Belgisch Staatsblad + 14 dagen",
+        "definition": "Datum waarop het grup in werking treedt: datum publicatie in Belgisch Staatsblad + 14 dagen",
         "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier",
-        "note": "Datum waarop het GRUP in werking treedt: datum publicatie in Belgisch Staatsblad + 14 dagen",
-        "prefLabel": "Inwerkingtreding GRUP",
+        "note": "Datum waarop het grup in werking treedt: datum publicatie in Belgisch Staatsblad + 14 dagen",
+        "prefLabel": "In werking getreden",
         "semanticRelation": [
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/grup",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/definitieve-vaststelling-publicatie-bs",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/definitieve-vaststelling"
+        ]
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/intrekking",
+        "_type": [
+            "http://purl.org/net/p-plan#Step",
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "isStepOfPlan": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/voorlopige-vaststelling-openbaar-onderzoek",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/definitieve-vaststelling-publicatie-bs"
+        ],
+        "broader": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/voorlopige-vaststelling-openbaar-onderzoek",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/definitieve-vaststelling-publicatie-bs"
+        ],
+        "broaderTransitive": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/voorlopige-vaststelling-openbaar-onderzoek",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/grup",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/ontwerp",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/definitieve-vaststelling-publicatie-bs",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/definitieve-vaststelling"
+        ],
+        "definition": "Een grup kan ingetrokken worden naar aanleiding van materiële fouten of gegronde redenen van een verzoekschrift bij de Raad van State",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier",
+        "note": "Een grup kan ingetrokken worden naar aanleiding van materiële fouten of gegronde redenen van een verzoekschrift bij de Raad van State",
+        "prefLabel": "Intrekking",
+        "semanticRelation": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/voorlopige-vaststelling-openbaar-onderzoek",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/grup",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/ontwerp",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/definitieve-vaststelling-publicatie-bs",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/definitieve-vaststelling"
         ]
@@ -322,11 +410,18 @@
             "http://purl.org/net/p-plan#Step",
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
-        "isPrecededBy": "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/participatieperiode",
-        "isStepOfPlan": "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/goedkeuring-startnota-participatieperiode",
-        "broader": "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/goedkeuring-startnota-participatieperiode",
+        "isStepOfPlan": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-scopingnota",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/goedkeuring-startnota-participatieperiode"
+        ],
+        "broader": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-scopingnota",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/goedkeuring-startnota-participatieperiode"
+        ],
         "broaderTransitive": [
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/grup",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-scopingnota",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/scopingnota",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/goedkeuring-startnota-participatieperiode",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/startnota"
         ],
@@ -336,6 +431,8 @@
         "prefLabel": "Participatiemoment",
         "semanticRelation": [
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/grup",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-scopingnota",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/scopingnota",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/goedkeuring-startnota-participatieperiode",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/startnota"
         ]
@@ -346,11 +443,18 @@
             "http://purl.org/net/p-plan#Step",
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
-        "isPrecededBy": "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/goedkeuring-startnota",
-        "isStepOfPlan": "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/goedkeuring-startnota-participatieperiode",
-        "broader": "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/goedkeuring-startnota-participatieperiode",
+        "isStepOfPlan": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-scopingnota",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/goedkeuring-startnota-participatieperiode"
+        ],
+        "broader": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-scopingnota",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/goedkeuring-startnota-participatieperiode"
+        ],
         "broaderTransitive": [
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/grup",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-scopingnota",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/scopingnota",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/goedkeuring-startnota-participatieperiode",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/startnota"
         ],
@@ -360,8 +464,61 @@
         "prefLabel": "Participatieperiode",
         "semanticRelation": [
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/grup",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-scopingnota",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/scopingnota",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/goedkeuring-startnota-participatieperiode",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/startnota"
+        ]
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/planteam",
+        "_type": [
+            "http://purl.org/net/p-plan#Step",
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "isStepOfPlan": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-scopingnota",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/verkenning",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-ontwerp",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-voorontwerp",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-startnota-procesnota"
+        ],
+        "broader": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-scopingnota",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/verkenning",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-ontwerp",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-voorontwerp",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-startnota-procesnota"
+        ],
+        "broaderTransitive": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/grup",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/ontwerp",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-scopingnota",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/scopingnota",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/verkenning",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/voorbereiding",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/voorontwerp",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/startnota",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-ontwerp",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-voorontwerp",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-startnota-procesnota"
+        ],
+        "definition": "De datum waarop het planteam is samengekomen",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier",
+        "note": "De datum waarop het planteam is samengekomen",
+        "prefLabel": "Planteam",
+        "semanticRelation": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/grup",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/ontwerp",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-scopingnota",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/scopingnota",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/verkenning",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/voorbereiding",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/voorontwerp",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/startnota",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-ontwerp",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-voorontwerp",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-startnota-procesnota"
         ]
     },
     {
@@ -531,6 +688,29 @@
         ]
     },
     {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/schorsing",
+        "_type": [
+            "http://purl.org/net/p-plan#Step",
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "isStepOfPlan": "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/definitieve-vaststelling-publicatie-bs",
+        "broader": "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/definitieve-vaststelling-publicatie-bs",
+        "broaderTransitive": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/grup",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/definitieve-vaststelling-publicatie-bs",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/definitieve-vaststelling"
+        ],
+        "definition": "Een verzoekschrift bij de Raad van State kan leiden tot een schorsing van de definitieve vaststelling van een grup",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier",
+        "note": "Een verzoekschrift bij de Raad van State kan leiden tot een schorsing van de definitieve vaststelling van een grup",
+        "prefLabel": "Schorsing",
+        "semanticRelation": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/grup",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/definitieve-vaststelling-publicatie-bs",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/definitieve-vaststelling"
+        ]
+    },
+    {
         "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/termijn-definitieve-vaststelling",
         "_type": [
             "http://purl.org/net/p-plan#Step",
@@ -554,12 +734,11 @@
         ]
     },
     {
-        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/verlengingsbeslissing",
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/termijnverval",
         "_type": [
             "http://purl.org/net/p-plan#Step",
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
-        "isPrecededBy": "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/openbaar-onderzoek",
         "isStepOfPlan": "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/voorlopige-vaststelling-openbaar-onderzoek",
         "broader": "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/voorlopige-vaststelling-openbaar-onderzoek",
         "broaderTransitive": [
@@ -567,10 +746,10 @@
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/grup",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/ontwerp"
         ],
-        "definition": "Datum waarop de verlengingsbeslissing wordt genomen door de Vlaamse Regering",
+        "definition": "Wanneer een grup niet definitief wordt vastgesteld binnen de vastgelegde termijn vervalt het ontwerp-grup van rechtswege.",
         "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier",
-        "note": "Datum waarop de verlengingsbeslissing wordt genomen door de Vlaamse Regering",
-        "prefLabel": "Verlengingsbeslissing",
+        "note": "Wanneer een grup niet definitief wordt vastgesteld binnen de vastgelegde termijn vervalt het ontwerp-grup van rechtswege.",
+        "prefLabel": "Termijnverval",
         "semanticRelation": [
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/voorlopige-vaststelling-openbaar-onderzoek",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/grup",
@@ -578,54 +757,26 @@
         ]
     },
     {
-        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/verslag-planteam",
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/verlengingsbeslissing",
         "_type": [
             "http://purl.org/net/p-plan#Step",
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
-        "isStepOfPlan": [
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-scopingnota",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/verkenning",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-ontwerp",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-voorontwerp",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-startnota-procesnota"
-        ],
-        "broader": [
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-scopingnota",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/verkenning",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-ontwerp",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-voorontwerp",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-startnota-procesnota"
-        ],
+        "isStepOfPlan": "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-principiele-goedkeuring",
+        "broader": "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-principiele-goedkeuring",
         "broaderTransitive": [
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/grup",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/ontwerp",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-scopingnota",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/scopingnota",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/verkenning",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/voorbereiding",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/voorontwerp",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/startnota",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-ontwerp",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-voorontwerp",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-startnota-procesnota"
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/principiele-vaststelling",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-principiele-goedkeuring"
         ],
-        "definition": "Verslag planteam",
+        "definition": "Datum waarop de verlengingsbeslissing wordt genomen door de Vlaamse Regering",
         "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier",
-        "note": "Verslag planteam",
-        "prefLabel": "Verslag planteam",
+        "note": "Datum waarop de verlengingsbeslissing wordt genomen door de Vlaamse Regering",
+        "prefLabel": "Verlengingsbeslissing",
         "semanticRelation": [
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/grup",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/ontwerp",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-scopingnota",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/scopingnota",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/verkenning",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/voorbereiding",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/voorontwerp",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/startnota",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-ontwerp",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-voorontwerp",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-startnota-procesnota"
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/principiele-vaststelling",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-principiele-goedkeuring"
         ]
     },
     {
@@ -649,6 +800,39 @@
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/grup",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/plenaire-vergadering-verslag",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/voorontwerp"
+        ]
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/volledige-vernietiging",
+        "_type": [
+            "http://purl.org/net/p-plan#Step",
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "isStepOfPlan": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/voorlopige-vaststelling-openbaar-onderzoek",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/definitieve-vaststelling-publicatie-bs"
+        ],
+        "broader": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/voorlopige-vaststelling-openbaar-onderzoek",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/definitieve-vaststelling-publicatie-bs"
+        ],
+        "broaderTransitive": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/voorlopige-vaststelling-openbaar-onderzoek",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/grup",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/ontwerp",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/definitieve-vaststelling-publicatie-bs",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/definitieve-vaststelling"
+        ],
+        "definition": "Een arrest van de Raad van State kan leiden tot een volledige vernietiging van het ontwerp-grup of van de definitieve vaststelling van een grup",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier",
+        "note": "Een arrest van de Raad van State kan leiden tot een volledige vernietiging van het ontwerp-grup of van de definitieve vaststelling van een grup",
+        "prefLabel": "Volledige vernietiging",
+        "semanticRelation": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/voorlopige-vaststelling-openbaar-onderzoek",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/grup",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/ontwerp",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/definitieve-vaststelling-publicatie-bs",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/definitieve-vaststelling"
         ]
     },
     {
@@ -833,10 +1017,13 @@
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/publicatie-verslag",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/plenaire-vergadering-verslag",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/voorontwerp",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/gedeeltelijke-schorsing",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/gedeeltelijke-vernietiging",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/goedkeuring-startnota",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/goedkeuring-startnota-participatieperiode",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/startnota",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/inwerkingtreding-grup",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/in-werking-getreden",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/intrekking",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/kwaliteitsadvies-vecm",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-ontwerp",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-voorontwerp",
@@ -844,24 +1031,27 @@
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/openbaar-onderzoek",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/participatiemoment",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/participatieperiode",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/planteam",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-startnota-procesnota",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/plenaire-vergadering-einddatum-adviesperiode",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/versturen-uitnodiging-plenaire-vergadering",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/publicatie-openbaar-onderzoek-bs",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voorlopige-vaststelling",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/publicatie-scopingnota",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/publicatie-scopingnota",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/schorsing",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/termijn-definitieve-vaststelling",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/termijnverval",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/verlengingsbeslissing",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/verslag-planteam",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-startnota-procesnota",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-principiele-goedkeuring",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/volledige-vernietiging",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voordrachtfiche",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voorstel-grup-kabinet",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/verwerking-advies-rvs-opmaak-definitief-grup",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voorstel-ontwerp-kabinet",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voorstel-startnota-kabinet",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voorstel-voorontwerp-kabinet",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/nog-niet-opgestart",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-principiele-goedkeuring"
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/nog-niet-opgestart"
         ],
         "note": "Procedure voor de opmaak van een gewestelijk ruimtelijk uitvoeringsplan (GRUP), opgebouwd uit opeenvolgende procedurestappen.",
         "prefLabel": "GRUP-procedure",
@@ -890,10 +1080,13 @@
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/publicatie-verslag",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/plenaire-vergadering-verslag",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/voorontwerp",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/gedeeltelijke-schorsing",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/gedeeltelijke-vernietiging",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/goedkeuring-startnota",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/goedkeuring-startnota-participatieperiode",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/startnota",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/inwerkingtreding-grup",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/in-werking-getreden",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/intrekking",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/kwaliteitsadvies-vecm",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-ontwerp",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-voorontwerp",
@@ -901,24 +1094,27 @@
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/openbaar-onderzoek",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/participatiemoment",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/participatieperiode",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/planteam",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-startnota-procesnota",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/plenaire-vergadering-einddatum-adviesperiode",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/versturen-uitnodiging-plenaire-vergadering",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/publicatie-openbaar-onderzoek-bs",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voorlopige-vaststelling",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/publicatie-scopingnota",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/publicatie-scopingnota",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/schorsing",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/termijn-definitieve-vaststelling",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/termijnverval",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/verlengingsbeslissing",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/verslag-planteam",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-startnota-procesnota",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-principiele-goedkeuring",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/volledige-vernietiging",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voordrachtfiche",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voorstel-grup-kabinet",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/verwerking-advies-rvs-opmaak-definitief-grup",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voorstel-ontwerp-kabinet",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voorstel-startnota-kabinet",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voorstel-voorontwerp-kabinet",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/nog-niet-opgestart",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-principiele-goedkeuring"
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/nog-niet-opgestart"
         ],
         "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier"
     },
@@ -945,8 +1141,13 @@
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/publicatie-bs",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/definitieve-vaststelling-publicatie-bs",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/definitieve-vaststelling",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/inwerkingtreding-grup",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/gedeeltelijke-schorsing",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/gedeeltelijke-vernietiging",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/in-werking-getreden",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/intrekking",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/schorsing",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/termijn-definitieve-vaststelling",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/volledige-vernietiging",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voorstel-grup-kabinet",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/verwerking-advies-rvs-opmaak-definitief-grup"
         ],
@@ -958,8 +1159,13 @@
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/publicatie-bs",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/definitieve-vaststelling-publicatie-bs",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/definitieve-vaststelling",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/inwerkingtreding-grup",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/gedeeltelijke-schorsing",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/gedeeltelijke-vernietiging",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/in-werking-getreden",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/intrekking",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/schorsing",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/termijn-definitieve-vaststelling",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/volledige-vernietiging",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voorstel-grup-kabinet",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/verwerking-advies-rvs-opmaak-definitief-grup"
         ]
@@ -986,13 +1192,16 @@
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/aanschrijven-eigenaar-onteigening",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/publicatie-openbaar-onderzoek-website",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/voorlopige-vaststelling-openbaar-onderzoek",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/gedeeltelijke-vernietiging",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/intrekking",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/kwaliteitsadvies-vecm",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-ontwerp",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/openbaar-onderzoek",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/planteam",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/publicatie-openbaar-onderzoek-bs",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voorlopige-vaststelling",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/verlengingsbeslissing",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/verslag-planteam",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/termijnverval",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/volledige-vernietiging",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voorstel-ontwerp-kabinet"
         ],
         "code": "5",
@@ -1002,13 +1211,16 @@
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/publicatie-openbaar-onderzoek-website",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/voorlopige-vaststelling-openbaar-onderzoek",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/grup",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/gedeeltelijke-vernietiging",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/intrekking",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/kwaliteitsadvies-vecm",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-ontwerp",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/openbaar-onderzoek",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/planteam",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/publicatie-openbaar-onderzoek-bs",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voorlopige-vaststelling",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/verlengingsbeslissing",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/verslag-planteam",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/termijnverval",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/volledige-vernietiging",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voorstel-ontwerp-kabinet"
         ]
     },
@@ -1035,6 +1247,7 @@
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/ontvangstbewijs-adviesvraag-rvs",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/principiele-goedkeuring-adviesvraag-rvs",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/principiele-vaststelling",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/verlengingsbeslissing",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-principiele-goedkeuring"
         ],
         "code": "6",
@@ -1045,6 +1258,7 @@
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/ontvangstbewijs-adviesvraag-rvs",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/principiele-goedkeuring-adviesvraag-rvs",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/principiele-vaststelling",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/verlengingsbeslissing",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-principiele-goedkeuring"
         ]
     },
@@ -1070,9 +1284,11 @@
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/advies-vecm",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/adviesvraag-vecm",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-scopingnota",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/participatiemoment",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/participatieperiode",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/planteam",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/publicatie-scopingnota",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/publicatie-scopingnota",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/verslag-planteam"
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/publicatie-scopingnota"
         ],
         "code": "3",
         "prefLabel": "Scopingnota",
@@ -1081,9 +1297,11 @@
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/advies-vecm",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/adviesvraag-vecm",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-scopingnota",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/participatiemoment",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/participatieperiode",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/planteam",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/publicatie-scopingnota",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/publicatie-scopingnota",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/verslag-planteam"
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/publicatie-scopingnota"
         ]
     },
     {
@@ -1109,7 +1327,7 @@
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/goedkeuring-startnota-participatieperiode",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/participatiemoment",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/participatieperiode",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/verslag-planteam",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/planteam",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-startnota-procesnota",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voorstel-startnota-kabinet"
         ],
@@ -1121,7 +1339,7 @@
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/goedkeuring-startnota-participatieperiode",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/participatiemoment",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/participatieperiode",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/verslag-planteam",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/planteam",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-startnota-procesnota",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voorstel-startnota-kabinet"
         ]
@@ -1145,7 +1363,7 @@
         "narrowerTransitive": [
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/agenderingsnota",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/verkenning",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/verslag-planteam",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/planteam",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voordrachtfiche",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/nog-niet-opgestart"
         ],
@@ -1155,7 +1373,7 @@
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/grup",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/agenderingsnota",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/verkenning",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/verslag-planteam",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/planteam",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voordrachtfiche",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/nog-niet-opgestart"
         ]
@@ -1184,9 +1402,9 @@
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/plenaire-vergadering-verslag",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/kwaliteitsadvies-vecm",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-voorontwerp",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/planteam",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/plenaire-vergadering-einddatum-adviesperiode",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/versturen-uitnodiging-plenaire-vergadering",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/verslag-planteam",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voorstel-voorontwerp-kabinet"
         ],
         "code": "4",
@@ -1198,9 +1416,9 @@
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/plenaire-vergadering-verslag",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/kwaliteitsadvies-vecm",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-voorontwerp",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/planteam",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/plenaire-vergadering-einddatum-adviesperiode",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/versturen-uitnodiging-plenaire-vergadering",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/verslag-planteam",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voorstel-voorontwerp-kabinet"
         ]
     },
@@ -1224,15 +1442,25 @@
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/aanschrijven-eigenaar-recht-van-voorkoop",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/publicatie-bs",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/definitieve-vaststelling",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/inwerkingtreding-grup",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/termijn-definitieve-vaststelling"
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/gedeeltelijke-schorsing",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/gedeeltelijke-vernietiging",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/in-werking-getreden",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/intrekking",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/schorsing",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/termijn-definitieve-vaststelling",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/volledige-vernietiging"
         ],
         "narrowerTransitive": [
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/aanschrijven-eigenaar-recht-van-voorkoop",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/publicatie-bs",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/definitieve-vaststelling",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/inwerkingtreding-grup",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/termijn-definitieve-vaststelling"
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/gedeeltelijke-schorsing",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/gedeeltelijke-vernietiging",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/in-werking-getreden",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/intrekking",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/schorsing",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/termijn-definitieve-vaststelling",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/volledige-vernietiging"
         ],
         "code": "7.2",
         "prefLabel": "Definitieve vaststelling + publicatie Belgisch Staatsblad",
@@ -1242,8 +1470,13 @@
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/publicatie-bs",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/definitieve-vaststelling",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/definitieve-vaststelling",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/inwerkingtreding-grup",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/termijn-definitieve-vaststelling"
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/gedeeltelijke-schorsing",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/gedeeltelijke-vernietiging",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/in-werking-getreden",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/intrekking",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/schorsing",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/termijn-definitieve-vaststelling",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/volledige-vernietiging"
         ]
     },
     {
@@ -1321,12 +1554,12 @@
         "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier",
         "narrower": [
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/kwaliteitsadvies-vecm",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/verslag-planteam",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/planteam",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voorstel-ontwerp-kabinet"
         ],
         "narrowerTransitive": [
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/kwaliteitsadvies-vecm",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/verslag-planteam",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/planteam",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voorstel-ontwerp-kabinet"
         ],
         "code": "5.1",
@@ -1335,7 +1568,7 @@
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/grup",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/ontwerp",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/kwaliteitsadvies-vecm",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/verslag-planteam",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/planteam",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voorstel-ontwerp-kabinet"
         ]
     },
@@ -1354,11 +1587,18 @@
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/principiele-vaststelling"
         ],
         "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier",
+        "narrower": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/verlengingsbeslissing"
+        ],
+        "narrowerTransitive": [
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/verlengingsbeslissing"
+        ],
         "code": "6.1",
         "prefLabel": "Opmaak principiële goedkeuring",
         "semanticRelation": [
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/grup",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/principiele-vaststelling"
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/principiele-vaststelling",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/verlengingsbeslissing"
         ]
     },
     {
@@ -1379,12 +1619,16 @@
         "narrower": [
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/advies-vecm",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/adviesvraag-vecm",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/verslag-planteam"
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/participatiemoment",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/participatieperiode",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/planteam"
         ],
         "narrowerTransitive": [
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/advies-vecm",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/adviesvraag-vecm",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/verslag-planteam"
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/participatiemoment",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/participatieperiode",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/planteam"
         ],
         "code": "3.1",
         "prefLabel": "Opmaak scopingnota",
@@ -1393,7 +1637,9 @@
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/advies-vecm",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/adviesvraag-vecm",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/scopingnota",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/verslag-planteam"
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/participatiemoment",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/participatieperiode",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/planteam"
         ]
     },
     {
@@ -1412,11 +1658,11 @@
         ],
         "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier",
         "narrower": [
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/verslag-planteam",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/planteam",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voorstel-startnota-kabinet"
         ],
         "narrowerTransitive": [
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/verslag-planteam",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/planteam",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voorstel-startnota-kabinet"
         ],
         "code": "2.1",
@@ -1424,7 +1670,7 @@
         "semanticRelation": [
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/grup",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/startnota",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/verslag-planteam",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/planteam",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voorstel-startnota-kabinet"
         ]
     },
@@ -1445,12 +1691,12 @@
         "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier",
         "narrower": [
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/kwaliteitsadvies-vecm",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/verslag-planteam",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/planteam",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voorstel-voorontwerp-kabinet"
         ],
         "narrowerTransitive": [
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/kwaliteitsadvies-vecm",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/verslag-planteam",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/planteam",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voorstel-voorontwerp-kabinet"
         ],
         "code": "4.1",
@@ -1459,7 +1705,7 @@
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/grup",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/voorontwerp",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/kwaliteitsadvies-vecm",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/verslag-planteam",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/planteam",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voorstel-voorontwerp-kabinet"
         ]
     },
@@ -1586,12 +1832,12 @@
         "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vizier",
         "narrower": [
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/agenderingsnota",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/verslag-planteam",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/planteam",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voordrachtfiche"
         ],
         "narrowerTransitive": [
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/agenderingsnota",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/verslag-planteam",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/planteam",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voordrachtfiche"
         ],
         "code": "1.2",
@@ -1600,7 +1846,7 @@
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/grup",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/agenderingsnota",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/voorbereiding",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/verslag-planteam",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/planteam",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voordrachtfiche"
         ]
     },
@@ -1652,18 +1898,24 @@
         "narrower": [
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/aanschrijven-eigenaar-onteigening",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/publicatie-openbaar-onderzoek-website",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/gedeeltelijke-vernietiging",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/intrekking",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/openbaar-onderzoek",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/publicatie-openbaar-onderzoek-bs",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voorlopige-vaststelling",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/verlengingsbeslissing"
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/termijnverval",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/volledige-vernietiging"
         ],
         "narrowerTransitive": [
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/aanschrijven-eigenaar-onteigening",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/publicatie-openbaar-onderzoek-website",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/gedeeltelijke-vernietiging",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/intrekking",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/openbaar-onderzoek",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/publicatie-openbaar-onderzoek-bs",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voorlopige-vaststelling",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/verlengingsbeslissing"
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/termijnverval",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/volledige-vernietiging"
         ],
         "code": "5.2",
         "prefLabel": "Voorlopige vaststelling en openbaar onderzoek",
@@ -1672,10 +1924,13 @@
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/publicatie-openbaar-onderzoek-website",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedure/grup",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/ontwerp",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/gedeeltelijke-vernietiging",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/intrekking",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/openbaar-onderzoek",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/publicatie-openbaar-onderzoek-bs",
             "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/voorlopige-vaststelling",
-            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/verlengingsbeslissing"
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/termijnverval",
+            "https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/volledige-vernietiging"
         ]
     },
     {

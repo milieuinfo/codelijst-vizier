@@ -26,17 +26,50 @@ Alle concepten zitten in één SKOS-conceptschema, `conceptscheme:vizier`. De hi
   stappen eronder.
 - `p-plan:isStepOfPlan` en `skos:broader` wijzen altijd naar hetzelfde concept.
 - De volgorde binnen een plan staat in `p-plan:isPrecededBy`, waar die gekend is. Een gebeurtenis die bij meerdere
-  substappen hoort (bv. *Verslag planteam*) staat in geen enkele volgorde.
+  substappen hoort (bv. *Planteam*) staat in geen enkele volgorde.
 
 **Samenhang:** het [objectdiagram](docs/voorbeeld/vizier-samenhang.md) toont de samenhang aan de hand van een selectie
 uit de codelijst: de eerste twee procedurestappen met hun substappen en gebeurtenissen. De bijbehorende triples staan
 in [`vizier-samenhang.ttl`](docs/voorbeeld/vizier-samenhang.ttl).
 
-## TODO
+## Open vragen
 
-- [ ] In `src/source/config.yml` de `TODO`-waarden onder `metadata.dataset` invullen: `description` en `provenance.label`; `title` nakijken.
-- [ ] In `src/source/config.yml` nagaan of `theme` (eurovoc, gemet, ...) en `spatial` passen voor deze codelijst.
-- [ ] Nakijken of de `LICENSE` (GPL v3) de juiste licentie is.
+Uit de feedback van de werking (december 2026) op de lijst van procedurestappen, substappen en activiteittypes.
+
+### Gekozen substap bij gebeurtenissen die alleen aan een procedurestap gekoppeld waren
+
+De feedback koppelt gebeurtenissen aan een **procedurestap**, het model koppelt ze aan een **proceduresubstap**. Waar de
+procedurestap meerdere substappen heeft, is de substap gekozen. Na te kijken door de werking (de links zijn de URI's van de concepten):
+
+| Gebeurtenis | Procedurestap (feedback) | Gekozen substap |
+|---|---|---|
+| [`participatieperiode`](https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/participatieperiode), [`participatiemoment`](https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/participatiemoment) | [`startnota`](https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/startnota) | [`goedkeuring-startnota-participatieperiode`](https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/goedkeuring-startnota-participatieperiode) (ongewijzigd) |
+| [`participatieperiode`](https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/participatieperiode), [`participatiemoment`](https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/participatiemoment) | [`scopingnota`](https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/scopingnota) | [`opmaak-scopingnota`](https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-scopingnota) |
+| [`termijnverval`](https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/termijnverval) | [`ontwerp`](https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/ontwerp) | [`voorlopige-vaststelling-openbaar-onderzoek`](https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/voorlopige-vaststelling-openbaar-onderzoek) |
+| [`volledige-vernietiging`](https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/volledige-vernietiging), [`gedeeltelijke-vernietiging`](https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/gedeeltelijke-vernietiging), [`intrekking`](https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/intrekking) | [`ontwerp`](https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/ontwerp) | [`voorlopige-vaststelling-openbaar-onderzoek`](https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/voorlopige-vaststelling-openbaar-onderzoek) |
+| [`volledige-vernietiging`](https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/volledige-vernietiging), [`gedeeltelijke-vernietiging`](https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/gedeeltelijke-vernietiging), [`intrekking`](https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/intrekking) | [`definitieve-vaststelling`](https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/definitieve-vaststelling) | [`definitieve-vaststelling-publicatie-bs`](https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/definitieve-vaststelling-publicatie-bs) |
+| [`schorsing`](https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/schorsing), [`gedeeltelijke-schorsing`](https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/gedeeltelijke-schorsing) | [`definitieve-vaststelling`](https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/definitieve-vaststelling) | [`definitieve-vaststelling-publicatie-bs`](https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/definitieve-vaststelling-publicatie-bs) |
+| [`verlengingsbeslissing`](https://data.omgeving.vlaanderen.be/id/concept/vizier/gebeurtenis/verlengingsbeslissing) | [`principiele-vaststelling`](https://data.omgeving.vlaanderen.be/id/concept/vizier/procedurestap/principiele-vaststelling) | [`opmaak-principiele-goedkeuring`](https://data.omgeving.vlaanderen.be/id/concept/vizier/proceduresubstap/opmaak-principiele-goedkeuring) |
+
+Participatieperiode en participatiemoment horen daardoor bij meerdere substappen en staan niet meer in een volgorde
+(vroeger: goedkeuring startnota → participatieperiode → participatiemoment).
+
+### Betekenis van de twee ja/nee-kolommen bij de activiteittypes
+
+De tabel met activiteittypes heeft na de kolom *datum/periode* twee ja/nee-kolommen zonder kolomkop. Ze zijn nog niet
+in de codelijst opgenomen; ook de kolom *datum/periode* niet.
+
+1. **Eerste kolom**: *ja* bij termijnverval, volledige en gedeeltelijke vernietiging, intrekking, in werking getreden,
+   schorsing en gedeeltelijke schorsing. Vermoeden: een gebeurtenis die de status van het GRUP verandert (niet gepland,
+   juridisch gevolg). Op basis daarvan staat *in werking getreden* niet meer in de volgorde na *aanschrijven eigenaar(s)
+   recht van voorkoop*; als het vermoeden niet klopt, moet dat herbekeken worden.
+2. **Tweede kolom**: *ja* bij participatieperiode, plenaire vergadering/einddatum adviesperiode, einddatum reacties
+   verslag plenaire vergadering, openbaar onderzoek en termijn definitieve vaststelling. Vermoeden: een gebeurtenis die
+   een termijn of deadline aangeeft. *Is een periode* klopt niet (schorsing is een periode maar *nee*), *wordt berekend*
+   ook niet (einddatum reacties en in werking getreden zijn allebei publicatie + 14 dagen, maar verschillen).
+
+Zodra de betekenis vaststaat: beslissen hoe de kolommen gemodelleerd worden (extra CSV-kolom met een eigenschap, of
+SKOS-collecties).
 
 ## Structuur
 
